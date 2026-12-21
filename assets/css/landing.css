@@ -255,13 +255,22 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 }
 /* «Современный формат»: без линий между фактами (в «Процессе работы» они остаются) */
 #format .numlist__item { border: 0; }
-/* Текст фактов (выбор заказчика): шрифт Philosopher жирным, размер до 20 px при 1440, заголовки фактов до 26 px,
-   цифры бронзовые (как кольцо; на кремовом около 3,3:1). Отступы, высота блока, кольцо и букет остались как были.
-   Фото доходит до первых строк, поэтому у текста лёгкое кремовое свечение: буквы не тонут в толпе. */
+/* Текст фактов (выбор заказчика): шрифт Ardeco, цвет и тон как у заголовка блока (--dark, #333), резкий.
+   В Ardeco одно начертание: чуть уплотняем контур тонкой обводкой того же цвета (векторная, остаётся чёткой,
+   в отличие от синтетического «жирного» браузера). Размытого свечения нет: оно делало буквы мыльными. Вместо него
+   жёсткая светлая кайма в 1 px, чтобы фото не сливалось с буквами. Цифры бронзовые (как кольцо). */
 #format .numlist__num { color: #B07F58; }
-#format .numlist__title { font-size: clamp(1.25rem, 1.8vw, 1.625rem); }
-#format .numlist__text { font-family: "Philosopher", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
-#format .numlist__title, #format .numlist__text { text-shadow: 0 0 2px var(--bg), 0 0 10px rgba(253, 249, 238, .95), 0 0 22px rgba(253, 249, 238, .8); }
+#format .numlist__title,
+#format .numlist__text {
+  font-family: "Ardeco", "Oranienbaum", Georgia, "Times New Roman", serif;
+  font-weight: 400; font-synthesis: none;
+  color: var(--dark);
+  -webkit-text-stroke: .02em var(--dark);
+  text-shadow: 1px 0 0 var(--bg), -1px 0 0 var(--bg), 0 1px 0 var(--bg), 0 -1px 0 var(--bg);
+  text-rendering: geometricPrecision;
+}
+#format .numlist__title { font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: .06em; }
+#format .numlist__text { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: .02em; line-height: 1.5; }
 
 .decor { position: absolute; z-index: 0; display: none; }
 @media (min-width: 1100px) { .decor { display: block; } }

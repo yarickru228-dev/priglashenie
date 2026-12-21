@@ -41,6 +41,15 @@
   font-display: swap;
   src: url('../fonts/philosopher-bold.woff') format('woff');
 }
+/* Ardeco: тексты фактов в «Современном формате» (выбор заказчика). Файл из заготовок заказчика, TTF 40 КБ сжат в WOFF (17 КБ).
+   В шрифте одно начертание; жирность на странице делает обводка (см. landing.css). */
+@font-face {
+  font-family: 'Ardeco';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ardeco.woff') format('woff');
+}
 @font-face {
   font-family: 'Great Vibes';
   font-style: normal;
