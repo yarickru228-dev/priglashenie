@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=3">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/landing.css?v=30">
+  <link rel="stylesheet" href="assets/css/landing.css?v=31">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
 <body>
@@ -101,15 +101,10 @@
           <span class="ring__glint"></span>
         </div>
       </div>
-      <!-- каллы: пять цветков по очереди выезжают слева и собираются в букет за текстом (assets/js/bouquet.js).
-           В разметке три картинки из одного фото, ещё два цветка — их зеркальные копии. -->
+      <!-- каллы: букет одной картинкой выезжает слева и ложится за текстом (assets/js/bouquet.js) -->
       <div class="bouquet" data-bouquet aria-hidden="true">
         <div class="bouquet__frame">
-          <span class="bq bq--ma" data-i="4"><img src="assets/img/calla-a.webp" width="349" height="590" alt="" decoding="async" loading="lazy"></span>
-          <span class="bq bq--mb" data-i="2"><img src="assets/img/calla-b.webp" width="276" height="697" alt="" decoding="async" loading="lazy"></span>
-          <span class="bq bq--a" data-i="0"><img src="assets/img/calla-a.webp" width="349" height="590" alt="" decoding="async" loading="lazy"></span>
-          <span class="bq bq--b" data-i="1"><img src="assets/img/calla-b.webp" width="276" height="697" alt="" decoding="async" loading="lazy"></span>
-          <span class="bq bq--c" data-i="3"><img src="assets/img/calla-c.webp" width="337" height="524" alt="" decoding="async" loading="lazy"></span>
+          <span class="bq" data-i="0"><img src="assets/img/bouquet.webp" width="944" height="1041" alt="" decoding="async" loading="lazy"></span>
         </div>
       </div>
       <div class="container">
@@ -785,6 +780,6 @@
   <script src="assets/js/landing.js" defer></script>
   <script src="assets/js/champagne.js?v=3" defer></script>
   <script src="assets/js/ring.js?v=3" defer></script>
-  <script src="assets/js/bouquet.js?v=4" defer></script>
+  <script src="assets/js/bouquet.js?v=5" defer></script>
 </body>
 </html>

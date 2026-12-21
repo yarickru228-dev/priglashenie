@@ -302,33 +302,26 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
     radial-gradient(circle, rgba(255, 255, 255, .9) 0, rgba(255, 255, 255, 0) 38%);
 }
 /* ---------- каллы в «Современном формате» ----------
-   Кадр 663×697 px из фото: три цветка на стеблях, срез стеблей внизу. Кадр повёрнут, а точка поворота (низ стеблей)
-   стоит у левого края окна, так что срезы остаются за экраном и цветы будто растут из-за края.
-   Пять цветков: три из фото и две зеркальные копии позади. Положение каждого задаёт bouquet.js. */
+   Одна картинка: букет из семи каллов (assets/img/bouquet.webp, 944×1041 px, фон вырезан). Кадр равен картинке,
+   точка поворота стоит внизу, где стебли сходятся (48,18% ширины). Кадр наклонён, а точка поворота стоит у левого
+   края окна, так что срез стеблей остаётся за экраном и букет будто растёт из-за края. Положение букета
+   при выезде задаёт bouquet.js. */
 .bouquet {
-  --bq-w: clamp(400px, calc(400px + (100vw - 1100px) * .93), 770px);   /* ширина кадра: 400 px при 1100, 716 px при 1440; от неё считается всё остальное */
-  --bq-angle: 66deg;                          /* поворот букета: чем больше, тем сильнее он лежит */
+  --bq-w: clamp(496px, calc(496px + (100vw - 1100px) * 1.15), 954px);   /* ширина кадра: 496 px при 1100, 887 px при 1440, не больше 954 px */
+  --bq-angle: 58deg;                          /* наклон букета от вертикали: чем больше, тем сильнее он лежит */
   position: absolute; z-index: 0; pointer-events: none; display: none;
-  left: calc(var(--bq-w) * -.054); bottom: clamp(150px, 15vw, 230px); width: 0; height: 0;
+  left: calc(var(--bq-w) * -.0436); bottom: clamp(150px, 15vw, 230px); width: 0; height: 0;
 }
 @media (min-width: 1100px) { .bouquet { display: block; } }
 .bouquet__frame {
-  position: absolute; left: 0; top: 0; width: var(--bq-w); aspect-ratio: 663 / 697;
-  transform-origin: 48.9% 100%; transform: translate(-48.9%, -100%) rotate(var(--bq-angle));
+  position: absolute; left: 0; top: 0; width: var(--bq-w); aspect-ratio: 944 / 1041;
+  transform-origin: 48.18% 100%; transform: translate(-48.18%, -100%) rotate(var(--bq-angle));
 }
 .bq {
-  position: absolute; inset: 0; transform-origin: 48.9% 100%; will-change: transform;
-  transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--r, 0deg)) scale(calc(var(--s, 1) * var(--m, 1)), var(--s, 1));
+  position: absolute; inset: 0; transform-origin: 48.18% 100%; will-change: transform;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
 }
-.bq img { position: absolute; display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
-.bq--a img, .bq--ma img { left: 0; top: 15.35%; width: 52.64%; height: 84.65%; }
-.bq--b img, .bq--mb img { left: 23.08%; top: 0; width: 41.63%; height: 100%; }
-.bq--c img { left: 49.17%; top: 24.82%; width: 50.83%; height: 75.18%; }
-.bq--a  { --r: -5deg; }
-.bq--b  { --r: -1deg; }
-.bq--c  { --r: 3deg; }
-.bq--mb { --m: -1; --s: .9;  --r: 9deg; }
-.bq--ma { --m: -1; --s: .78; --r: 17deg; }
+.bq img { position: absolute; display: block; max-width: none; left: 0; top: 0; width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
 .js .bouquet:not(.is-ready) .bq { opacity: 0; }
 
 .ring.is-docked .ring__glint { animation: ring-glint 1.1s var(--ease) .05s 1 both; }
