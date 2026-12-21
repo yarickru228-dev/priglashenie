@@ -1,0 +1,12 @@
+# Не для публикации: референсы с Pinterest, архив заготовок, внутренний план
+reference/
+заготовки.7z
+PLAN.md
+
+# Скачанные шрифты-кандидаты (не используются на сайте, лицензии разные)
+assets/fonts/candidates/
+
+# Исходники и остатки обработки картинок, на сайте не подключены
+assets/img/champagne-bottle.jpg
+assets/img/champagne-pop.webp
+assets/img/champagne-layers.json

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Электронное приглашение на свадьбу</title>
+  <meta name="description" content="Электронные приглашения на свадьбу: 8 готовых дизайнов, анкета для гостей, ссылка работает год после праздника. Срок создания от 1 до 7 дней.">
+  <meta name="theme-color" content="#FDF9EE">
+  <!-- Черновик закрыт от поисковиков. Перед публикацией убрать robots и добавить og:image с полным адресом. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Политика безопасности страницы. Когда в assets/js/config.js появится адрес приёма заявок,
+       добавить его в connect-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Электронное приглашение на свадьбу">
+  <meta property="og:description" content="Электронные приглашения на свадьбу: 8 готовых дизайнов, анкета для гостей, ссылка работает год после праздника.">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="preload" href="assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css?v=15">
+  <script src="assets/js/boot.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#format">К содержанию</a>
+
+  <!-- ===== Шапка ===== -->
+  <header class="site-header">
+    <div class="container site-header__in">
+      <nav class="nav" id="site-nav" aria-label="Основное меню">
+        <a class="nav__link" href="#variants">Варианты приглашений</a>
+        <a class="nav__link" href="#prices">Цены</a>
+        <a class="nav__link" href="#process">Как строится работа</a>
+        <a class="nav__link" href="#contacts">Контакты</a>
+        <button class="btn btn--sm nav__cta" type="button" data-open-modal="modal-request">Отправить заявку</button>
+      </nav>
+      <button class="btn btn--sm site-header__cta" type="button" data-open-modal="modal-request">Отправить заявку</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Первый экран ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="ph hero__bg" data-ph="Фон первого экрана: розовая ткань, шёлк"></span>
+      <div class="container hero__in">
+        <div class="hero__phones" aria-hidden="true">
+          <span class="ph phone phone--1" data-ph="Телефон 1: обложка приглашения"></span>
+          <span class="ph phone phone--2" data-ph="Телефон 2: страница с программой"></span>
+          <span class="ph phone phone--3" data-ph="Телефон 3: анкета гостя"></span>
+        </div>
+        <div class="hero__text">
+          <p class="script hero__script" aria-hidden="true"><span>Ваш день —</span><span>Ваш стиль!</span></p>
+          <h1 class="caps hero__title" id="hero-title">Современные электронные приглашения, которые запомнятся</h1>
+          <p class="hero__sub">Забудьте о бумажных приглашениях и переходите на удобный цифровой формат</p>
+          <a class="btn" href="#variants">Выбрать дизайн</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Шампанское: пробка и пена летят при прокрутке, один раз (assets/js/champagne.js) ===== -->
+    <section class="champagne" data-champagne aria-labelledby="champagne-title">
+      <div class="champagne__stage">
+        <!-- фон: акварель, полупрозрачная и растворяющаяся к краям -->
+        <div class="champagne__bg" aria-hidden="true">
+          <img class="champagne__bg-img" src="assets/img/champagne-bg.webp" width="735" height="490" alt="">
+        </div>
+        <div class="container champagne__in">
+          <h2 class="caps champagne__title" id="champagne-title" aria-label="О твоём празднике должны знать все">
+            <span class="champagne__line">О твоём празднике</span>
+            <span class="champagne__line">должны знать все</span>
+          </h2>
+          <!-- кадр 768×730 из фото: бутылка, пробка и брызги лежат отдельными слоями с прозрачностью -->
+          <div class="pop" aria-hidden="true">
+            <div class="pop__rig">
+              <img class="pop__cork" src="assets/img/champagne-cork.webp" width="94" height="87" alt="">
+              <img class="pop__bottle" src="assets/img/champagne-bottle.webp" width="520" height="437" alt="">
+            </div>
+            <div class="pop__splash">
+              <img class="pop__splash-img" src="assets/img/champagne-splash.webp" width="379" height="483" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Современный формат ===== -->
+    <section class="section section--ring" id="format" aria-labelledby="format-title">
+      <!-- кольцо: бриллиант летит к оправе по мере прокрутки и садится на место (assets/js/ring.js) -->
+      <div class="ring" data-ring aria-hidden="true">
+        <div class="ring__tilt">
+          <img class="ring__band" src="assets/img/ring-band.webp" width="359" height="370" alt="" decoding="async">
+          <img class="ring__gem" src="assets/img/ring-gem.webp" width="182" height="106" alt="" decoding="async">
+          <span class="ring__glint"></span>
+        </div>
+      </div>
+      <!-- каллы: пять цветков по очереди выезжают слева и собираются в букет за текстом (assets/js/bouquet.js).
+           В разметке три картинки из одного фото, ещё два цветка — их зеркальные копии. -->
+      <div class="bouquet" data-bouquet aria-hidden="true">
+        <div class="bouquet__frame">
+          <span class="bq bq--ma" data-i="4"><img src="assets/img/calla-a.webp" width="349" height="590" alt="" decoding="async" loading="lazy"></span>
+          <span class="bq bq--mb" data-i="2"><img src="assets/img/calla-b.webp" width="276" height="697" alt="" decoding="async" loading="lazy"></span>
+          <span class="bq bq--a" data-i="0"><img src="assets/img/calla-a.webp" width="349" height="590" alt="" decoding="async" loading="lazy"></span>
+          <span class="bq bq--b" data-i="1"><img src="assets/img/calla-b.webp" width="276" height="697" alt="" decoding="async" loading="lazy"></span>
+          <span class="bq bq--c" data-i="3"><img src="assets/img/calla-c.webp" width="337" height="524" alt="" decoding="async" loading="lazy"></span>
+        </div>
+      </div>
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section-title" id="format-title">Современный формат</h2>
+        </header>
+        <ol class="numlist">
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">1</span>
+            <div>
+              <h3 class="numlist__title caps">Удобно и просто</h3>
+              <div class="numlist__text">
+                <p>Отправить пригласительный так же легко, как отправить сообщение друзьям и близким.</p>
+                <p>Гости могут просматривать приглашение в любое время и в любом месте.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">2</span>
+            <div>
+              <h3 class="numlist__title caps">Экономия времени и расходов</h3>
+              <div class="numlist__text">
+                <p>Быстрое создание и распространение пригласительных.</p>
+                <p>Отсутствие затрат на печать и пересылку бумажных версий.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">3</span>
+            <div>
+              <h3 class="numlist__title caps">Настройка приглашений</h3>
+              <div class="numlist__text">
+                <p>Возможность добавить различные тематические блоки в структуру по вашим задачам: распишите программу мероприятия, объявите о дресс-коде, добавьте ссылку на фото- и видеоматериалы.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">4</span>
+            <div>
+              <h3 class="numlist__title caps">Креативные дизайны</h3>
+              <div class="numlist__text">
+                <p>Выбирайте и настраивайте дизайн пригласительного в соответствии с тематикой вашей свадьбы: цвета, фотографии и декоративные элементы.</p>
+                <p>Добавьте анимацию, чтобы сделать приглашение более интерактивным и запоминающимся.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">5</span>
+            <div>
+              <h3 class="numlist__title caps">Анкета обратной связи</h3>
+              <div class="numlist__text">
+                <!-- Текст изменён относительно эталона: там обещали уведомления и Google-таблицу.
+                     По решению 7 из PLAN.md ответы хранятся на нашем сервере и видны паре на закрытой странице. -->
+                <p>Легко собирать ответы гостей и вести список участников: видно, кто принял приглашение, а также предпочтения гостей по напиткам.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">6</span>
+            <div>
+              <h3 class="numlist__title caps">Сохранение воспоминаний</h3>
+              <div class="numlist__text">
+                <p>Электронные приглашения сохраняются на 1 год после мероприятия.</p>
+                <p>Разместите ссылку на фото- и видеоматериалы, поделитесь ею со своими гостями.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Варианты дизайна ===== -->
+    <section class="section section--soft" id="variants" aria-labelledby="variants-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section-title" id="variants-title">Варианты дизайна</h2>
+          <p class="section-lead">Выберите вариант дизайна, который вам понравился. Вы можете доработать дизайн или разработать эксклюзивное приглашение только для вашей свадьбы.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal" id="maket-1">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 1: нежный розовый"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 1</p>
+              <h3 class="card__title caps">Нежность розового</h3>
+              <ul class="card__list">
+                <li>Элегантное пригласительное в нежных розовых тонах</li>
+                <li>Монограмма молодоженов.</li>
+                <li>Лёгкие, изящные линии и шрифты</li>
+                <li>Подходит без использования фото пары.</li>
+                <li>Возможность заменить фон и цветовую гамму в соответствии с вашей свадебной тематикой</li>
+                <li>Выбор наполнения по структуре и блокам</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket1/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="1">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-2">
+            <span class="card__badge">Действует специальная цена!</span>
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 2: серо-голубой"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 2</p>
+              <h3 class="card__title caps">Гармония серо-голубого</h3>
+              <ul class="card__list">
+                <li>Лаконичный дизайн в серо-голубых тонах.</li>
+                <li>Простота и сдержанная строгость.</li>
+                <li>Не требуется использования фотографий или видео пары</li>
+                <li>Возможна замена фона, цветовой гаммы под концепцию свадьбы</li>
+                <li>Выбор наполнения по структуре и блокам пригласительного</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket2/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="2">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-3">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 3: танец цветов"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 3</p>
+              <h3 class="card__title caps">Танец цветов</h3>
+              <ul class="card__list">
+                <li>Лёгкая романтичная цветочная композиция</li>
+                <li>Оригинальная анимация, добавляющая динамики</li>
+                <li>Прекрасно смотрится без использования фотографий пары</li>
+                <li>Возможность заменить цветы и фон в соответствии с вашей свадебной тематикой</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket3/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="3">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-4">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 4: чёрно-белый минимализм"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 4</p>
+              <h3 class="card__title caps">Чёрно-белый минимализм</h3>
+              <ul class="card__list">
+                <li>Утончённый чёрно-белый дизайн в минималистичном стиле.</li>
+                <li>Анимация, которая придаёт динамичность пригласительному.</li>
+                <li>Возможность размещения ваших фото.</li>
+                <li>Выбор наполнения по структуре и блокам.</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket4/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="4">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-5">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 5: цветочная симфония"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 5</p>
+              <h3 class="card__title caps">Цветочная симфония</h3>
+              <ul class="card__list">
+                <li>Изящное приглашение на свадьбу.</li>
+                <li>Использование темы полевых цветов и природных тонов.</li>
+                <li>Идеально подходит, если вы не планируете использовать совместные фотографии в пригласительном.</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket5/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="5">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-6">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 6: романтическая история"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 6</p>
+              <h3 class="card__title caps">Романтическая история</h3>
+              <ul class="card__list">
+                <li>Тёплый и уютный дизайн, вдохновлённый винтажными фотоальбомами.</li>
+                <li>Разместите ваши лучшие совместные фотографии, рассказывая историю вашей любви.</li>
+                <li>Если у вас нет подходящих совместных фото, подберём для вас нейтральные изображения.</li>
+                <li>Возможность изменить фон и цветовую гамму в соответствии с визуальным стилем вашей свадьбы.</li>
+                <li>Расскажите о важных деталях, времени и месте торжества так, как это будет удобно именно вам</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket6/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="6">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-7">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 7: золотые блёстки на тёмном"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 7</p>
+              <h3 class="card__title caps">Завораживающие блёстки</h3>
+              <ul class="card__list">
+                <li>Тёмный дизайн с вихрем из золотых блёсток</li>
+                <li>Видео и анимация придают динамичность, создавая волшебную атмосферу</li>
+                <li>Приглашение идеально подойдёт, если вы предпочитаете не использовать свои фото или видео.</li>
+                <li>Гибкость в настройке структуры и содержания.</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket7/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="7">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" id="maket-8">
+            <div class="card__media">
+              <span class="ph card__shot" data-ph="Превью макета 8: страницы любви"></span>
+              <span class="ph card__phone" data-ph="Телефон"></span>
+            </div>
+            <div class="card__body">
+              <p class="card__num script">макет 8</p>
+              <h3 class="card__title caps">Страницы любви</h3>
+              <ul class="card__list">
+                <li>Современный дизайн в журнальном стиле.</li>
+                <li>Идеально подходит для использования ваших фото.</li>
+                <li>Если у вас нет подходящих совместных фотографий, подберём для вас нейтральные изображения.</li>
+                <li>Возможность изменить фон и цветовую гамму в соответствии с концепцией вашей свадьбы.</li>
+                <li>Возможность настройки структуры и содержания приглашения, выбирая блоки информации.</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--sm btn--ghost" href="maket8/">Посмотреть</a>
+                <button class="btn btn--sm" type="button" data-order-maket="8">Заказать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Стоимость =====
+         Цены взяты из карточек эталона: 3 500 / 5 500 / 12 000 / 2 500 ₽. В форме эталона стояли другие
+         (3 000 / 5 000 / 10 000 / 2 200). Нужно уточнить у заказчика, какие верные. -->
+    <section class="section" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section-title" id="prices-title">Стоимость</h2>
+          <p class="section-lead">Выберите тариф с нужными функциями: от базовой настройки до продвинутого дизайна. Предлагаем 3 варианта создания пригласительного.</p>
+        </header>
+
+        <div class="tariffs">
+          <article class="tariff reveal">
+            <span class="tariff__tag" aria-hidden="true">Тариф 1</span>
+            <h3 class="tariff__name caps">Базовый</h3>
+            <p class="tariff__lead">Используем макет выбранного вами дизайна в качестве шаблона.</p>
+            <p class="tariff__sub">Что можем изменить:</p>
+            <ul class="tariff__list">
+              <li>Персонализация текста: имена молодоженов, приветственная фраза, название ресторана и его геопозиция, дата мероприятия, программа дня, цвет дресс-кода, настройка данных получения анкеты гостей, контакты организатора.</li>
+              <li>Фото вашей пары в макетах №4, 5 и 6 на ваши фото.</li>
+              <li>Оставляем блоки, которые соответствуют вашим задачам и предпочтениям.</li>
+            </ul>
+            <div class="tariff__foot">
+              <p class="tariff__term">Срок создания 2–3 дня</p>
+              <p class="tariff__price">3 500 ₽</p>
+              <button class="btn btn--block" type="button" data-order-tariff="basic">Заказать</button>
+            </div>
+          </article>
+
+          <article class="tariff reveal">
+            <span class="tariff__tag" aria-hidden="true">Тариф 2</span>
+            <h3 class="tariff__name caps">Продвинутый</h3>
+            <p class="tariff__lead">Создаём приглашение на основе выбранного вами макета.</p>
+            <p class="tariff__sub">Что входит в тариф:</p>
+            <ul class="tariff__list">
+              <li>Полная замена текста: вы можете написать собственные слова приглашения к празднику.</li>
+              <li>Замена всех фотографий пары. Подбор фото, если нет своих.</li>
+              <li>Индивидуальный выбор структуры и дополнение блоков: вы можете выбрать, какие элементы важны для вашего приглашения, добавить блоки, которых нет в шаблоне.</li>
+              <li>Настройка фона и цветовой гаммы: подберём палитру, которая будет гармонично сочетаться с концепцией вашей свадьбы.</li>
+              <li>Дополнение изображениями и персональными деталями согласно вашей свадебной теме.</li>
+            </ul>
+            <div class="tariff__foot">
+              <p class="tariff__term">Срок создания 3–5 дней</p>
+              <p class="tariff__price">5 500 ₽</p>
+              <button class="btn btn--block" type="button" data-order-tariff="advanced">Заказать</button>
+            </div>
+          </article>
+
+          <article class="tariff reveal">
+            <span class="tariff__tag" aria-hidden="true">Тариф 3</span>
+            <h3 class="tariff__name caps">VIP: индивидуальный</h3>
+            <p class="tariff__lead">Эксклюзивная разработка дизайна пригласительного.</p>
+            <p class="tariff__sub">Уникальный подход:</p>
+            <ul class="tariff__list">
+              <li>Заполнение анкеты: вы поделитесь своими идеями, предпочтениями и темами, которые вам близки.</li>
+              <li>Выбор и утверждение дизайн-концепции: на основе референсов предложим несколько концепций.</li>
+              <li>Разработка дизайна: создадим несколько вариантов дизайна, которые будут включать в себя обложку и один блок содержимого.</li>
+              <li>Создание остальных блоков.</li>
+              <li>Передача пригласительного, которое будет полностью готово к отправке вашим гостям.</li>
+            </ul>
+            <div class="tariff__foot">
+              <p class="tariff__term">Срок создания 5–7 дней</p>
+              <p class="tariff__price">12 000 ₽</p>
+              <button class="btn btn--block" type="button" data-order-tariff="vip">Заказать</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="tariffs tariffs--extra">
+          <article class="tariff reveal">
+            <h3 class="tariff__name caps">Дополнительные услуги</h3>
+            <div class="extras">
+              <div class="extras__row">
+                <p class="extras__text">Каждый дополнительный блок, который не входит в дизайн для тарифа «Базовый»</p>
+                <p class="extras__price">+ 300 ₽</p>
+              </div>
+              <div class="extras__row">
+                <p class="extras__text">Срочность выполнения заказа за 1 день для тарифов «Базовый» и «Продвинутый»</p>
+                <p class="extras__price">+ 1 000 ₽</p>
+              </div>
+              <div class="extras__row">
+                <p class="extras__text">Срочность выполнения заказа за 3 дня для тарифа «Индивидуальный»</p>
+                <p class="extras__price">+ 3 000 ₽</p>
+              </div>
+              <div class="extras__row">
+                <p class="extras__text">Именные пригласительные: для каждого гостя будет сформирована дополнительная ссылка</p>
+                <p class="extras__price">+ 200 ₽/шт.</p>
+              </div>
+            </div>
+            <div class="tariff__foot">
+              <button class="btn btn--block" type="button" data-order-tariff="">Заказать</button>
+            </div>
+          </article>
+
+          <article class="tariff tariff--accent reveal">
+            <span class="tariff__tag" aria-hidden="true">Акция</span>
+            <h3 class="tariff__name caps">Спеццена для макета №2</h3>
+            <p class="tariff__sub">Условия:</p>
+            <ul class="tariff__list">
+              <li>Используем этот макет в качестве шаблона.</li>
+              <li>Меняем только текст согласно вашим данным.</li>
+              <li>Сохраняем необходимые вам блоки.</li>
+              <li>Фон и фотографии остаются без изменений.</li>
+            </ul>
+            <span class="ph promo__shot" data-ph="Превью макета 2"></span>
+            <div class="tariff__foot">
+              <p class="tariff__term">Срок создания 1–2 дня</p>
+              <p class="tariff__price">2 500 ₽</p>
+              <button class="btn btn--block" type="button" data-order-maket="2" data-order-tariff="special">Заказать</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Процесс работы ===== -->
+    <section class="section section--soft" id="process" aria-labelledby="process-title">
+      <span class="ph decor decor--silk" data-ph="Декор: шёлк и цветы" aria-hidden="true"></span>
+      <span class="ph decor decor--glass" data-ph="Декор: бокалы" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section-title" id="process-title">Процесс работы</h2>
+        </header>
+        <ol class="numlist">
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">1</span>
+            <div>
+              <h3 class="numlist__title caps">Выбор макета и стоимости</h3>
+              <div class="numlist__text">
+                <p>Начните с выбора макета, который соответствует вашему стилю и тематике мероприятия.</p>
+                <p>Затем определитесь с подходящим вариантом цены, учитывая ваши потребности и бюджет.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">2</span>
+            <div>
+              <h3 class="numlist__title caps">Заполнение анкеты</h3>
+              <div class="numlist__text">
+                <p>После выбора макета заполните простую анкету с необходимыми данными: датой, временем, местом и другими важными деталями.</p>
+                <p>Это позволит нам лучше понять ваши желания.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">3</span>
+            <div>
+              <!-- В эталоне заголовок шага был «Настройка приглашений», а текст про предоплату. Заголовок исправлен. -->
+              <h3 class="numlist__title caps">Предоплата</h3>
+              <div class="numlist__text">
+                <p>Для закрепления вашего заказа потребуется предоплата в размере 50% от стоимости.</p>
+                <p>Это позволит нам начать работу над вашим пригласительным.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">4</span>
+            <div>
+              <h3 class="numlist__title caps">Разработка</h3>
+              <div class="numlist__text">
+                <p>В зависимости от выбранного пакета мы начинаем разработку вашего пригласительного.</p>
+                <p>Сроки будут указаны заранее, чтобы вы могли планировать свои действия.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">5</span>
+            <div>
+              <h3 class="numlist__title caps">Утверждение и передача сайта</h3>
+              <div class="numlist__text">
+                <p>После завершения работы мы направим вам предварительную версию для утверждения.</p>
+                <p>Убедитесь, что все данные правильные и соответствуют вашим ожиданиям.</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item reveal">
+            <span class="numlist__num" aria-hidden="true">6</span>
+            <div>
+              <h3 class="numlist__title caps">Оплата работы</h3>
+              <div class="numlist__text">
+                <p>Когда вы будете довольны результатом, состоится окончательная оплата работы.</p>
+                <p>Мы уверены, что вам понравится то, что мы сделали для вас!</p>
+              </div>
+            </div>
+          </li>
+          <li class="numlist__item numlist__item--wide reveal">
+            <span class="numlist__num" aria-hidden="true">7</span>
+            <div>
+              <h3 class="numlist__title caps">Поддержка на протяжении 1 года</h3>
+              <div class="numlist__text">
+                <p>Ваш пригласительный будет доступен вам и вашим гостям в течение одного года.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Отправьте заявку ===== -->
+    <section class="section" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section-title" id="order-title">Отправьте заявку</h2>
+          <p class="section-lead">Начните создавать приглашение своей мечты уже сегодня!</p>
+        </header>
+
+        <div class="order order--panel reveal">
+          <form class="form js-form" data-form="order" action="#" method="post" autocomplete="on">
+            <div class="field">
+              <label class="field__label" for="order-name">Ваше имя <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="order-name" name="name" type="text" autocomplete="name" required aria-describedby="order-name-err">
+              <p class="field__error" id="order-name-err" role="alert"></p>
+            </div>
+            <div class="field-row field-row--2">
+              <div class="field">
+                <label class="field__label" for="order-phone">Телефон</label>
+                <input class="input" id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" aria-describedby="order-phone-err">
+                <p class="field__error" id="order-phone-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="order-tg">Telegram</label>
+                <input class="input" id="order-tg" name="telegram" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username" aria-describedby="order-tg-err">
+                <p class="field__error" id="order-tg-err" role="alert"></p>
+              </div>
+            </div>
+            <p class="consent">Нужен хотя бы один способ связи: телефон или Telegram.</p>
+            <div class="field">
+              <label class="field__label" for="order-date">Дата мероприятия</label>
+              <input class="input" id="order-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label class="field__label" for="order-maket">Макет</label>
+              <select class="select" id="order-maket" name="maket">
+                <option value="">Подберём вместе</option>
+                <option value="1">Макет №1. Нежность розового</option>
+                <option value="2">Макет №2. Гармония серо-голубого</option>
+                <option value="3">Макет №3. Танец цветов</option>
+                <option value="4">Макет №4. Чёрно-белый минимализм</option>
+                <option value="5">Макет №5. Цветочная симфония</option>
+                <option value="6">Макет №6. Романтическая история</option>
+                <option value="7">Макет №7. Завораживающие блёстки</option>
+                <option value="8">Макет №8. Страницы любви</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="order-tariff">Тариф</label>
+              <select class="select" id="order-tariff" name="tariff">
+                <option value="">Пока не решили</option>
+                <option value="basic">Тариф №1. Базовый, 3 500 ₽</option>
+                <option value="advanced">Тариф №2. Продвинутый, 5 500 ₽</option>
+                <option value="vip">Тариф №3. VIP: индивидуальный, 12 000 ₽</option>
+                <option value="special">Спеццена, макет №2, 2 500 ₽</option>
+              </select>
+            </div>
+            <fieldset class="field fieldset">
+              <legend class="field__label">Дополнительные услуги</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="extras" value="Дополнительный блок, +300 ₽"><span>Дополнительный блок <small>+300 ₽</small></span></label>
+                <label class="check"><input type="checkbox" name="extras" value="Срочность за 1 день (Базовый, Продвинутый), +1 000 ₽"><span>Срочность за 1 день для тарифов «Базовый» и «Продвинутый» <small>+1 000 ₽</small></span></label>
+                <label class="check"><input type="checkbox" name="extras" value="Срочность за 3 дня (Индивидуальный), +3 000 ₽"><span>Срочность за 3 дня для тарифа «Индивидуальный» <small>+3 000 ₽</small></span></label>
+                <label class="check"><input type="checkbox" name="extras" value="Именные пригласительные, +200 ₽ за имя"><span>Именные пригласительные <small>+200 ₽ за имя</small></span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="order-comment">Комментарий</label>
+              <textarea class="textarea" id="order-comment" name="comment" rows="3"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="field">
+              <label class="check consent"><input type="checkbox" name="consent" required aria-describedby="order-consent-err"><span>Я согласен(на) на <a href="consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+              <p class="field__error" id="order-consent-err" role="alert"></p>
+            </div>
+            <button class="btn btn--block" type="submit">Отправить</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Вопросы ===== -->
+    <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <h2 class="faq-title caps reveal" id="faq-title">Часто задаваемые вопросы</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>Что делать, если нет подходящих фотографий для сайта?</summary>
+            <p class="faq__body">Не переживайте! Мы поможем подобрать нейтральные изображения, которые соответствуют тематике вашего события. Ваши пригласительные будут выглядеть стильно и профессионально!</p>
+          </details>
+          <details>
+            <summary>Как долго будет работать ссылка на пригласительные?</summary>
+            <p class="faq__body">Ссылка будет действовать в течение одного года со дня проведения мероприятия. Так вы сможете поделиться фото- и видеоматериалами со свадьбы с вашими гостями.</p>
+          </details>
+          <details>
+            <summary>Куда приходят ответы на ваш опросник?</summary>
+            <!-- В эталоне: «Ответы сохраняются в Google-таблицу». Изменено по решению 7 из PLAN.md. -->
+            <p class="faq__body">Ответы гостей сохраняются на нашем сервере. Мы дадим вам закрытую ссылку: на ней виден список гостей, кто придёт и с кем, и его можно скачать в Excel.</p>
+          </details>
+          <details>
+            <summary>Можно ли сделать именные пригласительные?</summary>
+            <p class="faq__body">Да, мы предлагаем создание именных пригласительных. Для каждого гостя будет действовать отдельная ссылка. Эта дополнительная услуга стоит 200 рублей за каждое имя.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section-title" id="contacts-title">Свяжитесь с нами</h2>
+          <p class="section-lead">Есть вопросы или нужна помощь? Мы всегда рады помочь! Напишите нам, позвоните или отправьте форму обратной связи, чтобы получить быстрый ответ.</p>
+        </header>
+
+        <div class="contacts__grid">
+          <div class="reveal reveal--left">
+            <a class="contacts__phone" href="tel:+79184160060">+7 (918) 416-00-60</a>
+            <div class="contacts__social">
+              <a class="social" href="https://max.ru/u/f9LHodD0cOLTQ31FaFjJ5az6rio_gtUWbKBgE6ebqb34XPqYJ-lYTygj1Rk" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a>
+              <a class="social" href="https://t.me/alloynka" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.8 1.6.1 1.9l4.7 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.7.5 1.6.1 1.8-.7L23 4.9c.2-.9-.7-1.7-1.5-1.4Z"/><path d="m7.6 14.1 10.2-6.5"/></svg>
+              </a>
+              <a class="social" href="mailto:elena.borodina.designer@yandex.ru" aria-label="Написать на почту">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal reveal--right">
+            <form class="form js-form" data-form="contact" action="#" method="post" autocomplete="on">
+              <div class="field">
+                <label class="field__label" for="c-name">Ваше имя <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err">
+                <p class="field__error" id="c-name-err" role="alert"></p>
+              </div>
+              <div class="field-row field-row--2">
+                <div class="field">
+                  <label class="field__label" for="c-phone">Телефон</label>
+                  <input class="input" id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" aria-describedby="c-phone-err">
+                  <p class="field__error" id="c-phone-err" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="c-tg">Telegram</label>
+                  <input class="input" id="c-tg" name="telegram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username" aria-describedby="c-tg-err">
+                  <p class="field__error" id="c-tg-err" role="alert"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="c-comment">Ваш запрос</label>
+                <textarea class="textarea" id="c-comment" name="comment" rows="3"></textarea>
+              </div>
+              <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field">
+                <label class="check consent"><input type="checkbox" name="consent" required aria-describedby="c-consent-err"><span>Я согласен(на) на <a href="consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+                <p class="field__error" id="c-consent-err" role="alert"></p>
+              </div>
+              <button class="btn btn--block" type="submit">Отправить</button>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__in">
+      <p>Электронные приглашения на свадьбу</p>
+      <p class="site-footer__links">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="consent.html">Согласие на обработку данных</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== Попап: короткая заявка из шапки ===== -->
+  <dialog class="modal" id="modal-request" aria-labelledby="modal-request-title">
+    <button class="modal__close" type="button" data-close-modal aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="modal__body">
+      <h2 class="modal__title" id="modal-request-title">Отправьте заявку</h2>
+      <p class="modal__lead">Начните создавать приглашение своей мечты уже сегодня!</p>
+      <form class="form js-form" data-form="request-popup" action="#" method="post" autocomplete="on">
+        <div class="field">
+          <label class="field__label" for="p-name">Ваше имя <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err">
+          <p class="field__error" id="p-name-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="p-phone">Телефон</label>
+          <input class="input" id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" aria-describedby="p-phone-err">
+          <p class="field__error" id="p-phone-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="p-tg">Telegram</label>
+          <input class="input" id="p-tg" name="telegram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username" aria-describedby="p-tg-err">
+          <p class="field__error" id="p-tg-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="p-comment">Комментарий</label>
+          <textarea class="textarea" id="p-comment" name="comment" rows="3"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field">
+          <label class="check consent"><input type="checkbox" name="consent" required aria-describedby="p-consent-err"><span>Я согласен(на) на <a href="consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+          <p class="field__error" id="p-consent-err" role="alert"></p>
+        </div>
+        <button class="btn btn--block" type="submit">Отправить</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/popup.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/landing.js" defer></script>
+  <script src="assets/js/champagne.js?v=3" defer></script>
+  <script src="assets/js/ring.js?v=3" defer></script>
+  <script src="assets/js/bouquet.js?v=2" defer></script>
+</body>
+</html>
