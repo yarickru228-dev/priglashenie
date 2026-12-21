@@ -51,12 +51,16 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-img, svg { display: block; max-width: 100%; }
-h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-a { color: inherit; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
+/* Сброс элементов лежит в слое base: слои React-острова (Tailwind, assets/app/variants.css) объявлены позже
+   и перебивают его, поэтому отступы и шрифты утилит работают. Классы сайта слоёв не имеют и сильнее обоих. */
+@layer base {
+  img, svg { display: block; max-width: 100%; }
+  h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+}
 
 :focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; border-radius: 4px; }
 

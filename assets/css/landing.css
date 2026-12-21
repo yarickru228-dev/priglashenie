@@ -376,6 +376,9 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 
 /* ---------- варианты дизайна ---------- */
 
+/* карусель айфонов растянута на всю ширину окна: лишнее по бокам не даёт горизонтальной прокрутки */
+#variants { overflow-x: clip; }
+
 .cards { display: grid; gap: clamp(20px, 3vw, 32px); grid-template-columns: 1fr; }
 @media (min-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } }
 

@@ -21,7 +21,8 @@
   <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=4">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/landing.css?v=45">
+  <link rel="stylesheet" href="assets/css/landing.css?v=46">
+  <link rel="stylesheet" href="assets/app/variants.css?v=1">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
 <body>
@@ -184,6 +185,9 @@
           <p class="section-lead">Выберите вариант дизайна, который вам понравился. Вы можете доработать дизайн или разработать эксклюзивное приглашение только для вашей свадьбы.</p>
         </header>
 
+        <!-- Без JS остаются карточки списком. React-остров (app/, сборка assets/app/variants.js) читает эти же карточки
+             и заменяет их каруселью из айфонов. Тексты макетов правим здесь. -->
+        <div id="variants-root">
         <div class="cards">
           <article class="card reveal" id="maket-1">
             <div class="card__media">
@@ -357,6 +361,7 @@
               </div>
             </div>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -781,5 +786,6 @@
   <script src="assets/js/champagne.js?v=3" defer></script>
   <script src="assets/js/ring.js?v=3" defer></script>
   <script src="assets/js/bouquet.js?v=8" defer></script>
+  <script src="assets/app/variants.js?v=1" type="module"></script>
 </body>
 </html>

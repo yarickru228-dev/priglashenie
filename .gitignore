@@ -10,3 +10,6 @@ assets/fonts/candidates/
 assets/img/champagne-bottle.jpg
 assets/img/champagne-pop.webp
 assets/img/champagne-layers.json
+
+# Пакеты для сборки React-острова (app/). Готовая сборка лежит в assets/app/ и в репозитории остаётся.
+app/node_modules/
