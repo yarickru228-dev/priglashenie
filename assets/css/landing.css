@@ -122,17 +122,34 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    К краям фон растворяется в белый, чтобы стыки с соседними блоками не резали глаз.
    Выбран вариант «акварель как есть». Для другой палитры меняются переменные: --bg-o (прозрачность),
    --bg-f (фильтр цвета), --bg-tint с --bg-blend (цветная дымка поверх). */
-.champagne__bg {
+.champagne__bg, .format__bg {
   --bg-o: .5; --bg-f: none; --bg-tint: transparent; --bg-blend: normal;
   position: absolute; inset: 0; z-index: 0; pointer-events: none; isolation: isolate; overflow: hidden;
   -webkit-mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%);
           mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%);
 }
-.champagne__bg-img {
+.champagne__bg-img, .format__bg-img {
   display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 40% 50%;
   transform: scaleX(-1); opacity: var(--bg-o); filter: var(--bg-f);
 }
-.champagne__bg::after { content: ""; position: absolute; inset: 0; background: var(--bg-tint); mix-blend-mode: var(--bg-blend); }
+.champagne__bg::after, .format__bg::after { content: ""; position: absolute; inset: 0; background: var(--bg-tint); mix-blend-mode: var(--bg-blend); }
+
+/* Фон «Современного формата»: акварель «невеста кидает букет», тот же фильтр, что у шампанского
+   (полупрозрачность --bg-o и растворение краёв). Секция высокая, а фото широкое, поэтому оно не растягивается
+   на всю секцию (так остались бы одни лица крупным планом), а лежит сверху целиком, по ширине окна.
+   Края растворяются в кремовый со всех сторон; низ уходит плавно, под фактами 5 и 6 фон чистый.
+   Фон лежит под текстом и всем остальным: секция собирает свой слой (isolation), фон уходит на дно. */
+#format { isolation: isolate; }
+.format__bg {
+  z-index: -1; inset: 0 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+.format__bg-img { position: absolute; inset: 0; transform: none; object-position: 50% 40%; }
 
 /* Заголовок и кадр с бутылкой лежат в одной ячейке: заголовок позади, бутылка поверх */
 .champagne__in {

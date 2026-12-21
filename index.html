@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/landing.css?v=15">
+  <link rel="stylesheet" href="assets/css/landing.css?v=18">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
 <body>
@@ -89,6 +89,10 @@
 
     <!-- ===== Современный формат ===== -->
     <section class="section section--ring" id="format" aria-labelledby="format-title">
+      <!-- фон: акварель «невеста кидает букет», фильтр тот же, что у шампанского (.format__bg в landing.css) -->
+      <div class="format__bg" aria-hidden="true">
+        <img class="format__bg-img" src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" decoding="async" loading="lazy">
+      </div>
       <!-- кольцо: бриллиант летит к оправе по мере прокрутки и садится на место (assets/js/ring.js) -->
       <div class="ring" data-ring aria-hidden="true">
         <div class="ring__tilt">
