@@ -14,10 +14,15 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Когда играть. Точка вылета (низ букета у левого края) ползёт вверх по экрану.
-     Конец: она дошла до нижнего края окна, последний цветок уже на месте.
-     Начало: выше точки вылета на START_AHEAD ширин кадра, то есть в окно только заглядывает верх букета. */
+     Начало: бриллиант уже встал в кольцо (ring.js, верх кольца на RING_END высоты окна), и зритель пролистал
+     ещё DELAY высоты окна. Так анимацию цветов видно с первого кадра, а не с середины.
+     Конец: точка вылета дошла до нижнего края окна, последний цветок на месте. Если от начала до этого
+     меньше MIN_RUN высоты окна, конец отодвигается, иначе все пять цветков проскочат за один жест. */
+  var RING_END = 0.34;           /* то же число, что END в ring.js: когда бриллиант садится на кольцо */
+  var DELAY = 0.1;               /* сколько ещё пролистать после стыковки, в долях высоты окна */
   var END = 1;                   /* доля высоты окна: 1 = нижний край окна */
-  var START_AHEAD = 1;           /* за сколько ширин кадра до конца трогается первый цветок */
+  var MIN_RUN = 0.4;             /* наименьшая длина анимации, в долях высоты окна */
+  var ring = document.querySelector("[data-ring]");
   var GAP = 0.13;                /* на сколько начало каждого следующего цветка позже предыдущего (доля пути) */
   var SPAN = 0.46;               /* какую долю пути занимает выезд одного цветка */
   var REACH = 1.5;               /* на сколько ширин кадра цветок прячется за левый край перед стартом */
@@ -59,9 +64,17 @@
 
   function progress() {
     if (!wFrame) return 0;                               /* букет скрыт (узкий экран): ждём, пока покажут */
+    var vh = window.innerHeight;
     var top = root.getBoundingClientRect().top;          /* высота точки вылета в окне */
-    var end = window.innerHeight * END;
-    return clamp((end + START_AHEAD * wFrame - top) / (START_AHEAD * wFrame), 0, 1);
+    var start;
+    if (ring) {
+      var gap = top - ring.getBoundingClientRect().top;  /* от верха кольца до точки вылета: при прокрутке не меняется */
+      start = vh * (RING_END - DELAY) + gap;
+    } else {
+      start = vh * (END + MIN_RUN);
+    }
+    var end = Math.min(vh * END, start - vh * MIN_RUN);
+    return clamp((start - top) / (start - end), 0, 1);
   }
 
   function finish() {
