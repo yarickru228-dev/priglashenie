@@ -255,18 +255,14 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 }
 /* «Современный формат»: без линий между фактами (в «Процессе работы» они остаются) */
 #format .numlist__item { border: 0; }
-/* Текст фактов (выбор заказчика): шрифт Ardeco, цвет и тон как у заголовка блока (--dark, #333), резкий.
-   В Ardeco одно начертание: чуть уплотняем контур тонкой обводкой того же цвета (векторная, остаётся чёткой,
-   в отличие от синтетического «жирного» браузера). Размытого свечения нет: оно делало буквы мыльными. Вместо него
-   жёсткая светлая кайма в 1 px, чтобы фото не сливалось с буквами. Цифры бронзовые (как кольцо). */
+/* Текст фактов (выбор заказчика): шрифт Ardeco, цвет и тон как у заголовка блока (--dark, #333), без обводки
+   и без теней: ни контура, ни свечения (свечение делало буквы мыльными). Цифры бронзовые (как кольцо). */
 #format .numlist__num { color: #B07F58; }
 #format .numlist__title,
 #format .numlist__text {
   font-family: "Ardeco", "Oranienbaum", Georgia, "Times New Roman", serif;
   font-weight: 400; font-synthesis: none;
   color: var(--dark);
-  -webkit-text-stroke: .02em var(--dark);
-  text-shadow: 1px 0 0 var(--bg), -1px 0 0 var(--bg), 0 1px 0 var(--bg), 0 -1px 0 var(--bg);
   text-rendering: geometricPrecision;
 }
 #format .numlist__title { font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: .06em; }
