@@ -307,7 +307,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    края окна, так что срез стеблей остаётся за экраном и букет будто растёт из-за края. Положение букета
    при выезде задаёт bouquet.js. */
 .bouquet {
-  --bq-w: clamp(496px, calc(496px + (100vw - 1100px) * 1.15), 954px);   /* ширина кадра: 496 px при 1100, 887 px при 1440, не больше 954 px */
+  --bq-w: clamp(432px, calc(432px + (100vw - 1100px) * 1), 830px);   /* ширина кадра: 432 px при 1100, 772 px при 1440, не больше 830 px (раньше было на 15% больше) */
   --bq-angle: 58deg;                          /* наклон букета от вертикали: чем больше, тем сильнее он лежит */
   position: absolute; z-index: 0; pointer-events: none; display: none;
   left: calc(var(--bq-w) * -.0436); bottom: clamp(150px, 15vw, 230px); width: 0; height: 0;
