@@ -52,6 +52,30 @@
     cos = Math.cos(a); sin = Math.sin(a);
   }
 
+  /* Где стоит букет по вертикали. Слева у него два пустых ряда фактов (во втором и третьем ряду факты справа), и он
+     лежит в них по центру между первым рядом и четвёртым: ни листья, ни цветки не задевают текст. Ряды сами
+     подбираются в CSS (--fmt-row), здесь мы только считаем центр по настоящим высотам. offsetTop не зависит от
+     transform, поэтому появление фактов (.reveal) расчёт не сдвигает. Видимые края букета от точки вылета
+     (угол 58°): вверх 0,8234 и вниз 0,023 ширины кадра; если поменять --bq-angle или картинку, пересчитать. */
+  var sec = root.closest ? root.closest("section") : null;
+  var K_TOP = 0.8234, K_LOW = 0.023;
+
+  function offTop(el) {
+    var y = 0;
+    while (el && el !== sec) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
+  function place() {
+    if (!wFrame || !sec) return;                         /* букет скрыт (узкий экран) */
+    var li = sec.querySelectorAll(".numlist__item");
+    if (li.length < 5) return;
+    var rowEnd = Math.max(offTop(li[0]) + li[0].offsetHeight, offTop(li[1]) + li[1].offsetHeight);   /* низ первого ряда */
+    var rowStart = offTop(li[4]);                        /* верх четвёртого ряда */
+    var pivot = (rowEnd + rowStart) / 2 + (K_TOP - K_LOW) * wFrame / 2;   /* точка вылета: центр видимого букета ниже неё на (K_TOP-K_LOW)/2 */
+    root.style.setProperty("--bq-bottom", (sec.offsetHeight - pivot).toFixed(1) + "px");
+  }
+
   function render(p) {
     for (var i = 0; i < items.length; i++) {
       var t = clamp((p - i * GAP) / span, 0, 1);
@@ -109,11 +133,19 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       measure();
+      place();
       if (!done) { render(maxP); step(); }
     }, 120);
   }
 
   measure();
+  place();
+  /* шрифт facts подгружается позже (swap) и перестраивает строки; ряды меняют высоту, букет надо переставить */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); place(); });
+  if (window.ResizeObserver && sec) {
+    var nl = sec.querySelector(".numlist");
+    if (nl) new ResizeObserver(function () { place(); }).observe(nl);
+  }
   if (reduce) { finish(); root.classList.add("is-ready"); return; }
 
   maxP = progress();
