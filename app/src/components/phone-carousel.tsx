@@ -31,6 +31,9 @@ type Props = {
 /** Высота айфона к ширине (146,6 на 71,6 мм). */
 const RATIO = 146.6 / 71.6
 
+/** Просвет между соседними телефонами в долях ширины телефона (0,16 это примерно 45 px при 1440). */
+const GAP = 0.16
+
 export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты дизайна" }: Props) {
   const n = slides.length
   const rootRef = React.useRef<HTMLDivElement>(null)
@@ -59,7 +62,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       W = Math.max(1, stage.clientWidth)
       H = Math.max(1, stage.clientHeight)
       pw = Math.round(Math.min(W < 640 ? W * 0.56 : W * 0.24, (H * 0.8) / RATIO))
-      step = pw * 0.96
+      step = pw * (1 + GAP)
       stage.style.setProperty("--pw", pw + "px")
       stage.style.setProperty("--ph", Math.round(pw * RATIO) + "px")
       kick()
