@@ -151,23 +151,34 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    Фон лежит под текстом и всем остальным: секция собирает свой слой (isolation), фон уходит на дно. */
 #format {
   isolation: isolate;
-  /* Промежуток с прошлым блоком минимальный: заголовок стоит на одном отступе от края, равном отступу внутри факта
-     (--fmt-item). Отступы сверху и снизу одинаковые: от края блока до заголовка и от последней строки до края.
-     Снизу у последнего факта уже есть свой отступ --fmt-item, поэтому padding-bottom равен нулю.
+  /* Промежуток с прошлым блоком минимальный: заголовок стоит на --fmt-edge от края блока. Отступы сверху и снизу
+     одинаковые: от края блока до заголовка и от последней строки до края. У последнего факта уже есть свой отступ
+     --fmt-pad, поэтому padding-bottom = --fmt-gap − --fmt-pad. Между рядами фактов получается 2 × --fmt-pad.
      На телефоне к верхнему отступу добавлена полоса 100 px под кольцо (оно высотой около 150 px и стоит справа,
      при меньшей полосе кольцо режет слово «Современный»), и снизу столько же. */
-  --fmt-item: clamp(24px, 4vw, 44px);
-  --fmt-gap: var(--fmt-item);
+  --fmt-edge: clamp(22px, 2vw, 28px);
+  --fmt-pad: clamp(10px, 0.9vw, 13px);
+  --fmt-gap: var(--fmt-edge);
   --fmt-pull: clamp(32px, 5vw, 72px);   /* на сколько градиент заходит вверх, на низ шампанского */
   padding-top: var(--fmt-gap);
-  padding-bottom: calc(var(--fmt-gap) - var(--fmt-item));
+  padding-bottom: calc(var(--fmt-gap) - var(--fmt-pad));
   --fmt-num: #B07F58;                    /* цвет больших цифр: бронза розового золота, как кольцо; на кремовом около 3,3:1 */
 }
-@media (max-width: 899px) { #format { --fmt-gap: calc(100px + var(--fmt-item)); } }
-@media (min-width: 900px) { #format .ring { top: var(--fmt-gap); } }
-/* Нижний отступ блока стал меньше на --section-y, поэтому точка вылета каллов поднимается на столько же:
-   относительно фактов 5 и 6 букет стоит там же, где стоял. */
-#format .bouquet { bottom: calc(clamp(150px, 15vw, 230px) - var(--section-y)); }
+@media (max-width: 899px) { #format { --fmt-gap: calc(100px + var(--fmt-edge)); } }
+/* Кольцо стоит чуть выше и правее верха заголовка: факты теперь плотнее, и иначе кольцо задевало бы заголовок второго факта */
+@media (min-width: 900px) { #format .ring { top: calc(var(--fmt-gap) - 18px); right: -6px; } }
+/* Кольцо чуть меньше прежнего (13vw вместо 14.5vw), а у второго факта справа остаётся место под кольцо:
+   факты придвинуты к заголовку, и иначе кольцо закрывало бы конец заголовка «Экономия времени и денег» и первую строку.
+   Отступ считается от ширины кольца и от того, сколько места слева от края окна занимает контейнер. */
+#format .ring { --ring-w: clamp(116px, 13vw, 250px); }
+@media (min-width: 900px) {
+  #format .numlist__item:nth-child(2) {
+    padding-right: max(clamp(8px, 2vw, 28px), calc(min(13vw, 250px) - max(var(--gutter), (100vw - var(--container)) / 2) + 6px));
+  }
+}
+/* Нижний отступ блока стал меньше: раньше от последней строки до края было --section-y + до 44 px, теперь --fmt-gap.
+   Точка вылета каллов поднимается на ту же разницу: относительно фактов 5 и 6 букет стоит там же, где стоял. */
+#format .bouquet { bottom: calc(clamp(150px, 15vw, 230px) - var(--section-y) - clamp(24px, 4vw, 44px) + var(--fmt-gap)); }
 
 /* Светлый переход от шампанского без лишней высоты: белый градиент заходит вверх на нижний край шампанского
    (там обрезана бутылка) и вниз на верх фото, так что стык растворяется, а пустой полосы между блоками нет.
@@ -265,8 +276,12 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 #format .numlist__item { border: 0; }
 /* Тексты и цифры этого блока крупнее и другого цвета, чем в «Процессе работы» (там остаётся как было) */
 #format .numlist__num { color: var(--fmt-num); }
-#format .numlist__title { font-size: clamp(1.125rem, 1.9vw, 1.4375rem); }
-#format .numlist__text { font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); line-height: 1.6; }
+/* Размер B из выбора заказчика (текст до 22 px, заголовок до 26 px) и шрифт Philosopher. Чтобы блок не стал выше,
+   отступы внутри фактов, колонка цифр, интервалы и межстрочный стали плотнее; факты придвинуты к заголовку. */
+#format .section__head { margin-bottom: clamp(4px, 0.8vw, 12px); }   /* факты стоят вплотную к заголовку */
+#format .numlist__item { padding-block: var(--fmt-pad); grid-template-columns: clamp(64px, 7vw, 100px) 1fr; column-gap: clamp(8px, 1.2vw, 16px); }
+#format .numlist__title { font-size: clamp(1.25rem, 1.8vw, 1.625rem); margin: 2px 0 8px; line-height: 1.2; }
+#format .numlist__text { font-family: "Philosopher", Georgia, "Times New Roman", serif; font-size: clamp(1.1875rem, 1.5vw, 1.375rem); line-height: 1.45; gap: 6px; }
 /* Фото теперь доходит до первых строк, поэтому у текста лёгкое кремовое свечение: буквы не тонут в толпе */
 #format .numlist__title, #format .numlist__text { text-shadow: 0 0 2px var(--bg), 0 0 10px rgba(253, 249, 238, .95), 0 0 22px rgba(253, 249, 238, .8); }
 
