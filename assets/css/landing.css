@@ -158,7 +158,13 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
   --fmt-gap: calc(var(--section-y) + var(--fmt-extra));
   padding-top: var(--fmt-gap);
   padding-bottom: calc(var(--fmt-gap) - clamp(24px, 4vw, 44px));
+  /* Стык с шампанским: нижняя кромка шампанского около 20-35 px на десктопе и 45-50 px на телефоне чисто белая, а сверху
+     у «формата» ещё лежит белый градиент. Вместе выходило белое полотно 65-85 px. Блок заезжает на белый хвост шампанского
+     на --seam-cut (оба края белые, шва не видно). Фото открывается раньше (маска сверху 7% вместо 14%, градиент короче). */
+  --seam-cut: clamp(18px, 1.5vw, 30px);
+  margin-top: calc(-1 * var(--seam-cut));
 }
+@media (max-width: 899px) { #format { --seam-cut: 40px; } }
 @media (max-width: 899px) { #format { --fmt-gap: calc(var(--section-y) + 76px); } }
 @media (min-width: 900px) { #format .ring { top: calc(clamp(30px, 5vw, 70px) + var(--fmt-extra)); } }
 
@@ -166,15 +172,21 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    Лежит над фото, под кольцом и текстом. */
 #format::before {
   content: ""; position: absolute; inset: 0 0 auto 0; z-index: -1; pointer-events: none;
-  height: calc(var(--fmt-gap) * 1.25);
-  background: linear-gradient(to bottom, #fff 0, rgba(255, 255, 255, .86) 22%, rgba(255, 255, 255, .45) 58%, rgba(255, 255, 255, 0) 100%);
+  height: calc(var(--seam-cut) + var(--fmt-gap) * .4);
+  /* Первые --seam-cut px прозрачные: там лежит нижний край шампанского (белый, на нём виден и кончик бутылки, его не закрываем).
+     С кромки шампанского градиент белый и коротко спускается в прозрачный: иначе на кромке была бы ступенька
+     (под шампанским белый фон, под нашим блоком кремовый). */
+  background: linear-gradient(to bottom, transparent 0, transparent calc(var(--seam-cut) - 1px), #fff var(--seam-cut),
+    rgba(255, 255, 255, .55) calc(var(--seam-cut) + var(--fmt-gap) * .1),
+    rgba(255, 255, 255, .2) calc(var(--seam-cut) + var(--fmt-gap) * .22),
+    rgba(255, 255, 255, 0) 100%);
 }
 .format__bg {
   z-index: -2; inset: calc(var(--fmt-gap) * .3) 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, transparent 100%);
           mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-composite: intersect;
 }
@@ -255,18 +267,16 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 }
 /* «Современный формат»: без линий между фактами (в «Процессе работы» они остаются) */
 #format .numlist__item { border: 0; }
-/* Пятый факт опущен под букет, чтобы текст не ложился на листья (пока букет виден, то есть от 1100 px).
-   Отступ даёт --fmt-drop (подобран так, чтобы заголовок факта начинался ниже самого нижнего листа). Блок от этого
-   растёт, а букет прижат к низу блока, поэтому --fmt-lift поднимает его обратно: относительно третьего и четвёртого
-   фактов он остаётся там же, где был. --fmt-sub — на сколько шестой факт выше пятого по высоте (зависит от того,
-   сколько строк занимает текст; подобрано по замерам, при смене текстов фактов проверить). */
+/* Третий ряд («Ответы гостей» и «Сохранение воспоминаний») опущен под букет, чтобы текст не ложился на листья
+   (пока букет виден, то есть от 1100 px). Оба факта опущены на одну величину, поэтому стоят ровно на одном уровне.
+   Отступ даёт --fmt-drop (подобран так, чтобы заголовки начинались ниже самого нижнего листа). Блок растёт ровно на
+   эту величину, а букет прижат к низу блока, поэтому --fmt-lift = --fmt-drop поднимает его обратно: относительно
+   третьего и четвёртого фактов он остаётся там, где был. */
 @media (min-width: 1100px) {
-  #format { --fmt-drop: clamp(210px, 16vw, 240px); --fmt-sub: 70px; --fmt-lift: calc(var(--fmt-drop) - var(--fmt-sub)); }
-  #format .numlist__item:nth-child(5) { margin-top: var(--fmt-drop); }
+  #format { --fmt-drop: clamp(210px, 16vw, 240px); --fmt-lift: var(--fmt-drop); }
+  #format .numlist__item:nth-child(n + 5) { margin-top: var(--fmt-drop); }
   #format .bouquet { bottom: calc(clamp(150px, 15vw, 230px) + var(--fmt-lift)); }
 }
-@media (min-width: 1200px) { #format { --fmt-sub: 41px; } }
-@media (min-width: 1440px) { #format { --fmt-sub: 80px; } }
 
 /* Текст фактов (выбор заказчика): шрифт Ardeco, цвет и тон как у заголовка блока (--dark, #333), без обводки
    и без теней: ни контура, ни свечения (свечение делало буквы мыльными). Цифры бронзовые (как кольцо). */
