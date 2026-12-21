@@ -151,59 +151,30 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    Фон лежит под текстом и всем остальным: секция собирает свой слой (isolation), фон уходит на дно. */
 #format {
   isolation: isolate;
-  /* Промежуток с прошлым блоком минимальный: заголовок стоит на --fmt-edge от края блока. Отступы сверху и снизу
-     одинаковые: от края блока до заголовка и от последней строки до края. У последнего факта уже есть свой отступ
-     --fmt-pad, поэтому padding-bottom = --fmt-gap − --fmt-pad. Между рядами фактов 2 × --fmt-pad и ещё --fmt-rows.
-     От 1100 px снизу добавлен запас --fmt-foot, чтобы нижний цветок букета не обрезался краем блока.
-     На телефоне к верхнему отступу добавлена полоса 100 px под кольцо (оно высотой около 150 px и стоит справа,
-     при меньшей полосе кольцо режет слово «Современный»), и снизу столько же. */
-  --fmt-edge: clamp(22px, 2vw, 28px);
-  --fmt-pad: clamp(10px, 0.9vw, 13px);
-  --fmt-gap: var(--fmt-edge);
-  --fmt-pull: clamp(32px, 5vw, 72px);   /* на сколько градиент заходит вверх, на низ шампанского */
+  /* Отступы сверху и снизу одинаковые: от края блока до заголовка и от последней строки текста до края блока.
+     --fmt-extra — запас сверху под плавный переход от шампанского; на телефоне вместо него полоса под кольцо.
+     Снизу вычитаем отступ самого последнего факта (он тоже есть в .numlist__item), иначе низ выйдет больше. */
+  --fmt-extra: clamp(24px, 4vw, 60px);
+  --fmt-gap: calc(var(--section-y) + var(--fmt-extra));
   padding-top: var(--fmt-gap);
-  padding-bottom: calc(var(--fmt-gap) - var(--fmt-pad) + var(--fmt-foot));
-  --fmt-num: #B07F58;                    /* цвет больших цифр: бронза розового золота, как кольцо; на кремовом около 3,3:1 */
-  --fmt-rows: clamp(16px, 3vw, 48px);    /* добавка к расстоянию между рядами фактов (к 2 × --fmt-pad) */
-  --fmt-foot: 0px;                       /* запас под последним фактом: на десктопе нужен цветам, см. ниже */
-  --bq-w: clamp(400px, calc(400px + (100vw - 1100px) * .93), 770px);   /* ширина кадра букета: 400 px при 1100, 716 px при 1440; от неё считается всё остальное */
+  padding-bottom: calc(var(--fmt-gap) - clamp(24px, 4vw, 44px));
 }
-@media (max-width: 899px) { #format { --fmt-gap: calc(100px + var(--fmt-edge)); } }
-/* Кольцо стоит чуть выше и правее верха заголовка: факты теперь плотнее, и иначе кольцо задевало бы заголовок второго факта */
-@media (min-width: 900px) { #format .ring { top: calc(var(--fmt-gap) - 18px); right: -6px; } }
-/* Кольцо чуть меньше прежнего (13vw вместо 14.5vw), а у второго факта справа остаётся место под кольцо:
-   факты придвинуты к заголовку, и иначе кольцо закрывало бы конец заголовка «Экономия времени и денег» и первую строку.
-   Отступ считается от ширины кольца и от того, сколько места слева от края окна занимает контейнер. */
-#format .ring { --ring-w: clamp(116px, 13vw, 250px); }
-@media (min-width: 900px) {
-  #format .numlist__item:nth-child(2) {
-    padding-right: max(clamp(8px, 2vw, 28px), calc(min(13vw, 250px) - max(var(--gutter), (100vw - var(--container)) / 2) + 6px));
-  }
-}
-/* Букет стоит на прежнем месте относительно фактов 5 и 6: от последней строки до точки вылета (низа стеблей) те же
-   «--fmt-bq-pos». Нижний цветок уходит под эту точку примерно на 0,3 ширины кадра (--bq-w), а блок ниже обрезает всё,
-   что вышло за край. Поэтому под фактами оставлен запас --fmt-foot: на сколько нижний цветок не помещается, плюс 12 px.
-   Меньше 1100 px букета нет, и запас не нужен. */
-#format { --fmt-bq-pos: calc(clamp(150px, 15vw, 230px) - var(--section-y) - clamp(24px, 4vw, 44px) + var(--fmt-gap)); }
-@media (min-width: 1100px) {
-  #format { --fmt-foot: max(0px, calc(var(--bq-w) * .3 + 12px - var(--fmt-bq-pos))); }
-}
-#format .bouquet { bottom: calc(var(--fmt-bq-pos) + var(--fmt-foot)); }
+@media (max-width: 899px) { #format { --fmt-gap: calc(var(--section-y) + 76px); } }
+@media (min-width: 900px) { #format .ring { top: calc(clamp(30px, 5vw, 70px) + var(--fmt-extra)); } }
 
-/* Светлый переход от шампанского без лишней высоты: белый градиент заходит вверх на нижний край шампанского
-   (там обрезана бутылка) и вниз на верх фото, так что стык растворяется, а пустой полосы между блоками нет.
+/* Светлый переход от шампанского: белый (цвет конца прошлого блока) плавно уходит в кремовый и открывает фото.
    Лежит над фото, под кольцом и текстом. */
 #format::before {
-  content: ""; position: absolute; left: 0; right: 0; top: calc(var(--fmt-pull) * -1); z-index: -1; pointer-events: none;
-  height: calc(var(--fmt-pull) + clamp(56px, 7vw, 100px));
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .96) var(--fmt-pull), rgba(255, 255, 255, 0) 100%);
+  content: ""; position: absolute; inset: 0 0 auto 0; z-index: -1; pointer-events: none;
+  height: calc(var(--fmt-gap) * 1.25);
+  background: linear-gradient(to bottom, #fff 0, rgba(255, 255, 255, .86) 22%, rgba(255, 255, 255, .45) 58%, rgba(255, 255, 255, 0) 100%);
 }
 .format__bg {
-  z-index: -2; inset: 0 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
+  z-index: -2; inset: calc(var(--fmt-gap) * .3) 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 8%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
           mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 8%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-composite: intersect;
 }
@@ -284,16 +255,12 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 }
 /* «Современный формат»: без линий между фактами (в «Процессе работы» они остаются) */
 #format .numlist__item { border: 0; }
-/* Тексты и цифры этого блока крупнее и другого цвета, чем в «Процессе работы» (там остаётся как было) */
-#format .numlist__num { color: var(--fmt-num); }
-/* Размер B из выбора заказчика (заголовок до 26 px) и шрифт Philosopher жирным; текст потом уменьшен по просьбе заказчика (до 20 px при 1440, было 22). Чтобы блок не стал выше,
-   отступы внутри фактов, колонка цифр, интервалы и межстрочный стали плотнее; факты придвинуты к заголовку. */
-#format .section__head { margin-bottom: clamp(4px, 0.8vw, 12px); }   /* факты стоят вплотную к заголовку */
-#format .numlist { row-gap: var(--fmt-rows); }                       /* ряды фактов раздвинуты */
-#format .numlist__item { padding-block: var(--fmt-pad); grid-template-columns: clamp(64px, 7vw, 100px) 1fr; column-gap: clamp(8px, 1.2vw, 16px); }
-#format .numlist__title { font-size: clamp(1.25rem, 1.8vw, 1.625rem); margin: 2px 0 8px; line-height: 1.2; }
-#format .numlist__text { font-family: "Philosopher", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.45; gap: 6px; }
-/* Фото теперь доходит до первых строк, поэтому у текста лёгкое кремовое свечение: буквы не тонут в толпе */
+/* Текст фактов (выбор заказчика): шрифт Philosopher жирным, размер до 20 px при 1440, заголовки фактов до 26 px,
+   цифры бронзовые (как кольцо; на кремовом около 3,3:1). Отступы, высота блока, кольцо и букет остались как были.
+   Фото доходит до первых строк, поэтому у текста лёгкое кремовое свечение: буквы не тонут в толпе. */
+#format .numlist__num { color: #B07F58; }
+#format .numlist__title { font-size: clamp(1.25rem, 1.8vw, 1.625rem); }
+#format .numlist__text { font-family: "Philosopher", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
 #format .numlist__title, #format .numlist__text { text-shadow: 0 0 2px var(--bg), 0 0 10px rgba(253, 249, 238, .95), 0 0 22px rgba(253, 249, 238, .8); }
 
 .decor { position: absolute; z-index: 0; display: none; }
@@ -339,6 +306,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    стоит у левого края окна, так что срезы остаются за экраном и цветы будто растут из-за края.
    Пять цветков: три из фото и две зеркальные копии позади. Положение каждого задаёт bouquet.js. */
 .bouquet {
+  --bq-w: clamp(400px, calc(400px + (100vw - 1100px) * .93), 770px);   /* ширина кадра: 400 px при 1100, 716 px при 1440; от неё считается всё остальное */
   --bq-angle: 66deg;                          /* поворот букета: чем больше, тем сильнее он лежит */
   position: absolute; z-index: 0; pointer-events: none; display: none;
   left: calc(var(--bq-w) * -.054); bottom: clamp(150px, 15vw, 230px); width: 0; height: 0;
