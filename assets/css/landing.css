@@ -151,30 +151,38 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    Фон лежит под текстом и всем остальным: секция собирает свой слой (isolation), фон уходит на дно. */
 #format {
   isolation: isolate;
-  /* Отступы сверху и снизу одинаковые: от края блока до заголовка и от последней строки текста до края блока.
-     --fmt-extra — запас сверху под плавный переход от шампанского; на телефоне вместо него полоса под кольцо.
-     Снизу вычитаем отступ самого последнего факта (он тоже есть в .numlist__item), иначе низ выйдет больше. */
-  --fmt-extra: clamp(24px, 4vw, 60px);
-  --fmt-gap: calc(var(--section-y) + var(--fmt-extra));
+  /* Промежуток с прошлым блоком минимальный: заголовок стоит на одном отступе от края, равном отступу внутри факта
+     (--fmt-item). Отступы сверху и снизу одинаковые: от края блока до заголовка и от последней строки до края.
+     Снизу у последнего факта уже есть свой отступ --fmt-item, поэтому padding-bottom равен нулю.
+     На телефоне к верхнему отступу добавлена полоса 100 px под кольцо (оно высотой около 150 px и стоит справа,
+     при меньшей полосе кольцо режет слово «Современный»), и снизу столько же. */
+  --fmt-item: clamp(24px, 4vw, 44px);
+  --fmt-gap: var(--fmt-item);
+  --fmt-pull: clamp(32px, 5vw, 72px);   /* на сколько градиент заходит вверх, на низ шампанского */
   padding-top: var(--fmt-gap);
-  padding-bottom: calc(var(--fmt-gap) - clamp(24px, 4vw, 44px));
+  padding-bottom: calc(var(--fmt-gap) - var(--fmt-item));
+  --fmt-num: #B07F58;                    /* цвет больших цифр: бронза розового золота, как кольцо; на кремовом около 3,3:1 */
 }
-@media (max-width: 899px) { #format { --fmt-gap: calc(var(--section-y) + 76px); } }
-@media (min-width: 900px) { #format .ring { top: calc(clamp(30px, 5vw, 70px) + var(--fmt-extra)); } }
+@media (max-width: 899px) { #format { --fmt-gap: calc(100px + var(--fmt-item)); } }
+@media (min-width: 900px) { #format .ring { top: var(--fmt-gap); } }
+/* Нижний отступ блока стал меньше на --section-y, поэтому точка вылета каллов поднимается на столько же:
+   относительно фактов 5 и 6 букет стоит там же, где стоял. */
+#format .bouquet { bottom: calc(clamp(150px, 15vw, 230px) - var(--section-y)); }
 
-/* Светлый переход от шампанского: белый (цвет конца прошлого блока) плавно уходит в кремовый и открывает фото.
+/* Светлый переход от шампанского без лишней высоты: белый градиент заходит вверх на нижний край шампанского
+   (там обрезана бутылка) и вниз на верх фото, так что стык растворяется, а пустой полосы между блоками нет.
    Лежит над фото, под кольцом и текстом. */
 #format::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; z-index: -1; pointer-events: none;
-  height: calc(var(--fmt-gap) * 1.25);
-  background: linear-gradient(to bottom, #fff 0, rgba(255, 255, 255, .86) 22%, rgba(255, 255, 255, .45) 58%, rgba(255, 255, 255, 0) 100%);
+  content: ""; position: absolute; left: 0; right: 0; top: calc(var(--fmt-pull) * -1); z-index: -1; pointer-events: none;
+  height: calc(var(--fmt-pull) + clamp(56px, 7vw, 100px));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .96) var(--fmt-pull), rgba(255, 255, 255, 0) 100%);
 }
 .format__bg {
-  z-index: -2; inset: calc(var(--fmt-gap) * .3) 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
+  z-index: -2; inset: 0 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 8%, #000 52%, transparent 100%);
           mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 8%, #000 52%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-composite: intersect;
 }
@@ -255,6 +263,12 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 }
 /* «Современный формат»: без линий между фактами (в «Процессе работы» они остаются) */
 #format .numlist__item { border: 0; }
+/* Тексты и цифры этого блока крупнее и другого цвета, чем в «Процессе работы» (там остаётся как было) */
+#format .numlist__num { color: var(--fmt-num); }
+#format .numlist__title { font-size: clamp(1.125rem, 1.9vw, 1.4375rem); }
+#format .numlist__text { font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); line-height: 1.6; }
+/* Фото теперь доходит до первых строк, поэтому у текста лёгкое кремовое свечение: буквы не тонут в толпе */
+#format .numlist__title, #format .numlist__text { text-shadow: 0 0 2px var(--bg), 0 0 10px rgba(253, 249, 238, .95), 0 0 22px rgba(253, 249, 238, .8); }
 
 .decor { position: absolute; z-index: 0; display: none; }
 @media (min-width: 1100px) { .decor { display: block; } }
