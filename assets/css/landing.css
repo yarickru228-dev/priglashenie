@@ -276,12 +276,12 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 #format .numlist__item { border: 0; }
 /* Тексты и цифры этого блока крупнее и другого цвета, чем в «Процессе работы» (там остаётся как было) */
 #format .numlist__num { color: var(--fmt-num); }
-/* Размер B из выбора заказчика (текст до 22 px, заголовок до 26 px) и шрифт Philosopher. Чтобы блок не стал выше,
+/* Размер B из выбора заказчика (заголовок до 26 px) и шрифт Philosopher жирным; текст потом уменьшен по просьбе заказчика (до 20 px при 1440, было 22). Чтобы блок не стал выше,
    отступы внутри фактов, колонка цифр, интервалы и межстрочный стали плотнее; факты придвинуты к заголовку. */
 #format .section__head { margin-bottom: clamp(4px, 0.8vw, 12px); }   /* факты стоят вплотную к заголовку */
 #format .numlist__item { padding-block: var(--fmt-pad); grid-template-columns: clamp(64px, 7vw, 100px) 1fr; column-gap: clamp(8px, 1.2vw, 16px); }
 #format .numlist__title { font-size: clamp(1.25rem, 1.8vw, 1.625rem); margin: 2px 0 8px; line-height: 1.2; }
-#format .numlist__text { font-family: "Philosopher", Georgia, "Times New Roman", serif; font-size: clamp(1.1875rem, 1.5vw, 1.375rem); line-height: 1.45; gap: 6px; }
+#format .numlist__text { font-family: "Philosopher", Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.45; gap: 6px; }
 /* Фото теперь доходит до первых строк, поэтому у текста лёгкое кремовое свечение: буквы не тонут в толпе */
 #format .numlist__title, #format .numlist__text { text-shadow: 0 0 2px var(--bg), 0 0 10px rgba(253, 249, 238, .95), 0 0 22px rgba(253, 249, 238, .8); }
 
