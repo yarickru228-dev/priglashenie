@@ -127,11 +127,11 @@ export function MaketScreen({ n }: { n: number }) {
           <span className="text-[2.8cqw] tracking-[.18em]">{date}</span>
         </div>
         <div>
-          <p className={`${caps} text-[17cqw] leading-[.95] tracking-[-.01em]`}>{BRIDE}</p>
+          <p className={`${caps} text-[15cqw] leading-[.95] tracking-[-.01em]`}>{BRIDE}</p>
           <p className={`${script} -my-[1cqw] text-[16cqw] leading-none`} style={{ color: "#B07F58" }}>
             &amp;
           </p>
-          <p className={`${caps} text-[15cqw] leading-[.95] tracking-[-.01em]`}>{GROOM}</p>
+          <p className={`${caps} text-[13cqw] leading-[.95] tracking-[-.01em]`}>{GROOM}</p>
         </div>
         <p className="max-w-[60cqw] text-[3cqw] leading-[1.5]" style={{ color: t.soft }}>
           Приглашаем вас разделить с нами самый важный день.

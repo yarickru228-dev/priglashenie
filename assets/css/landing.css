@@ -15,7 +15,7 @@
 .site-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); }
 .nav__link {
-  font-size: .875rem; font-weight: 500; letter-spacing: .02em; text-decoration: none;
+  font-size: .9375rem; font-weight: 500; letter-spacing: .02em; text-decoration: none;
   padding: 8px 0; position: relative;
 }
 .nav__link::after {
@@ -87,7 +87,7 @@
 .hero__script { font-size: clamp(3.4rem, 7vw, 6.2rem); margin-bottom: 8px; color: var(--dark); }
 .hero__script span { display: block; }
 .hero__script span + span { padding-left: clamp(40px, 8vw, 120px); }
-.hero__title { font-size: clamp(1.5rem, 3.4vw, 2.75rem); }
+.hero__title { font-size: clamp(1.375rem, 2.7vw, 2.25rem); letter-spacing: .02em; }   /* Priglashenie Serif шире прежнего шрифта */
 .hero__sub { margin: 20px 0 32px; max-width: 420px; font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--ink); }
 
 @media (max-width: 899px) {
@@ -201,7 +201,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .champagne__title {
   grid-area: stack; align-self: start; z-index: 0;
   margin: clamp(8px, 3svh, 32px) 0 0; text-align: center;
-  font-size: clamp(2.2rem, 7vw, 7.4rem); letter-spacing: .06em; line-height: 1.1;
+  font-size: clamp(2.2rem, 5.55vw, 5.9rem); letter-spacing: .05em; line-height: 1.12;
   color: var(--dark); text-wrap: balance;
 }
 .champagne__line { display: block; }
@@ -232,7 +232,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 
 @media (max-width: 899px) {
   .champagne__in { grid-template-areas: "title" "scene"; grid-template-rows: auto 1fr; padding-bottom: 12px; }
-  .champagne__title { grid-area: title; font-size: clamp(1.9rem, 9.2vw, 3.2rem); letter-spacing: .05em; }
+  .champagne__title { grid-area: title; font-size: clamp(1.45rem, 7.2vw, 2.9rem); letter-spacing: .05em; }
   .pop { grid-area: scene; align-self: center; justify-self: center; margin-bottom: 0; width: min(100%, calc((var(--stage-h) - var(--header-h) - 200px) * 1.052)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -256,7 +256,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
   color: var(--accent-deep); text-align: center;
 }
 .numlist__title { font-size: clamp(1.0625rem, 1.8vw, 1.3125rem); margin: 4px 0 12px; }
-.numlist__text { display: grid; gap: 10px; color: var(--ink); font-size: .9375rem; }
+.numlist__text { display: grid; gap: 10px; color: var(--ink); font-size: 1rem; }
 .numlist__item:last-child { border-bottom: 1px solid var(--line); }
 
 @media (min-width: 900px) {
@@ -398,7 +398,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .card__phone::after { content: none; }
 .card__num { font-size: 2.4rem; color: var(--accent-deep); line-height: 1; }
 .card__title { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 2px 0 14px; }
-.card__list { display: grid; gap: 8px; font-size: .9375rem; }
+.card__list { display: grid; gap: 8px; font-size: 1rem; }
 .card__list li { position: relative; padding-left: 18px; }
 .card__list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--dark); }
 .card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -427,13 +427,13 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .tariff--accent .tariff__tag { color: var(--dark); }
 .tariff__name { font-size: clamp(1.375rem, 2.2vw, 1.75rem); margin: 28px 0 8px; padding-right: 64px; }
 .tariff__lead { font-weight: 500; margin-bottom: 14px; }
-.tariff__sub { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 10px; }
-.tariff__list { display: grid; gap: 10px; font-size: .9375rem; margin-bottom: 24px; }
+.tariff__sub { font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 10px; }
+.tariff__list { display: grid; gap: 10px; font-size: 1rem; margin-bottom: 24px; }
 .tariff__list li { position: relative; padding-left: 18px; }
 .tariff__list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--dark); }
 .tariff__foot { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
 .tariff--accent .tariff__foot { border-color: var(--accent-deep); }
-.tariff__term { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.tariff__term { font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .tariff--accent .tariff__term { color: var(--ink); }
 .tariff__price { font-family: var(--font-caps); font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; }
 
@@ -441,7 +441,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .extras__row { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
 .extras__row:first-child { border-top: 0; padding-top: 4px; }
 .extras__price { font-family: var(--font-caps); font-size: 1.5rem; white-space: nowrap; }
-.extras__text { font-size: .9375rem; }
+.extras__text { font-size: 1rem; }
 
 .promo__shot { margin-top: 20px; aspect-ratio: 16 / 10; }
 
@@ -471,7 +471,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 
 /* ---------- подвал ---------- */
 
-.site-footer { padding: 36px 0 44px; border-top: 1px solid var(--line); font-size: .875rem; color: var(--ink-soft); }
+.site-footer { padding: 36px 0 44px; border-top: 1px solid var(--line); font-size: .9375rem; color: var(--ink-soft); }
 .site-footer__in { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
 .site-footer a { text-underline-offset: 3px; }
 .site-footer__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
