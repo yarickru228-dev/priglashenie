@@ -66,8 +66,6 @@
   padding-top: calc(var(--header-h) + 24px);
   display: flex; align-items: center;
 }
-.hero__bg { position: absolute; inset: 0; z-index: 0; border-radius: 0; background: #E7E2D8; }
-.hero__bg::after { top: calc(var(--header-h) + 8px); bottom: auto; left: auto; right: 14px; text-align: right; }
 .hero__in {
   position: relative; z-index: 1;
   display: grid; align-items: center; gap: 24px 48px;
