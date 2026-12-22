@@ -396,7 +396,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .card__shot { aspect-ratio: 347 / 521; width: 100%; }
 .card__phone { position: absolute; right: 6%; bottom: 0; width: 40%; aspect-ratio: 199 / 400; border: 4px solid #C9C5BC; border-radius: 14px; box-shadow: var(--shadow); }
 .card__phone::after { content: none; }
-.card__num { font-size: 2.4rem; color: var(--accent-deep); line-height: 1; }
+.card__num { font-size: 2.4rem; color: var(--accent-ink); line-height: 1; }
 .card__title { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 2px 0 14px; }
 .card__list { display: grid; gap: 8px; font-size: 1rem; }
 .card__list li { position: relative; padding-left: 18px; }

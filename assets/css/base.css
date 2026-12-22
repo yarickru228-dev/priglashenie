@@ -7,6 +7,7 @@
   --bg-soft: #FEFDFC;
   --accent: #FDD8D4;
   --accent-deep: #EDBDB7;
+  --accent-ink: #C27A72;   /* тот же розовый для текста со смыслом: контраст на белом не ниже 3:1 (крупный) */
   --ink: #3E3E3E;
   --ink-soft: #6B6760;
   --dark: #333333;
@@ -179,7 +180,7 @@ body {
   transition: border-color .2s, box-shadow .2s;
 }
 .textarea { min-height: 96px; resize: vertical; }
-.input::placeholder, .textarea::placeholder { color: #A39E92; }
+.input::placeholder, .textarea::placeholder { color: #78736A; }
 .input:hover, .select:hover, .textarea:hover { border-color: #A9A08C; }
 .input:focus, .select:focus, .textarea:focus {
   outline: none; border-color: var(--dark); box-shadow: 0 0 0 3px rgba(51,51,51,.12);
