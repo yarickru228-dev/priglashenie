@@ -20,10 +20,11 @@
   <link rel="preload" href="assets/fonts/alice-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/priglashenie-serif-500.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/couple-walk.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/fonts.css?v=5">
   <link rel="stylesheet" href="assets/css/base.css?v=4">
-  <link rel="stylesheet" href="assets/css/landing.css?v=50">
-  <link rel="stylesheet" href="assets/app/variants.css?v=2">
+  <link rel="stylesheet" href="assets/css/landing.css?v=57">
+  <link rel="stylesheet" href="assets/app/variants.css?v=7">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
 <body>
@@ -47,17 +48,24 @@
   <main>
     <!-- ===== Первый экран ===== -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__in">
-        <div class="hero__phones" aria-hidden="true">
-          <span class="ph phone phone--1" data-ph="Телефон 1: обложка приглашения"></span>
-          <span class="ph phone phone--2" data-ph="Телефон 2: страница с программой"></span>
-          <span class="ph phone phone--3" data-ph="Телефон 3: анкета гостя"></span>
-        </div>
-        <div class="hero__text">
-          <p class="script hero__script" aria-hidden="true"><span>Ваш день —</span><span>Ваш стиль!</span></p>
-          <h1 class="caps hero__title" id="hero-title">Современные электронные приглашения, которые запомнятся</h1>
+      <!-- React-остров (app/src/components/hero) читает тексты отсюда и строит сцену с заставкой.
+           Без JS и для поисковиков остаётся этот простой вариант. -->
+      <div class="hero__root" id="hero-root">
+        <div class="hero__static">
+          <p class="hero__word" aria-hidden="true"><span>ВАШ</span> <span>ДЕНЬ</span></p>
+          <img class="hero__couple" src="assets/img/couple-walk.webp" width="496" height="768" alt="Акварель: невеста с букетом и жених идут, держась за руки">
+          <h1 class="hero__title" id="hero-title">Современные электронные приглашения, которые запомнятся</h1>
           <p class="hero__sub">Забудьте о бумажных приглашениях и переходите на удобный цифровой формат</p>
           <a class="btn" href="#variants">Выбрать дизайн</a>
+          <div class="hero__letter">
+            <p class="hero__letter-eyebrow">Письмо от пары</p>
+            <p class="hero__letter-greeting">Здравствуйте!</p>
+            <ul>
+              <li>У нас свадьба. Хотим позвать гостей ссылкой, а не бумажками.</li>
+              <li>Нравится розовый макет. Можно туда программу и дресс-код?</li>
+              <li>Нужна анкета: кто придёт и что будет пить.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -93,6 +101,10 @@
       <!-- фон: акварель «невеста кидает букет», фильтр тот же, что у шампанского (.format__bg в landing.css) -->
       <div class="format__bg" aria-hidden="true">
         <img class="format__bg-img" src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" decoding="async" loading="lazy">
+      </div>
+      <!-- сразу за ним акварель «свадебный стол» (.format__cake в landing.css) -->
+      <div class="format__cake" aria-hidden="true">
+        <img class="format__cake-img" src="assets/img/feast-table.webp" width="1376" height="768" alt="" decoding="async" loading="lazy">
       </div>
       <!-- кольцо: бриллиант летит к оправе по мере прокрутки и садится на место (assets/js/ring.js) -->
       <div class="ring" data-ring aria-hidden="true">
@@ -782,10 +794,10 @@
   <script src="assets/js/reveal.js" defer></script>
   <script src="assets/js/popup.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
-  <script src="assets/js/landing.js" defer></script>
+  <script src="assets/js/landing.js?v=2" defer></script>
   <script src="assets/js/champagne.js?v=3" defer></script>
   <script src="assets/js/ring.js?v=3" defer></script>
   <script src="assets/js/bouquet.js?v=8" defer></script>
-  <script src="assets/app/variants.js?v=2" type="module"></script>
+  <script src="assets/app/variants.js?v=5" type="module"></script>
 </body>
 </html>

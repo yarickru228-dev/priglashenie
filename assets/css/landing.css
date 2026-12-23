@@ -59,42 +59,33 @@
 @media (min-width: 900px) { .nav__cta { display: none; } }
 
 /* ---------- первый экран ---------- */
+/* Сцену строит React (app/src/components/hero/hero.css). Здесь только то, что нужно до его загрузки и без JS. */
 
-.hero {
-  position: relative; overflow: hidden;
-  min-height: clamp(640px, 100svh, 920px);
-  padding-top: calc(var(--header-h) + 24px);
-  display: flex; align-items: center;
+.hero { position: relative; overflow: hidden; }
+.hero__static {
+  padding: calc(var(--header-h) + 24px) var(--gutter) 48px;
+  text-align: center;
 }
-.hero__in {
-  position: relative; z-index: 1;
-  display: grid; align-items: center; gap: 24px 48px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  padding-block: 32px 56px;
-}
-.hero__phones { position: relative; aspect-ratio: 1 / 1.25; width: min(100%, 560px); }
-.phone {
-  position: absolute; width: 56%; aspect-ratio: 494 / 741;
-  border-radius: 9% / 6%; box-shadow: var(--shadow);
-  border: 6px solid #C9C5BC;
-}
-.phone--1 { left: 0; top: 2%; transform: translateY(calc(var(--p, 0) * -28px)); }
-.phone--2 { left: 20%; top: 14%; transform: translateY(calc(var(--p, 0) * -56px)); }
-.phone--3 { left: 40%; top: 28%; transform: translateY(calc(var(--p, 0) * -84px)); }
-.hero__text { max-width: 600px; justify-self: end; }
-.hero__script { font-size: clamp(3.4rem, 7vw, 6.2rem); margin-bottom: 8px; color: var(--dark); }
-.hero__script span { display: block; }
-.hero__script span + span { padding-left: clamp(40px, 8vw, 120px); }
-.hero__title { font-size: clamp(1.375rem, 2.7vw, 2.25rem); letter-spacing: .02em; }   /* Priglashenie Serif шире прежнего шрифта */
-.hero__sub { margin: 20px 0 32px; max-width: 420px; font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--ink); }
+.hero__word { font-family: var(--font-caps); font-size: clamp(3.5rem, 17vw, 12rem); line-height: 1; color: #B07F58; }
+.hero__word span:last-child { color: var(--dark); }
+.hero__couple { display: block; margin: 0 auto 24px; width: auto; max-height: 56svh; }
+.hero__title { font-family: var(--font-caps); font-weight: 500; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.16; max-width: 640px; margin-inline: auto; text-wrap: balance; }
+.hero__sub { margin: 16px auto 24px; max-width: 420px; color: var(--ink-soft); }
+.hero__letter { max-width: 460px; margin: 32px auto 0; padding: 22px; border: 1px solid var(--line); border-radius: 4px; background: #FBF9F5; text-align: left; }
+.hero__letter ul { margin: 0; padding: 0; list-style: none; }
+.hero__letter p, .hero__letter li { margin-bottom: 8px; }
 
-@media (max-width: 899px) {
-  .hero { min-height: 0; align-items: flex-start; }
-  .hero__in { grid-template-columns: 1fr; gap: 8px; padding-block: 16px 48px; }
-  .hero__text { order: -1; justify-self: stretch; text-align: center; max-width: none; }
-  .hero__sub { margin-inline: auto; }
-  .hero__phones { justify-self: center; width: min(100%, 380px); margin-top: 24px; }
+/* пока скрипт грузится, запасной вариант спрятан, чтобы не мигнуть перед заставкой;
+   если скрипт так и не пришёл, через 3,5 секунды он появится сам */
+.js .hero__static { visibility: hidden; animation: hero-show 0s linear 3.5s forwards; }
+@keyframes hero-show { to { visibility: visible; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero:has(.hero__static)::before {
+    content: ""; position: fixed; inset: 0; z-index: 150; background: #2A2522;
+    animation: hero-hide 0s linear 3.5s forwards;
+  }
 }
+@keyframes hero-hide { to { visibility: hidden; } }
 
 /* ---------- шампанское: пробка и пена летят по прокрутке, один раз ---------- */
 /* Блок «прилипает» к экрану на высоту --travel, пока скрипт ведёт анимацию.
@@ -126,13 +117,13 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
   -webkit-mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%);
           mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%);
 }
-/* Низ шампанского фона уходит в белый целиком: радиальной маски на нижней кромке не хватает (там ещё около 60%),
-   и акварель обрывалась резкой линией на стыке с «Современным форматом». */
+/* Верх и низ шампанского фона уходят в белый целиком: радиальной маски на кромках не хватает (там ещё около 60%),
+   и акварель начиналась и обрывалась резкой линией на стыках с первым экраном и «Современным форматом». */
 .champagne__bg {
   -webkit-mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%),
-                      linear-gradient(to bottom, #000 0, #000 78%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .35) 8%, #000 24%, #000 78%, transparent 100%);
           mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%),
-                      linear-gradient(to bottom, #000 0, #000 78%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .35) 8%, #000 24%, #000 78%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-composite: intersect;
 }
@@ -160,6 +151,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
      у «формата» ещё лежит белый градиент. Вместе выходило белое полотно 65-85 px. Блок заезжает на белый хвост шампанского
      на --seam-cut (оба края белые, шва не видно). Фото открывается раньше (маска сверху 7% вместо 14%, градиент короче). */
   --seam-cut: clamp(18px, 1.5vw, 30px);
+  --bride-h: max(420px, 55.8vw);   /* высота фона с невестой: 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
   --bq-w: clamp(432px, calc(432px + (100vw - 1100px) * 1), 830px);   /* ширина кадра букета (он лежит в этой секции и наследует): 432 px при 1100, 772 px при 1440, не больше 830 px; от неё считается и высота рядов фактов */
   margin-top: calc(-1 * var(--seam-cut));
 }
@@ -181,15 +173,31 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
     rgba(254, 253, 252, 0) 100%);
 }
 .format__bg {
-  z-index: -2; inset: calc(var(--fmt-gap) * .3) 0 auto 0; height: max(420px, 55.8vw);   /* 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
+  z-index: -2; inset: calc(var(--fmt-gap) * .3) 0 auto 0; height: var(--bride-h);
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, rgba(0, 0, 0, .72) 80%, rgba(0, 0, 0, .45) 91%, transparent 100%);
           mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, transparent 100%);
+                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, rgba(0, 0, 0, .72) 80%, rgba(0, 0, 0, .45) 91%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-composite: intersect;
 }
 .format__bg-img { position: absolute; inset: 0; transform: none; object-position: 50% 40%; }
+/* Второй фон блока, акварель «свадебный стол»: встык под фоном с невестой и до конца блока. Картинки не накладываются:
+   обе растворяются в белый на одной линии (низ невесты и верх торта). Боковые края растворяются так же, как у невесты. */
+.format__cake {
+  position: absolute; z-index: -2; pointer-events: none; overflow: hidden;
+  left: 0; right: 0; bottom: 0; top: calc(var(--fmt-gap) * .3 + var(--bride-h));   /* ровно там, где кончается фон с невестой */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .5) 7%, #000 16%, #000 76%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .5) 7%, #000 16%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+/* кадр прижат ближе к верху: так обрезается скатерть снизу, а не верхушка торта */
+.format__cake-img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 15%; opacity: .42; }
+/* на телефоне факты идут столбиком и блок очень длинный: без ограничения от картинки остался бы один торт крупным планом */
+@media (max-width: 899px) { .format__cake { max-height: 640px; } }
 
 /* Заголовок и кадр с бутылкой лежат в одной ячейке: заголовок позади, бутылка поверх */
 .champagne__in {
@@ -376,6 +384,19 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 
 /* карусель айфонов растянута на всю ширину окна: лишнее по бокам не даёт горизонтальной прокрутки */
 #variants { overflow-x: clip; }
+
+/* Стык «формата» и «вариантов» по пометкам заказчика, только компьютер (на телефоне отступы прежние):
+   под фактами 5 и 6 пустоты нет, заголовок с текстом опущены к телефонам. Значения сняты при ширине 1440. */
+@media (min-width: 900px) {
+  #format { padding-bottom: 0; }
+  #format .numlist__item:nth-child(n+5) { padding-bottom: 0; }
+  #variants { padding-top: clamp(64px, 6.25vw, 90px); }
+  #variants .section-lead { margin-top: clamp(16px, 1.9vw, 27px); }
+  .js #variants .section__head { margin-bottom: 0; }   /* без JS карточкам списком отступ нужен */
+}
+@media (min-width: 1100px) {
+  #format .numlist { grid-template-rows: repeat(3, minmax(var(--fmt-row), auto)) auto; }   /* последний ряд по тексту */
+}
 
 .cards { display: grid; gap: clamp(20px, 3vw, 32px); grid-template-columns: 1fr; }
 @media (min-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } }

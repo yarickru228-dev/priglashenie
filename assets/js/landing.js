@@ -1,4 +1,4 @@
-/* Главная: шапка, бургер-меню, движение телефонов на первом экране, выбор макета и тарифа кнопками «Заказать». */
+/* Главная: шапка, бургер-меню, выбор макета и тарифа кнопками «Заказать». */
 (function () {
   "use strict";
 
@@ -36,21 +36,6 @@
     window.matchMedia("(min-width: 900px)").addEventListener("change", function (mq) {
       if (mq.matches) setMenu(false);
     });
-  }
-
-  /* телефоны на первом экране чуть сдвигаются при прокрутке */
-  var phones = document.querySelector(".hero__phones");
-  if (phones && !reduce) {
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        var p = Math.min(window.scrollY / 700, 1);
-        phones.style.setProperty("--p", p.toFixed(3));
-        ticking = false;
-      });
-    }, { passive: true });
   }
 
   /* «Заказать» в карточке макета и тарифа: выбираем значение в форме заявки и прокручиваем к ней */

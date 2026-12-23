@@ -1,0 +1,132 @@
+// Прямоугольная карточка с одним айфоном, как карточка книги в компоненте «Elias»:
+// макеты сменяют друг друга (старый уезжает влево, новый приезжает справа), телефон стоит
+// чуть боком и поворачивается за мышью. Нажатие листает, стрелка под карточкой ведёт к вариантам.
+
+import * as React from "react"
+import { AnimatePresence, m, useMotionValue, useSpring, useTransform } from "motion/react"
+import { ArrowUpRight } from "lucide-react"
+
+import { MaketScreen } from "@/components/maket-screen"
+import { IPhoneFrame } from "@/components/ui/iphone-frame"
+import { wrap } from "@/lib/motion"
+
+import { DELAYS, reveal, useMediaQuery } from "./timing"
+
+export type Design = { num: number; title: string }
+
+type Props = { designs: Design[]; started: boolean; onScreen: boolean; reduced: boolean }
+
+const TURN = { stiffness: 160, damping: 20, mass: 0.7 }
+const REST = { rotateY: -20, rotateX: 5 }
+const CYCLE = 3000
+
+export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
+  const n = designs.length
+  const fine = useMediaQuery("(hover: hover) and (pointer: fine)")
+  const [index, setIndex] = React.useState(0)
+  // мышь и клавиатура отдельно: щелчок мышью не должен снимать паузу под курсором
+  const [hover, setHover] = React.useState(false)
+  const [focus, setFocus] = React.useState(false)
+  const held = hover || focus
+  // после первой смены телефон просто приезжает сбоку, без входа «со страницы»
+  const [cycled, setCycled] = React.useState(false)
+
+  const turn = fine && !reduced
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const springX = useSpring(pointerX, TURN)
+  const springY = useSpring(pointerY, TURN)
+  const rotateY = useTransform(springX, (v) => REST.rotateY + v * 16)
+  const rotateX = useTransform(springY, (v) => REST.rotateX - v * 7)
+
+  const next = React.useCallback(() => {
+    setCycled(true)
+    setIndex((i) => wrap(i + 1, n))
+  }, [n])
+
+  // листается по кругу; под мышью и в фокусе кадр стоит
+  React.useEffect(() => {
+    if (!started || reduced || !onScreen || held || n < 2) return
+    const timer = window.setTimeout(next, CYCLE)
+    return () => window.clearTimeout(timer)
+  }, [index, started, reduced, onScreen, held, n, next])
+
+  if (n === 0) return null
+  const design = designs[index]
+
+  return (
+    <figure className="hx-book pv">
+      <m.button
+        type="button"
+        className="hx-book__frame"
+        aria-label={`Макет ${design.num} из ${n}, ${design.title}. Показать следующий`}
+        initial={reduced ? false : { clipPath: "inset(0% 0% 100% 0%)" }}
+        animate={started ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
+        transition={reveal(reduced, DELAYS.phones, 1.05)}
+        onClick={next}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+        onPointerMove={(e) => {
+          if (!turn) return
+          const rect = e.currentTarget.getBoundingClientRect()
+          pointerX.set(((e.clientX - rect.left) / rect.width) * 2 - 1)
+          pointerY.set(((e.clientY - rect.top) / rect.height) * 2 - 1)
+        }}
+        onPointerLeave={() => {
+          setHover(false)
+          pointerX.set(0)
+          pointerY.set(0)
+        }}
+        onFocus={(e) => setFocus(e.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setFocus(false)}
+      >
+        <span aria-hidden="true" className="hx-book__stage">
+          <span className="hx-book__shadow" />
+          <AnimatePresence initial={false}>
+            <m.span
+              key={design.num}
+              className="hx-book__slot"
+              initial={{ transform: "translateX(100%)" }}
+              animate={{ transform: "translateX(0%)" }}
+              exit={{ transform: "translateX(-100%)" }}
+              transition={reduced ? { duration: 0 } : { duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+            >
+              <m.span
+                className="hx-device"
+                style={{ rotateY, rotateX }}
+                initial={reduced || cycled ? false : { y: "18%", opacity: 0 }}
+                animate={started ? { y: "0%", opacity: 1 } : undefined}
+                transition={reveal(reduced, DELAYS.phones + 0.35, 1.1)}
+              >
+                <IPhoneFrame className="w-full">
+                  <MaketScreen n={design.num} />
+                </IPhoneFrame>
+              </m.span>
+            </m.span>
+          </AnimatePresence>
+        </span>
+      </m.button>
+
+      <m.figcaption
+        className="hx-book__caption"
+        initial={reduced ? false : { opacity: 0, x: -12 }}
+        animate={started ? { opacity: 1, x: 0 } : undefined}
+        transition={reveal(reduced, DELAYS.phones + 0.45, 0.8)}
+      >
+        <m.span
+          key={design.num}
+          className="hx-book__text"
+          initial={reduced || !cycled ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <span className="hx-book__label">{design.title}</span>
+          <span className="hx-book__count">
+            Макет {design.num} <i aria-hidden="true">/</i> {n}
+          </span>
+        </m.span>
+        <a className="hx-book__go" href="#variants" aria-label="Все варианты дизайна">
+          <ArrowUpRight aria-hidden="true" strokeWidth={2} />
+        </a>
+      </m.figcaption>
+    </figure>
+  )
+}
