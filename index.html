@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/img/couple-walk.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/fonts.css?v=5">
   <link rel="stylesheet" href="assets/css/base.css?v=4">
-  <link rel="stylesheet" href="assets/css/landing.css?v=57">
+  <link rel="stylesheet" href="assets/css/landing.css?v=66">
   <link rel="stylesheet" href="assets/app/variants.css?v=7">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
@@ -73,9 +73,12 @@
     <!-- ===== Шампанское: пробка и пена летят при прокрутке, один раз (assets/js/champagne.js) ===== -->
     <section class="champagne" data-champagne aria-labelledby="champagne-title">
       <div class="champagne__stage">
-        <!-- фон: акварель, полупрозрачная и растворяющаяся к краям -->
+        <!-- фон: акварель на весь экран, полупрозрачная; на вертикальном экране своя картинка -->
         <div class="champagne__bg" aria-hidden="true">
-          <img class="champagne__bg-img" src="assets/img/champagne-bg.webp" width="735" height="490" alt="">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-champagne-tall.webp" width="768" height="1376">
+            <img class="champagne__bg-img" src="assets/img/bg-champagne.webp" width="1376" height="768" alt="">
+          </picture>
         </div>
         <div class="container champagne__in">
           <h2 class="caps champagne__title" id="champagne-title" aria-label="О твоём празднике должны знать все">
@@ -98,14 +101,9 @@
 
     <!-- ===== Современный формат ===== -->
     <section class="section section--ring" id="format" aria-labelledby="format-title">
-      <!-- фон: акварель «невеста кидает букет», фильтр тот же, что у шампанского (.format__bg в landing.css) -->
-      <div class="format__bg" aria-hidden="true">
-        <img class="format__bg-img" src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" decoding="async" loading="lazy">
-      </div>
-      <!-- сразу за ним акварель «свадебный стол» (.format__cake в landing.css) -->
-      <div class="format__cake" aria-hidden="true">
-        <img class="format__cake-img" src="assets/img/feast-table.webp" width="1376" height="768" alt="" decoding="async" loading="lazy">
-      </div>
+      <!-- фоны на весь экран: «невеста кидает букет», ниже «свадебный стол» (.backdrop в landing.css) -->
+      <div class="backdrop backdrop--bride" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bride-bouquet-tall.webp" width="768" height="1376"><img src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--cake" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/feast-table-tall.webp" width="768" height="1376"><img src="assets/img/feast-table.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <!-- кольцо: бриллиант летит к оправе по мере прокрутки и садится на место (assets/js/ring.js) -->
       <div class="ring" data-ring aria-hidden="true">
         <div class="ring__tilt">
@@ -190,7 +188,9 @@
     </section>
 
     <!-- ===== Варианты дизайна ===== -->
-    <section class="section section--soft" id="variants" aria-labelledby="variants-title">
+    <section class="section section--soft scene" id="variants" aria-labelledby="variants-title" data-split=".variant-info">
+      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-variants-tall.webp" width="768" height="1376"><img src="assets/img/bg-variants.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--second" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-variants-2-tall.webp" width="768" height="1376"><img src="assets/img/bg-variants-2.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section-title" id="variants-title">Варианты дизайна</h2>
@@ -381,7 +381,9 @@
     <!-- ===== Стоимость =====
          Цены взяты из карточек эталона: 3 500 / 5 500 / 12 000 / 2 500 ₽. В форме эталона стояли другие
          (3 000 / 5 000 / 10 000 / 2 200). Нужно уточнить у заказчика, какие верные. -->
-    <section class="section" id="prices" aria-labelledby="prices-title">
+    <section class="section scene" id="prices" aria-labelledby="prices-title" data-split=".tariffs--extra">
+      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-prices-tall.webp" width="768" height="1376"><img src="assets/img/bg-prices.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--second" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-prices-2-tall.webp" width="768" height="1376"><img src="assets/img/bg-prices-2.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section-title" id="prices-title">Стоимость</h2>
@@ -493,9 +495,9 @@
     </section>
 
     <!-- ===== Процесс работы ===== -->
-    <section class="section section--soft" id="process" aria-labelledby="process-title">
-      <span class="ph decor decor--silk" data-ph="Декор: шёлк и цветы" aria-hidden="true"></span>
-      <span class="ph decor decor--glass" data-ph="Декор: бокалы" aria-hidden="true"></span>
+    <section class="section section--soft scene" id="process" aria-labelledby="process-title" data-split=".numlist__item:nth-child(4)">
+      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-process-tall.webp" width="768" height="1376"><img src="assets/img/bg-process.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--second" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-process-2-tall.webp" width="768" height="1376"><img src="assets/img/bg-process-2.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section-title" id="process-title">Процесс работы</h2>
@@ -576,7 +578,8 @@
     </section>
 
     <!-- ===== Отправьте заявку ===== -->
-    <section class="section" id="order" aria-labelledby="order-title">
+    <section class="section scene" id="order" aria-labelledby="order-title">
+      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-order-tall.webp" width="768" height="1376"><img src="assets/img/bg-order.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section-title" id="order-title">Отправьте заявку</h2>
@@ -657,7 +660,8 @@
     </section>
 
     <!-- ===== Вопросы ===== -->
-    <section class="section section--soft" id="faq" aria-labelledby="faq-title">
+    <section class="section section--soft scene" id="faq" aria-labelledby="faq-title">
+      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-faq-tall.webp" width="768" height="1376"><img src="assets/img/bg-faq.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container faq-wrap">
         <h2 class="faq-title caps reveal" id="faq-title">Часто задаваемые вопросы</h2>
         <div class="faq reveal">
@@ -683,7 +687,8 @@
     </section>
 
     <!-- ===== Контакты ===== -->
-    <section class="section" id="contacts" aria-labelledby="contacts-title">
+    <section class="section scene" id="contacts" aria-labelledby="contacts-title">
+      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-contacts-tall.webp" width="768" height="1376"><img src="assets/img/bg-contacts.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section-title" id="contacts-title">Свяжитесь с нами</h2>
@@ -741,7 +746,8 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer scene">
+    <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-contacts-tall.webp" width="768" height="1376"><img src="assets/img/bg-contacts.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
     <div class="container site-footer__in">
       <p>Электронные приглашения на свадьбу</p>
       <p class="site-footer__links">
@@ -794,10 +800,10 @@
   <script src="assets/js/reveal.js" defer></script>
   <script src="assets/js/popup.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
-  <script src="assets/js/landing.js?v=2" defer></script>
+  <script src="assets/js/landing.js?v=3" defer></script>
   <script src="assets/js/champagne.js?v=3" defer></script>
   <script src="assets/js/ring.js?v=3" defer></script>
   <script src="assets/js/bouquet.js?v=8" defer></script>
-  <script src="assets/app/variants.js?v=5" type="module"></script>
+  <script src="assets/app/variants.js?v=6" type="module"></script>
 </body>
 </html>

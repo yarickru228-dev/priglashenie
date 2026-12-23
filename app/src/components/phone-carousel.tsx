@@ -286,7 +286,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       </div>
 
       {/* Описание выбранного макета. Все описания лежат в одной ячейке сетки, поэтому высота блока не прыгает. */}
-      <div className="mx-auto mt-10 grid max-w-2xl justify-items-center">
+      <div className="variant-info mx-auto mt-10 grid max-w-2xl justify-items-center">
         {slides.map((s, i) => {
           const active = i === index
           return (

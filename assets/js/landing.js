@@ -51,4 +51,21 @@
     var target = document.getElementById("order");
     if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
+
+  /* вторая картинка блока (data-split на секции) начинается посередине между двумя частями содержимого:
+     так граница не режет карточку или шаг ни на какой ширине. offsetTop не зависит от анимации появления */
+  if (window.ResizeObserver) {
+    Array.prototype.forEach.call(document.querySelectorAll("section[data-split]"), function (section) {
+      function topIn(node) {
+        var y = 0;
+        for (; node && node !== section; node = node.offsetParent) y += node.offsetTop;
+        return y;
+      }
+      new ResizeObserver(function () {
+        var el = section.querySelector(section.getAttribute("data-split"));
+        var prev = el && el.previousElementSibling;
+        if (prev) section.style.setProperty("--split", Math.round((topIn(prev) + prev.offsetHeight + topIn(el)) / 2) + "px");
+      }).observe(section);
+    });
+  }
 })();

@@ -107,51 +107,35 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .champagne__stage { position: relative; height: var(--stage-h); overflow: hidden; background: var(--bg); }
 .js .champagne__stage { position: sticky; top: 0; }
 .js .champagne.is-static .champagne__stage { position: relative; }
-/* Фон-акварель. Картинку отражаем: пара оказывается справа, а бутылка слева её не закрывает.
-   К краям фон растворяется в белый, чтобы стыки с соседними блоками не резали глаз.
+/* Фон-акварель: пара под шатром справа, бутылка слева её не закрывает. На вертикальном экране своя картинка.
+   Картинка заполняет весь экран, края не растворяются (просьба заказчика: переходов между фонами нет).
    Выбран вариант «акварель как есть». Для другой палитры меняются переменные: --bg-o (прозрачность),
    --bg-f (фильтр цвета), --bg-tint с --bg-blend (цветная дымка поверх). */
-.champagne__bg, .format__bg {
+.champagne__bg {
   --bg-o: .5; --bg-f: none; --bg-tint: transparent; --bg-blend: normal;
   position: absolute; inset: 0; z-index: 0; pointer-events: none; isolation: isolate; overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%);
-          mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%);
 }
-/* Верх и низ шампанского фона уходят в белый целиком: радиальной маски на кромках не хватает (там ещё около 60%),
-   и акварель начиналась и обрывалась резкой линией на стыках с первым экраном и «Современным форматом». */
-.champagne__bg {
-  -webkit-mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .35) 8%, #000 24%, #000 78%, transparent 100%);
-          mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 42%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .35) 8%, #000 24%, #000 78%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
+.champagne__bg picture { display: contents; }
+.champagne__bg-img {
+  display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 70% 50%;
+  opacity: var(--bg-o); filter: var(--bg-f);
 }
-.champagne__bg-img, .format__bg-img {
-  display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 40% 50%;
-  transform: scaleX(-1); opacity: var(--bg-o); filter: var(--bg-f);
-}
-.champagne__bg::after, .format__bg::after { content: ""; position: absolute; inset: 0; background: var(--bg-tint); mix-blend-mode: var(--bg-blend); }
+@media (max-aspect-ratio: 1/1) { .champagne__bg-img { object-position: 50% 100%; } }
+.champagne__bg::after { content: ""; position: absolute; inset: 0; background: var(--bg-tint); mix-blend-mode: var(--bg-blend); }
 
-/* Фон «Современного формата»: акварель «невеста кидает букет», тот же фильтр, что у шампанского
-   (полупрозрачность --bg-o и растворение краёв). Секция высокая, а фото широкое, поэтому оно не растягивается
-   на всю секцию (так остались бы одни лица крупным планом), а лежит сверху целиком, по ширине окна.
-   Края растворяются в кремовый со всех сторон; низ уходит плавно, под фактами 5 и 6 фон чистый.
-   Фон лежит под текстом и всем остальным: секция собирает свой слой (isolation), фон уходит на дно. */
+/* Фон «Современного формата»: «невеста кидает букет», ниже «свадебный стол» (.backdrop--bride и --cake). */
 #format {
   isolation: isolate;
   /* Отступы сверху и снизу одинаковые: от края блока до заголовка и от последней строки текста до края блока.
-     --fmt-extra — запас сверху под плавный переход от шампанского; на телефоне вместо него полоса под кольцо.
+     --fmt-extra — запас сверху над заголовком; на телефоне вместо него полоса под кольцо.
      Снизу вычитаем отступ самого последнего факта (он тоже есть в .numlist__item), иначе низ выйдет больше. */
   --fmt-extra: clamp(24px, 4vw, 60px);
   --fmt-gap: calc(var(--section-y) + var(--fmt-extra));
   padding-top: var(--fmt-gap);
   padding-bottom: calc(var(--fmt-gap) - clamp(24px, 4vw, 44px));
-  /* Стык с шампанским: нижняя кромка шампанского около 20-35 px на десктопе и 45-50 px на телефоне чисто белая, а сверху
-     у «формата» ещё лежит белый градиент. Вместе выходило белое полотно 65-85 px. Блок заезжает на белый хвост шампанского
-     на --seam-cut (оба края белые, шва не видно). Фото открывается раньше (маска сверху 7% вместо 14%, градиент короче). */
+  /* Блок заезжает на --seam-cut на низ шампанского, чтобы промежуток между заголовком и бутылкой был меньше.
+     Фон этого блока начинается ниже нахлёста, поэтому кончик бутылки он не закрывает. */
   --seam-cut: clamp(18px, 1.5vw, 30px);
-  --bride-h: max(420px, 55.8vw);   /* высота фона с невестой: 55.8vw = высота фото 1376×768 при ширине окна; на телефоне не ниже 420 px */
   --bq-w: clamp(432px, calc(432px + (100vw - 1100px) * 1), 830px);   /* ширина кадра букета (он лежит в этой секции и наследует): 432 px при 1100, 772 px при 1440, не больше 830 px; от неё считается и высота рядов фактов */
   margin-top: calc(-1 * var(--seam-cut));
 }
@@ -159,45 +143,6 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 @media (max-width: 899px) { #format { --fmt-gap: calc(var(--section-y) + 76px); } }
 @media (min-width: 900px) { #format .ring { top: calc(clamp(30px, 5vw, 70px) + var(--fmt-extra)); } }
 
-/* Светлый переход от шампанского: белый (цвет конца прошлого блока) плавно уходит в кремовый и открывает фото.
-   Лежит над фото, под кольцом и текстом. */
-#format::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; z-index: -1; pointer-events: none;
-  height: calc(var(--seam-cut) + var(--fmt-gap) * .4);
-  /* Первые --seam-cut px прозрачные: там лежит нижний край шампанского (белый, на нём виден и кончик бутылки, его не закрываем).
-     С кромки шампанского градиент белый и коротко спускается в прозрачный: иначе на кромке была бы ступенька
-     (под шампанским белый фон, под нашим блоком кремовый). */
-  background: linear-gradient(to bottom, transparent 0, transparent calc(var(--seam-cut) - 1px), var(--bg) var(--seam-cut),
-    rgba(254, 253, 252, .55) calc(var(--seam-cut) + var(--fmt-gap) * .1),
-    rgba(254, 253, 252, .2) calc(var(--seam-cut) + var(--fmt-gap) * .22),
-    rgba(254, 253, 252, 0) 100%);
-}
-.format__bg {
-  z-index: -2; inset: calc(var(--fmt-gap) * .3) 0 auto 0; height: var(--bride-h);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, rgba(0, 0, 0, .72) 80%, rgba(0, 0, 0, .45) 91%, transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, #000 7%, #000 52%, rgba(0, 0, 0, .72) 80%, rgba(0, 0, 0, .45) 91%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
-}
-.format__bg-img { position: absolute; inset: 0; transform: none; object-position: 50% 40%; }
-/* Второй фон блока, акварель «свадебный стол»: встык под фоном с невестой и до конца блока. Картинки не накладываются:
-   обе растворяются в белый на одной линии (низ невесты и верх торта). Боковые края растворяются так же, как у невесты. */
-.format__cake {
-  position: absolute; z-index: -2; pointer-events: none; overflow: hidden;
-  left: 0; right: 0; bottom: 0; top: calc(var(--fmt-gap) * .3 + var(--bride-h));   /* ровно там, где кончается фон с невестой */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .5) 7%, #000 16%, #000 76%, transparent 100%);
-          mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .5) 7%, #000 16%, #000 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
-}
-/* кадр прижат ближе к верху: так обрезается скатерть снизу, а не верхушка торта */
-.format__cake-img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 15%; opacity: .42; }
-/* на телефоне факты идут столбиком и блок очень длинный: без ограничения от картинки остался бы один торт крупным планом */
-@media (max-width: 899px) { .format__cake { max-height: 640px; } }
 
 /* Заголовок и кадр с бутылкой лежат в одной ячейке: заголовок позади, бутылка поверх */
 .champagne__in {
@@ -306,10 +251,78 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 #format .numlist__title { font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: .06em; }
 #format .numlist__text { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: .02em; line-height: 1.5; }
 
-.decor { position: absolute; z-index: 0; display: none; }
-@media (min-width: 1100px) { .decor { display: block; } }
-.decor--glass  { width: 150px; height: 300px; right: -70px; bottom: 40px; }
-.decor--silk   { width: 170px; height: 340px; left: -90px; top: 100px; }
+/* ---------- акварельные фоны на весь экран ----------
+   Картинка стоит на месте во весь экран, а блок работает как окно в неё: следующий фон выезжает снизу ровным
+   краем. Так фон закрывает блок любой высоты без растягивания и без светлых переходов (просьба заказчика).
+   Картинка прижата к экрану через position: fixed, а обрезает её по блоку clip-path (background-attachment: fixed
+   на iPhone не работает). Картинки 1376×768; на вертикальном экране у каждой своя версия 768×1376
+   (<picture>), --pos двигает кадр. */
+.scene { position: relative; isolation: isolate; --ink-soft: #45403B; }   /* приглушённый текст темнее: он лежит на картинке */
+.scene .section--soft { background: none; }
+.backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-clip-path: inset(0); clip-path: inset(0); }
+.backdrop img {
+  position: fixed; top: 0; left: 0; display: block; width: 100%; max-width: none; height: 100vh; height: 100lvh;
+  object-fit: cover; object-position: var(--pos, 50% 50%); opacity: var(--o, .9);
+}
+.backdrop--bride { top: var(--seam-cut); bottom: calc(45% - 1px); --pos: 50% 40%; --o: .45; }
+.backdrop--cake  { top: 55%; --pos: 50% 15%; --o: .42; }
+#variants { --pos: 50% 100%; --o: .82; }
+#process { --pos: 20% 100%; --o: .65; }
+#order { --pos: 50% 0%; }
+#faq { --pos: 50% 100%; --o: .65; }
+#contacts, .site-footer.scene { --pos: 50% 100%; }
+
+@media (max-aspect-ratio: 1/1) {   /* вертикальный экран: видна узкая часть кадра и текст лежит прямо на ней, поэтому картинка тише */
+  .backdrop--bride { --pos: 30% 100%; }
+  .backdrop--cake { --pos: 50% 80%; }
+  #variants { --pos: 50% 100%; --o: .6; }
+  #prices { --pos: 50% 50%; }
+  #process { --pos: 35% 100%; --o: .35; }
+  #order { --pos: 60% 0%; --o: .5; }
+  #contacts, .site-footer.scene { --o: .5; }
+}
+/* Вторая картинка в длинных блоках (data-split на секции). Начинается посередине между двумя частями
+   содержимого, это место меряет landing.js; проценты здесь нужны только без скрипта. */
+#variants { --split: 62%; }
+#prices { --split: 57%; }
+#process { --split: 48%; }
+section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var(--split) - 1px); }
+.backdrop--second { top: var(--split); }
+#variants .backdrop--second { --pos: 50% 50%; --o: .75; }
+#prices .backdrop--second { --pos: 50% 100%; }
+#process .backdrop--second { --pos: 20% 100%; --o: .55; }   /* картинка плотная, шаги лежат прямо на ней: при .9 не читались */
+@media (max-aspect-ratio: 1/1) {
+  #variants .backdrop--second, #prices .backdrop--second { --pos: 50% 100%; }
+  #variants .backdrop--second { --o: .6; }
+  #process .backdrop--second { --pos: 30% 100%; --o: .38; }
+}
+
+/* «Процесс работы»: пара стоит слева, шаги идут одной колонкой справа */
+@media (min-width: 900px) {
+  #process .numlist { grid-template-columns: 1fr; width: min(56%, 620px); margin-left: auto; }
+  #process .numlist__item, #process .numlist__item:nth-child(even) { border-left: 0; padding-inline: 0; }
+  #process .numlist__item:nth-last-child(2) { border-bottom: 0; }
+  #process .numlist__item--wide { grid-column: auto; max-width: none; justify-self: stretch; }
+}
+
+/* конец страницы: машина с молодожёнами за «Контактами» и подвалом (у обоих одна картинка на одном месте
+   экрана, поэтому стык не виден); под формой оставлено место, чтобы машина открылась */
+#contacts { padding-bottom: 38vh; }
+.site-footer.scene { padding: 22px 0 26px; }
+.site-footer.scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(254, 253, 252, .78); }
+
+/* карточки и кнопка с контуром плотнее, чтобы картинка не просвечивала сквозь них */
+#prices .tariff:not(.tariff--accent), #order .order--panel { background: rgba(255,255,255,.94); }
+#variants .btn--ghost:not(:hover) { background: rgba(255,255,255,.9); }
+/* где под текстом плотная часть картинки, он лежит на такой же бумажной карточке, что и форма заявки:
+   «Контакты» на любом экране, описание макета и «Вопросы» на телефоне */
+#contacts .section__head, #contacts .js-form { background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+#contacts .section__head { max-width: 760px; margin-inline: auto; padding: clamp(20px, 3vw, 28px) clamp(16px, 4vw, 40px); }
+#contacts .js-form { padding: clamp(20px, 3vw, 32px); }
+#contacts .social:not(:hover) { background: rgba(255,255,255,.92); }
+@media (max-width: 899px) {
+  #variants .variant-info, #faq .faq-wrap { padding: 22px 16px; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+}
 
 /* ---------- кольцо в «Современном формате» ----------
    Кадр 359×444 px из фото: ободок внизу, бриллиант с оправой над ним. Слои лежат в процентах кадра.
@@ -388,9 +401,10 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 /* Стык «формата» и «вариантов» по пометкам заказчика, только компьютер (на телефоне отступы прежние):
    под фактами 5 и 6 пустоты нет, заголовок с текстом опущены к телефонам. Значения сняты при ширине 1440. */
 @media (min-width: 900px) {
-  #format { padding-bottom: 0; }
+  /* у картинок ровные края, поэтому тот же промежуток поделён пополам: последний факт не лежит на стыке */
+  #format { padding-bottom: clamp(32px, 3vw, 44px); }
   #format .numlist__item:nth-child(n+5) { padding-bottom: 0; }
-  #variants { padding-top: clamp(64px, 6.25vw, 90px); }
+  #variants { padding-top: clamp(32px, 3.2vw, 46px); }
   #variants .section-lead { margin-top: clamp(16px, 1.9vw, 27px); }
   .js #variants .section__head { margin-bottom: 0; }   /* без JS карточкам списком отступ нужен */
 }
@@ -415,7 +429,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .card__shot { aspect-ratio: 347 / 521; width: 100%; }
 .card__phone { position: absolute; right: 6%; bottom: 0; width: 40%; aspect-ratio: 199 / 400; border: 4px solid #C9C5BC; border-radius: 14px; box-shadow: var(--shadow); }
 .card__phone::after { content: none; }
-.card__num { font-size: 2.4rem; color: var(--accent-ink); line-height: 1; }
+.card__num { font-size: 2.4rem; color: #A9645D; line-height: 1; }   /* темнее --accent-ink: под ним теперь картинка */
 .card__title { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 2px 0 14px; }
 .card__list { display: grid; gap: 8px; font-size: 1rem; }
 .card__list li { position: relative; padding-left: 18px; }
@@ -435,6 +449,21 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 @media (min-width: 960px) { .tariffs { grid-template-columns: repeat(3, 1fr); } }
 .tariffs--extra { margin-top: clamp(16px, 2.5vw, 28px); }
 @media (min-width: 960px) { .tariffs--extra { grid-template-columns: 1fr 1fr; } }
+/* 960–1239 px: длинные названия тарифов распирали колонки и третья карточка уезжала за край */
+@media (min-width: 960px) and (max-width: 1239px) {
+  .tariffs:not(.tariffs--extra) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tariffs:not(.tariffs--extra) .tariff { padding-inline: 22px; }
+  .tariffs:not(.tariffs--extra) .tariff__name { font-size: 1.25rem; padding-right: 0; }
+}
+/* по той же причине на узких телефонах карточки уезжали вправо и текст обрезался */
+@media (max-width: 389px) {
+  .tariffs { grid-template-columns: minmax(0, 1fr); }
+  .tariffs .tariff__name { padding-right: 0; }
+}
+@media (max-width: 339px) {
+  .tariffs .tariff__name { font-size: 1.25rem; }
+  .tariffs .extras__row { grid-template-columns: 1fr; }   /* цена под описанием услуги, рядом она не помещается */
+}
 
 .tariff {
   position: relative; display: flex; flex-direction: column;
