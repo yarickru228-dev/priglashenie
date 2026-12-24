@@ -52,6 +52,68 @@
     if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
 
+  /* Движение фона там, где браузер не умеет привязывать анимацию к прокрутке (айфоны до iOS 26,
+     Firefox на Android): те же ±10% высоты экрана, что и в landing.css */
+  var drifting = Array.prototype.slice.call(document.querySelectorAll(".backdrop--drift"));
+  var hasTimelines = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+  if (drifting.length && !reduce && !hasTimelines) {
+    var waiting = false;
+    var drift = function () {
+      waiting = false;
+      var vh = window.innerHeight;
+      drifting.forEach(function (box) {
+        var r = box.getBoundingClientRect();
+        if (r.bottom <= 0 || r.top >= vh) return;
+        var p = (vh - r.top) / (vh + r.height);   /* 0: окно показалось снизу, 1: ушло вверх */
+        box.querySelector("img").style.transform = "translate3d(0," + ((0.1 - 0.2 * p) * vh).toFixed(1) + "px,0)";
+      });
+    };
+    var later = function () {
+      if (!waiting) { waiting = true; window.requestAnimationFrame(drift); }
+    };
+    document.documentElement.classList.add("drift-js");
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    drift();
+  }
+
+  /* Картинки фонов стоят на месте относительно экрана, поэтому ленивая загрузка браузера их не опережает:
+     запрос уходил, когда блок уже на экране. Просим сами: блоки на два экрана вперёд сразу, остальные
+     по одной после загрузки страницы. Без скрипта остаётся обычный loading="lazy" */
+  var pictures = Array.prototype.slice.call(document.querySelectorAll(".backdrop img"));
+  function isReady(img) { return img.complete && img.naturalWidth > 0; }
+  pictures.forEach(function (img) {
+    if (isReady(img)) return;
+    function show() {
+      img.classList.remove("is-waiting");
+      if (img.decode) img.decode().catch(function () {});
+    }
+    img.classList.add("is-waiting"); /* опоздавшая картинка проявится, а не выскочит */
+    img.addEventListener("load", show, { once: true });
+    img.addEventListener("error", show, { once: true });
+  });
+  if (window.IntersectionObserver) {
+    var ahead = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        ahead.unobserve(entry.target);
+        entry.target.querySelector("img").loading = "eager";
+      });
+    }, { rootMargin: Math.round(window.innerHeight * 2) + "px 0px" });
+    pictures.forEach(function (img) { ahead.observe(img.closest(".backdrop")); });
+  }
+  window.addEventListener("load", function () {
+    (function queue(i) {
+      var img = pictures[i];
+      if (!img) return;
+      if (isReady(img) || (img.complete && img.loading !== "lazy")) return queue(i + 1);
+      function next() { queue(i + 1); }
+      img.addEventListener("load", next, { once: true });
+      img.addEventListener("error", next, { once: true });
+      img.loading = "eager";
+    })(0);
+  });
+
   /* вторая картинка блока (data-split на секции) начинается посередине между двумя частями содержимого:
      так граница не режет карточку или шаг ни на какой ширине. offsetTop не зависит от анимации появления */
   if (window.ResizeObserver) {

@@ -40,15 +40,49 @@
 .burger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
 .burger[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
 
+.site-header__mark, .site-header__apply { display: none; }
+
 @media (max-width: 899px) {
-  .burger { display: grid; }
+  :root { --header-h: calc(68px + env(safe-area-inset-top, 0px)); }
+
+  /* «Чёлка»: матовая полупрозрачная вкладка свисает с верхнего края и стоит на месте, картинки видны сквозь неё
+     и по бокам. Плечи у края скруглены внутрь, как у чёлки айфона. Полосу шапки по бокам нажатия проходят насквозь */
+  .site-header { --glass: rgba(254, 253, 252, .6); --safe: env(safe-area-inset-top, 0px); height: auto; padding-top: var(--safe); pointer-events: none; }
+  .site-header.is-scrolled { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header__in {
+    position: relative; pointer-events: auto; justify-content: flex-start; gap: 6px;
+    width: min(100% - 40px, 340px); height: 58px; padding-inline: 6px 9px;
+  }
+  .site-header__in::before, .site-header__in::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+  .site-header__in::before {
+    inset: calc(-1 * var(--safe)) 0 0; border-radius: 0 0 26px 26px; background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.8) contrast(.7) brightness(1.2); backdrop-filter: blur(18px) saturate(1.8) contrast(.7) brightness(1.2);   /* тёмное под стеклом высветляется, чтобы надписи читались */
+    box-shadow: 0 14px 28px -16px rgba(60, 45, 30, .38);
+  }
+  .site-header__in::after {
+    top: calc(-1 * var(--safe)); left: -16px; right: -16px; height: 16px;
+    background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--glass) 16px) left / 16px 16px no-repeat,
+                radial-gradient(circle at 100% 100%, transparent 15.5px, var(--glass) 16px) right / 16px 16px no-repeat;
+  }
+  .burger { display: grid; flex: none; width: 44px; height: 44px; margin: 0; border-radius: 50%; }
+  .site-header__mark {
+    display: block; flex: 1; padding: 8px 0 6px; text-align: center; white-space: nowrap;
+    font-family: var(--font-script); font-size: 1.75rem; line-height: 1.1; color: #7F5536; text-decoration: none;
+  }
+  .site-header__apply { display: inline-flex; flex: none; position: relative; min-height: 38px; padding: 0 16px; font-size: .75rem; }
+  .site-header__apply::after { content: ""; position: absolute; inset: -4px; }   /* зона нажатия 46 px */
+  .burger, .site-header__mark, .site-header__apply { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .burger:active, .site-header__mark:active { transform: scale(.94); }
   .site-header__cta { display: none; }
+
+  /* меню выпадает из чёлки карточкой той же ширины */
   .nav {
-    position: fixed; inset: var(--header-h) 0 auto 0;
+    position: fixed; top: calc(var(--header-h) - 4px); left: 0; right: 0;
+    width: min(100% - 40px, 340px); margin-inline: auto;
     flex-direction: column; align-items: stretch; gap: 0;
-    padding: 8px var(--gutter) 28px;
-    background: var(--bg); box-shadow: 0 20px 40px rgba(0,0,0,.12);
-    transform: translateY(-12px); opacity: 0; visibility: hidden;
+    padding: 6px 22px 22px; border-radius: 24px;
+    background: rgba(254, 253, 252, .97); box-shadow: 0 24px 50px -22px rgba(60, 45, 30, .4);
+    transform: translateY(-10px) scale(.98); transform-origin: top center; opacity: 0; visibility: hidden;
     transition: transform .3s var(--ease), opacity .3s, visibility .3s;
   }
   .nav.is-open { transform: none; opacity: 1; visibility: visible; }
@@ -224,7 +258,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    и четвёртом. Все четыре ряда не ниже --fmt-row: два средних ряда вмещают весь букет (его видимая высота .8464 от
    ширины кадра, по 16 px запаса сверху и снизу; поля каждого факта --fmt-pad вычитаем, они уже входят в ряд).
    Где стоит сам букет по вертикали, считает bouquet.js (ставит его между первым и четвёртым рядом по центру).
-   Ниже 1100 px букета нет, факты идут по порядку, как раньше. */
+   Ниже 1100 px факты идут по порядку, а букет получает свой просвет (правила у самого букета, ниже). */
 @media (min-width: 1100px) {
   #format { --fmt-pad: clamp(24px, 4vw, 44px); --fmt-row: calc((var(--bq-w) * .8464 + 32px - 2 * var(--fmt-pad)) / 2); }
   #format .numlist { grid-template-rows: repeat(4, minmax(var(--fmt-row), auto)); }
@@ -235,7 +269,6 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
   #format .numlist__item:nth-child(5) { grid-area: 4 / 1; }
   #format .numlist__item:nth-child(6) { grid-area: 4 / 2; }
   #format .numlist__item:nth-child(3) { padding-left: clamp(24px, 4vw, 56px); }   /* правая колонка: текст на одной линии с фактами 2, 4 и 6 */
-  #format .bouquet { bottom: var(--bq-bottom, clamp(150px, 15vw, 230px)); }
 }
 
 /* Текст фактов (выбор заказчика): шрифт Ardeco, цвет и тон как у заголовка блока (--dark, #333), без обводки
@@ -263,7 +296,9 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .backdrop img {
   position: fixed; top: 0; left: 0; display: block; width: 100%; max-width: none; height: 100vh; height: 100lvh;
   object-fit: cover; object-position: var(--pos, 50% 50%); opacity: var(--o, .9);
+  transition: opacity .4s cubic-bezier(.23, 1, .32, 1);
 }
+.backdrop img.is-waiting { opacity: 0; }   /* картинка ещё грузится (landing.js) */
 .backdrop--bride { top: var(--seam-cut); bottom: calc(45% - 1px); --pos: 50% 40%; --o: .45; }
 .backdrop--cake  { top: 55%; --pos: 50% 15%; --o: .42; }
 #variants { --pos: 50% 100%; --o: .82; }
@@ -285,20 +320,35 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    содержимого, это место меряет landing.js; проценты здесь нужны только без скрипта. */
 #variants { --split: 62%; }
 #prices { --split: 57%; }
-#process { --split: 48%; }
 section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var(--split) - 1px); }
 .backdrop--second { top: var(--split); }
 #variants .backdrop--second { --pos: 50% 50%; --o: .75; }
 #prices .backdrop--second { --pos: 50% 100%; }
-#process .backdrop--second { --pos: 20% 100%; --o: .55; }   /* картинка плотная, шаги лежат прямо на ней: при .9 не читались */
 @media (max-aspect-ratio: 1/1) {
   #variants .backdrop--second, #prices .backdrop--second { --pos: 50% 100%; }
   #variants .backdrop--second { --o: .6; }
-  #process .backdrop--second { --pos: 30% 100%; --o: .38; }
 }
 
-/* «Процесс работы»: пара стоит слева, шаги идут одной колонкой справа */
+/* Движение через одну: у .backdrop--drift картинка плывёт медленнее текста, у соседней стоит. Привязано к
+   прокрутке самим браузером, без скрипта; где он так не умеет и при «уменьшить движение» стоят все. «Контакты» и
+   подвал стоят: у них одна картинка на двоих, и при движении на стыке был бы шов.
+   Картинка выше экрана на 10% сверху и снизу, это запас на ход */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* overflow: hidden делает секцию своим окном прокрутки, и движение внутри неё стоит; clip обрезает так же */
+    .section.scene { overflow: clip; }
+    .backdrop--drift { view-timeline: --bd block; }
+    .backdrop--drift img { top: -10vh; top: -10lvh; height: 120vh; height: 120lvh; animation: bg-drift 1ms linear both; animation-timeline: --bd; }
+  }
+}
+@keyframes bg-drift { from { transform: translate3d(0, 10lvh, 0); } to { transform: translate3d(0, -10lvh, 0); } }
+/* тот же запас на ход, когда фон двигает landing.js (браузер без привязки анимации к прокрутке) */
+.drift-js .backdrop--drift img { top: -10vh; top: -10lvh; height: 120vh; height: 120lvh; will-change: transform; }
+
+/* «Процесс работы»: пара стоит слева, шаги идут одной колонкой справа. Под колонкой лежит лёгкая белая дымка:
+   пара остаётся яркой, а текст читается (без дымки несколько строк недотягивали до 4,5:1) */
 @media (min-width: 900px) {
+  #process .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(254, 253, 252, 0) 36%, rgba(254, 253, 252, .26) 52%); }
   #process .numlist { grid-template-columns: 1fr; width: min(56%, 620px); margin-left: auto; }
   #process .numlist__item, #process .numlist__item:nth-child(even) { border-left: 0; padding-inline: 0; }
   #process .numlist__item:nth-last-child(2) { border-bottom: 0; }
@@ -364,10 +414,20 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
    при выезде задаёт bouquet.js. */
 .bouquet {
   --bq-angle: 58deg;                          /* наклон букета от вертикали: чем больше, тем сильнее он лежит */
-  position: absolute; z-index: 0; pointer-events: none; display: none;
+  position: absolute; z-index: 0; pointer-events: none;
   left: calc(var(--bq-w) * -.0436); bottom: clamp(150px, 15vw, 230px); width: 0; height: 0;
 }
-@media (min-width: 1100px) { .bouquet { display: block; } }
+#format .bouquet { bottom: var(--bq-bottom, clamp(150px, 15vw, 230px)); }
+/* Уже 1100 px пустых клеток слева нет, поэтому букет получает свой просвет: перед третьим фактом в одну колонку
+   и перед третьим рядом в две */
+@media (max-width: 1099px) {
+  #format { --bq-w: min(96vw, 520px); }
+  #format .numlist__item:nth-child(4) { margin-top: calc(var(--bq-w) * .85 - 8px); }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  #format .numlist__item:nth-child(4) { margin-top: 0; }
+  #format .numlist__item:nth-child(n+5) { margin-top: calc(var(--bq-w) * .85 - 8px); }
+}
 .bouquet__frame {
   position: absolute; left: 0; top: 0; width: var(--bq-w); aspect-ratio: 944 / 1041;
   transform-origin: 48.18% 100%; transform: translate(-48.18%, -100%) rotate(var(--bq-angle));

@@ -1,6 +1,6 @@
 // Прямоугольная карточка с одним айфоном, как карточка книги в компоненте «Elias»:
 // макеты сменяют друг друга (старый уезжает влево, новый приезжает справа), телефон стоит
-// чуть боком и поворачивается за мышью. Нажатие листает, стрелка под карточкой ведёт к вариантам.
+// чуть боком и поворачивается за мышью (на касании от прокрутки). Нажатие листает, стрелка под карточкой ведёт к вариантам.
 
 import * as React from "react"
 import { AnimatePresence, m, useMotionValue, useSpring, useTransform } from "motion/react"
@@ -23,6 +23,8 @@ const CYCLE = 3000
 export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
   const n = designs.length
   const fine = useMediaQuery("(hover: hover) and (pointer: fine)")
+  const touch = useMediaQuery("(hover: none) and (pointer: coarse)")
+  const frameRef = React.useRef<HTMLButtonElement>(null)
   const [index, setIndex] = React.useState(0)
   // мышь и клавиатура отдельно: щелчок мышью не должен снимать паузу под курсором
   const [hover, setHover] = React.useState(false)
@@ -51,12 +53,37 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
     return () => window.clearTimeout(timer)
   }, [index, started, reduced, onScreen, held, n, next])
 
+  // на касании карточка поворачивается от прокрутки: внизу экрана смотрит в одну сторону, наверху в другую
+  React.useEffect(() => {
+    const el = frameRef.current
+    if (!touch || reduced || !el) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const rect = el.getBoundingClientRect()
+      const half = window.innerHeight / 2
+      const v = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - half) / half))
+      pointerX.set(v)
+      pointerY.set(v * 0.8)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.cancelAnimationFrame(frame)
+    }
+  }, [touch, reduced, n, pointerX, pointerY])
+
   if (n === 0) return null
   const design = designs[index]
 
   return (
     <figure className="hx-book pv">
       <m.button
+        ref={frameRef}
         type="button"
         className="hx-book__frame"
         aria-label={`Макет ${design.num} из ${n}, ${design.title}. Показать следующий`}
@@ -71,8 +98,9 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
           pointerX.set(((e.clientX - rect.left) / rect.width) * 2 - 1)
           pointerY.set(((e.clientY - rect.top) / rect.height) * 2 - 1)
         }}
-        onPointerLeave={() => {
+        onPointerLeave={(e) => {
           setHover(false)
+          if (e.pointerType !== "mouse") return
           pointerX.set(0)
           pointerY.set(0)
         }}

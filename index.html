@@ -23,8 +23,8 @@
   <link rel="preload" href="assets/img/couple-walk.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/fonts.css?v=5">
   <link rel="stylesheet" href="assets/css/base.css?v=4">
-  <link rel="stylesheet" href="assets/css/landing.css?v=66">
-  <link rel="stylesheet" href="assets/app/variants.css?v=7">
+  <link rel="stylesheet" href="assets/css/landing.css?v=69">
+  <link rel="stylesheet" href="assets/app/variants.css?v=8">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
 <body>
@@ -33,6 +33,7 @@
   <!-- ===== Шапка ===== -->
   <header class="site-header">
     <div class="container site-header__in">
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Основное меню">
         <a class="nav__link" href="#variants">Варианты приглашений</a>
         <a class="nav__link" href="#prices">Цены</a>
@@ -41,7 +42,8 @@
         <button class="btn btn--sm nav__cta" type="button" data-open-modal="modal-request">Отправить заявку</button>
       </nav>
       <button class="btn btn--sm site-header__cta" type="button" data-open-modal="modal-request">Отправить заявку</button>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню"><span></span></button>
+      <a class="site-header__mark" href="#hero-root" aria-label="Ваш день: в начало страницы">Ваш день</a>
+      <button class="btn btn--sm site-header__apply" type="button" data-open-modal="modal-request">Заявка</button>
     </div>
   </header>
 
@@ -102,7 +104,7 @@
     <!-- ===== Современный формат ===== -->
     <section class="section section--ring" id="format" aria-labelledby="format-title">
       <!-- фоны на весь экран: «невеста кидает букет», ниже «свадебный стол» (.backdrop в landing.css) -->
-      <div class="backdrop backdrop--bride" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bride-bouquet-tall.webp" width="768" height="1376"><img src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--drift backdrop--bride" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bride-bouquet-tall.webp" width="768" height="1376"><img src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="backdrop backdrop--cake" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/feast-table-tall.webp" width="768" height="1376"><img src="assets/img/feast-table.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <!-- кольцо: бриллиант летит к оправе по мере прокрутки и садится на место (assets/js/ring.js) -->
       <div class="ring" data-ring aria-hidden="true">
@@ -189,7 +191,7 @@
 
     <!-- ===== Варианты дизайна ===== -->
     <section class="section section--soft scene" id="variants" aria-labelledby="variants-title" data-split=".variant-info">
-      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-variants-tall.webp" width="768" height="1376"><img src="assets/img/bg-variants.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--drift" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-variants-tall.webp" width="768" height="1376"><img src="assets/img/bg-variants.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="backdrop backdrop--second" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-variants-2-tall.webp" width="768" height="1376"><img src="assets/img/bg-variants-2.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
@@ -382,7 +384,7 @@
          Цены взяты из карточек эталона: 3 500 / 5 500 / 12 000 / 2 500 ₽. В форме эталона стояли другие
          (3 000 / 5 000 / 10 000 / 2 200). Нужно уточнить у заказчика, какие верные. -->
     <section class="section scene" id="prices" aria-labelledby="prices-title" data-split=".tariffs--extra">
-      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-prices-tall.webp" width="768" height="1376"><img src="assets/img/bg-prices.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--drift" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-prices-tall.webp" width="768" height="1376"><img src="assets/img/bg-prices.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="backdrop backdrop--second" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-prices-2-tall.webp" width="768" height="1376"><img src="assets/img/bg-prices-2.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
@@ -495,9 +497,8 @@
     </section>
 
     <!-- ===== Процесс работы ===== -->
-    <section class="section section--soft scene" id="process" aria-labelledby="process-title" data-split=".numlist__item:nth-child(4)">
-      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-process-tall.webp" width="768" height="1376"><img src="assets/img/bg-process.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
-      <div class="backdrop backdrop--second" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-process-2-tall.webp" width="768" height="1376"><img src="assets/img/bg-process-2.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+    <section class="section section--soft scene" id="process" aria-labelledby="process-title">
+      <div class="backdrop backdrop--drift" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-process-tall.webp" width="768" height="1376"><img src="assets/img/bg-process.webp?v=2" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container">
         <header class="section__head reveal">
           <h2 class="section-title" id="process-title">Процесс работы</h2>
@@ -661,7 +662,7 @@
 
     <!-- ===== Вопросы ===== -->
     <section class="section section--soft scene" id="faq" aria-labelledby="faq-title">
-      <div class="backdrop" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-faq-tall.webp" width="768" height="1376"><img src="assets/img/bg-faq.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="backdrop backdrop--drift" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bg-faq-tall.webp" width="768" height="1376"><img src="assets/img/bg-faq.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="container faq-wrap">
         <h2 class="faq-title caps reveal" id="faq-title">Часто задаваемые вопросы</h2>
         <div class="faq reveal">
@@ -800,10 +801,10 @@
   <script src="assets/js/reveal.js" defer></script>
   <script src="assets/js/popup.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
-  <script src="assets/js/landing.js?v=3" defer></script>
+  <script src="assets/js/landing.js?v=5" defer></script>
   <script src="assets/js/champagne.js?v=3" defer></script>
   <script src="assets/js/ring.js?v=3" defer></script>
-  <script src="assets/js/bouquet.js?v=8" defer></script>
-  <script src="assets/app/variants.js?v=6" type="module"></script>
+  <script src="assets/js/bouquet.js?v=9" defer></script>
+  <script src="assets/app/variants.js?v=7" type="module"></script>
 </body>
 </html>

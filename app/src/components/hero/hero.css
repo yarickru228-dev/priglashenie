@@ -14,6 +14,7 @@
   position: relative;
   height: clamp(300px, min(112vw, 100svh - 360px), 520px);
   margin: 4px var(--gutter) 0;
+  container-type: size;   /* копия сцены внутри «лупы» берёт размеры этого блока */
 }
 .hx-layer { display: contents; }
 .hx-word {
@@ -47,6 +48,16 @@
   font-size: 1rem; line-height: 1.55; color: var(--ink-soft);
   text-wrap: pretty;
 }
+
+/* ---------- «лупа»: круг с двухцветной копией сцены внутри ---------- */
+
+.hx-lens {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 144px; height: 144px; overflow: hidden;
+  border-radius: 50%; background: var(--bg); pointer-events: none; will-change: transform;
+}
+.hx-lens__world { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; will-change: transform; }
+.hx-layer--ink .hx-word { filter: url(#hx-outline); }
+.hx-layer--ink .hx-couple { filter: url(#hx-duotone); }
 
 /* ---------- карточка с одним айфоном ---------- */
 
@@ -189,14 +200,7 @@
   /* двигаются только готовые слои: ничего не перерисовывается заново */
   .hx-word, .hx-couple { will-change: transform; }
 
-  /* «лупа»: круг поверх пары с двухцветной копией сцены внутри */
-  .hx-lens {
-    position: absolute; left: 0; top: 0; z-index: 2; width: 144px; height: 144px; overflow: hidden;
-    border-radius: 50%; background: var(--bg); pointer-events: none; will-change: transform;
-  }
-  .hx-lens__world { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; will-change: transform; }
-  .hx-layer--ink .hx-word { filter: url(#hx-outline); }
-  .hx-layer--ink .hx-couple { filter: url(#hx-duotone); }
+  .hx-lens { z-index: 2; }
 
   .hx-word--first { left: calc(28 * var(--u)); top: calc(3 * var(--u)); font-size: calc(300 * var(--u)); }
   .hx-word--last { right: calc(28 * var(--u)); top: calc(311 * var(--u)); bottom: auto; font-size: calc(216 * var(--u)); }

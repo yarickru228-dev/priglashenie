@@ -25,6 +25,7 @@
   var END = 1;                   /* доля высоты окна: 1 = нижний край окна */
   var MIN_RUN = 0.85;            /* наименьшая длина анимации, в долях высоты окна (было 0,4, заказчик попросил дольше) */
   var ring = document.querySelector("[data-ring]");
+  var narrow = window.matchMedia("(max-width: 1099px)");   /* то же число, что в landing.css */
   var GAP = 0.13;                /* на сколько начало каждого следующего цветка позже предыдущего (доля пути) */
   var SPAN = 0.46;               /* какую долю пути занимает выезд одного цветка */
   var REACH = 1.1;               /* на сколько ширин кадра цветок прячется за левый край перед стартом */
@@ -70,6 +71,12 @@
     if (!wFrame || !sec) return;                         /* букет скрыт (узкий экран) */
     var li = sec.querySelectorAll(".numlist__item");
     if (li.length < 5) return;
+    if (narrow.matches) {
+      /* букет лежит в своём просвете: перед третьим фактом в одну колонку, перед третьим рядом в две */
+      var next = li[1].offsetTop === li[0].offsetTop ? li[4] : li[3];
+      root.style.setProperty("--bq-bottom", (sec.offsetHeight - offTop(next) + K_LOW * wFrame + 4).toFixed(1) + "px");
+      return;
+    }
     var rowEnd = Math.max(offTop(li[0]) + li[0].offsetHeight, offTop(li[1]) + li[1].offsetHeight);   /* низ первого ряда */
     var rowStart = offTop(li[4]);                        /* верх четвёртого ряда */
     var pivot = (rowEnd + rowStart) / 2 + (K_TOP - K_LOW) * wFrame / 2;   /* точка вылета: центр видимого букета ниже неё на (K_TOP-K_LOW)/2 */
@@ -94,6 +101,10 @@
     var vh = window.innerHeight;
     var top = root.getBoundingClientRect().top;          /* высота точки вылета в окне */
     var start;
+    if (narrow.matches) {
+      start = vh + K_TOP * wFrame * 0.55;                /* просвет под букет въехал почти наполовину: начало видно */
+      return clamp((start - top) / (start - Math.min(vh * 0.6, start - vh * 0.55)), 0, 1);
+    }
     if (ring) {
       var gap = top - ring.getBoundingClientRect().top;  /* от верха кольца до точки вылета: при прокрутке не меняется */
       start = vh * (RING_END - DELAY) + gap;

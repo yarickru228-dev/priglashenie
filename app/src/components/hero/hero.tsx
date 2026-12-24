@@ -33,11 +33,14 @@ export type HeroData = {
 const DEPTH_SPRING = { stiffness: 50, damping: 18, mass: 0.9 }
 const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
 const SPOT_RADIUS = 72
+const LIFT = 60 // на касании круг идёт выше пальца, чтобы тот его не закрывал
+const UI = ".hx-intro, .hx-book, .hx-pad" // над текстом, телефоном и письмом «лупа» закрывается
 
 export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)")
   const fine = useMediaQuery("(hover: hover) and (pointer: fine)")
   const wide = useMediaQuery("(min-width: 1024px) and (min-aspect-ratio: 5/4)")
+  const touch = useMediaQuery("(hover: none) and (pointer: coarse)")
 
   const [opened, setOpened] = React.useState(false)
   const [spotReady, setSpotReady] = React.useState(false)
@@ -45,12 +48,17 @@ export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
 
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLDivElement>(null)
+  const artRef = React.useRef<HTMLDivElement>(null)
   const spotOpen = React.useRef(false)
+  const swept = React.useRef(false)
+  const sweep = React.useRef<{ stop: () => void }[]>([])
 
   // выход на сцену ждёт заставку; при «меньше движения» заставки нет
   const started = opened || reduced
   const depth = fine && wide && !reduced
-  const spot = depth && spotReady
+  // на телефоне и планшете «лупа» ходит за пальцем, а глубину даёт прокрутка
+  const swipe = touch && !reduced
+  const spot = (depth || swipe) && spotReady
   const cursor = fine && !reduced
 
   const pointerX = useMotionValue(0)
@@ -103,41 +111,92 @@ export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
 
   const open = React.useCallback(() => setOpened(true), [])
 
+  // круг встаёт в точку (x, y); при первом появлении не летит издалека, а раскрывается на месте
+  const showSpot = React.useCallback(
+    (x: number, y: number) => {
+      if (!spotOpen.current) {
+        spotOpen.current = true
+        if (spotR.get() < 1) {
+          spotX.jump(x)
+          spotY.jump(y)
+          spotCX.jump(x)
+          spotCY.jump(y)
+        }
+        animate(spotR, SPOT_RADIUS, { duration: 0.6, ease: EASE })
+      }
+      spotX.set(x)
+      spotY.set(y)
+    },
+    [spotR, spotX, spotY, spotCX, spotCY],
+  )
+
+  const hideSpot = React.useCallback(() => {
+    if (!spotOpen.current) return
+    spotOpen.current = false
+    animate(spotR, 0, { duration: 0.45, ease: EASE })
+  }, [spotR])
+
   const onPointerMove = (e: React.PointerEvent) => {
     if (!depth) return
     pointerX.set((e.clientX / window.innerWidth) * 2 - 1)
     pointerY.set((e.clientY / window.innerHeight) * 2 - 1)
     if (!spot || !canvasRef.current) return
     const rect = canvasRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    // над текстом, телефоном и письмом «лупа» закрывается, чтобы не мешать читать
-    const overUi = (e.target as Element).closest(".hx-intro, .hx-book, .hx-pad") !== null
-    if (overUi) {
-      if (spotOpen.current) {
-        spotOpen.current = false
-        animate(spotR, 0, { duration: 0.45, ease: EASE })
-      }
-      return
-    }
-    if (!spotOpen.current) {
-      spotOpen.current = true
-      if (spotR.get() < 1) {
-        spotCX.jump(x)
-        spotCY.jump(y)
-      }
-      animate(spotR, SPOT_RADIUS, { duration: 0.6, ease: EASE })
-    }
-    spotX.set(x)
-    spotY.set(y)
+    if ((e.target as Element).closest(UI)) hideSpot()
+    else showSpot(e.clientX - rect.left, e.clientY - rect.top)
   }
 
-  const onPointerLeave = () => {
+  const onPointerLeave = (e: React.PointerEvent) => {
+    // на касании браузер «уводит» палец, как только начинается прокрутка: это не уход мыши
+    if (e.pointerType !== "mouse") return
     pointerX.set(0)
     pointerY.set(0)
-    spotOpen.current = false
-    animate(spotR, 0, { duration: 0.45, ease: EASE })
+    hideSpot()
   }
+
+  const onTouch = (e: React.TouchEvent) => {
+    // в колонке «лупа» лежит в блоке с именем, на широком экране в самом холсте
+    const box = (wide ? canvasRef : artRef).current
+    if (!swipe || !spot || !box) return
+    sweep.current.forEach((a) => a.stop())
+    const finger = e.touches[0]
+    const rect = box.getBoundingClientRect()
+    const y = finger.clientY - rect.top - LIFT
+    if ((e.target as Element).closest(UI) || y < -SPOT_RADIUS || y > rect.height) hideSpot()
+    else showSpot(finger.clientX - rect.left, y)
+  }
+
+  // один раз после выхода на сцену «лупа» сама проходит по имени: так видно, что её можно вести пальцем
+  React.useEffect(() => {
+    const box = (wide ? canvasRef : artRef).current
+    if (!swipe || !spot || swept.current || !box) return
+    swept.current = true
+    const { width, height } = box.getBoundingClientRect()
+    showSpot(width * 0.16, height * 0.2)
+    const path = { duration: 2.8, delay: 0.3, ease: [0.45, 0, 0.25, 1] as const }
+    sweep.current = [
+      animate(spotX, width * 0.84, path),
+      animate(spotY, height * 0.82, { ...path, onComplete: hideSpot }),
+    ]
+  }, [swipe, spot, wide, spotX, spotY, showSpot, hideSpot])
+
+  // на касании слои чуть расходятся по мере прокрутки, как от движения мыши на компьютере
+  React.useEffect(() => {
+    if (!swipe) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      pointerX.set(Math.min(1, window.scrollY / (window.innerHeight * 0.8)))
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.cancelAnimationFrame(frame)
+    }
+  }, [swipe, pointerX])
 
   const [first, last] = data.words
   const rise = (delay: number) => ({
@@ -153,9 +212,9 @@ export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
         {cursor ? <InkCursor /> : null}
         {reduced ? null : <InkSplash first={first} last={last} label="Электронные приглашения на свадьбу" onOpen={open} />}
 
-        <div ref={canvasRef} className="hx-canvas">
+        <div ref={canvasRef} className="hx-canvas" onTouchStart={onTouch} onTouchMove={onTouch} onTouchEnd={swipe ? hideSpot : undefined} onTouchCancel={swipe ? hideSpot : undefined}>
           <div className="hx-stage">
-            <div className="hx-art">
+            <div ref={artRef} className="hx-art">
               <div aria-hidden="true" className="hx-layer hx-layer--name hx-layer--base">
                 <m.span className="hx-word hx-word--first" style={{ x: firstX, y: firstY }}>
                   <MaskedWord text={first} delay={DELAYS.first} from="below" started={started} reduced={reduced} />
