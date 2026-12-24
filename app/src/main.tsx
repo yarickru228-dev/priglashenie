@@ -4,6 +4,7 @@ import "./styles.css"
 import { Hero, type HeroData } from "@/components/hero/hero"
 import { MaketScreen } from "@/components/maket-screen"
 import { PhoneCarousel, type PhoneSlide } from "@/components/phone-carousel"
+import { VitraPricing, type PricingData } from "@/components/ui/vitra-glass-pricing"
 
 /* Тексты макетов лежат в index.html (карточки article.card). Без JS страница показывает их списком,
    а здесь мы читаем те же карточки и заменяем список каруселью. Так текст правится в одном месте. */
@@ -42,9 +43,64 @@ function readHero(root: HTMLElement): HeroData | null {
       eyebrow: text(".hero__letter-eyebrow"),
       greeting: text(".hero__letter-greeting"),
       messages: Array.from(root.querySelectorAll(".hero__letter li")).map((li) => li.textContent?.trim() ?? ""),
+      sign: text(".hero__letter-sign"),
     },
   }
 }
+
+/* Тарифы: те же карточки из index.html превращаются в стеклянные. Цены, сроки и пункты правятся только там;
+   доплата за срочность записана в data-urgent-add и data-urgent-days у карточки тарифа. */
+function readPricing(root: HTMLElement): PricingData | null {
+  const text = (el: Element, selector: string) => el.querySelector(selector)?.textContent?.trim() ?? ""
+  const list = (el: Element, selector: string) => Array.from(el.querySelectorAll(selector)).map((li) => li.textContent?.trim() ?? "")
+  const money = (value: string) => Number(value.replace(/\D/g, ""))
+  const order = (el: Element, attribute: string) => el.querySelector(`[${attribute}]`)?.getAttribute(attribute) ?? ""
+
+  const plans = Array.from(root.querySelectorAll<HTMLElement>(".tariffs:not(.tariffs--extra) > article")).map((card) => ({
+    code: order(card, "data-order-tariff"),
+    tag: text(card, ".tariff__tag"),
+    name: text(card, ".tariff__name"),
+    lead: text(card, ".tariff__lead"),
+    sub: text(card, ".tariff__sub"),
+    features: list(card, ".tariff__list li"),
+    term: text(card, ".tariff__term"),
+    price: money(text(card, ".tariff__price")),
+    urgentAdd: Number(card.dataset.urgentAdd) || 0,
+    urgentDays: Number(card.dataset.urgentDays) || 0,
+  }))
+  if (plans.length === 0) return null
+
+  const extras = root.querySelector(".tariffs--extra > article:not(.tariff--accent)")
+  const promo = root.querySelector(".tariffs--extra > .tariff--accent")
+  return {
+    plans,
+    extras: extras
+      ? {
+          name: text(extras, ".tariff__name"),
+          rows: Array.from(extras.querySelectorAll(".extras__row")).map((row) => ({
+            text: text(row, ".extras__text"),
+            price: text(row, ".extras__price"),
+          })),
+        }
+      : null,
+    promo: promo
+      ? {
+          tag: text(promo, ".tariff__tag"),
+          name: text(promo, ".tariff__name"),
+          sub: text(promo, ".tariff__sub"),
+          features: list(promo, ".tariff__list li"),
+          term: text(promo, ".tariff__term"),
+          price: money(text(promo, ".tariff__price")),
+          code: order(promo, "data-order-tariff"),
+          maket: Number(order(promo, "data-order-maket")) || 1,
+        }
+      : null,
+  }
+}
+
+const pricesRoot = document.getElementById("prices-root")
+const pricing = pricesRoot ? readPricing(pricesRoot) : null
+if (pricesRoot && pricing) createRoot(pricesRoot).render(<VitraPricing data={pricing} />)
 
 const root = document.getElementById("variants-root")
 const slides = root ? readSlides(root) : []

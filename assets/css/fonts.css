@@ -36,6 +36,14 @@
   font-display: swap;
   src: url('../fonts/priglashenie-serif-500.woff') format('woff');
 }
+/* Marck Script: письмо на первом экране. SIL OFL 1.1, fonts/marckscript-OFL.txt. Файл с Google Fonts */
+@font-face {
+  font-family: 'Marck Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/marckscript.ttf') format('truetype');
+}
 @font-face {
   font-family: 'Montserrat';
   font-style: normal;

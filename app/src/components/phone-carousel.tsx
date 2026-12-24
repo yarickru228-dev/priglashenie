@@ -51,9 +51,6 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
 
     let W = 1, H = 1, pw = 200, step = 190
     let pos = 0, vel = 0, target = 0
-    let intro = reduced.matches ? 1 : 0
-    let introStart = -1
-    let started = reduced.matches
     let dragging = false, dragX = 0, dragPos = 0, lastX = 0, lastT = 0, flick = 0, dragDist = 0
     let downSlide = -1
     let raf = 0, last = 0, visible = false, current = 0, disposed = false
@@ -65,6 +62,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       step = pw * (1 + GAP)
       stage.style.setProperty("--pw", pw + "px")
       stage.style.setProperty("--ph", Math.round(pw * RATIO) + "px")
+      apply() // телефоны встают на места сразу, ещё до того как блок появится на экране
       kick()
     }
 
@@ -79,18 +77,14 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
           el.style.visibility = "hidden"
           continue
         }
-        const t = Math.max(0, Math.min(1, (intro - a * 0.12) / 0.6))
-        const e = 1 - Math.pow(1 - t, 3)
         const turn = -Math.max(-2.5, Math.min(2.5, d)) * bend * 36
         const depth = -Math.min(a, 3) * pw * 0.3
         const stretch = 1 + bend * 0.075 * Math.min(a, 2.5) * Math.min(a, 2.5)
-        const lift = (1 - e) * pw * 0.55
         const push = Math.max(-1, Math.min(1, vel * 0.12)) * 0.03
-        el.style.visibility = e > 0.001 ? "visible" : "hidden"
-        el.style.opacity = String(e)
+        el.style.visibility = "visible"
         el.style.zIndex = String(100 - Math.round(a * 10))
         el.style.transform =
-          "translate3d(" + x.toFixed(1) + "px," + lift.toFixed(1) + "px," + depth.toFixed(1) + "px) " +
+          "translate3d(" + x.toFixed(1) + "px,0px," + depth.toFixed(1) + "px) " +
           "rotateY(" + turn.toFixed(2) + "deg) scale(1," + (stretch + push * a).toFixed(4) + ")"
         el.style.setProperty("--dim", Math.min(0.42, a * 0.22).toFixed(3))
       }
@@ -100,11 +94,6 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       raf = 0
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
       last = now
-      if (intro < 1) {
-        if (introStart < 0) introStart = now
-        intro = Math.min(1.5, (now - introStart) / 1100)
-        if (intro >= 1.5) intro = 1
-      }
       if (!dragging) {
         if (reduced.matches) {
           pos = target
@@ -117,7 +106,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
         setIndex(idx)
       }
       apply()
-      const settled = !dragging && Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.001 && (intro >= 1 || reduced.matches)
+      const settled = !dragging && Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.001
       if (settled) {
         pos = target
         vel = 0
@@ -127,7 +116,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
     }
 
     function kick() {
-      if (!raf && !disposed && (visible || !started)) raf = requestAnimationFrame(frame)
+      if (!raf && !disposed && visible) raf = requestAnimationFrame(frame)
     }
 
     api.current.go = (dir) => {
@@ -191,16 +180,12 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
     const io = new IntersectionObserver(
       (entries) => {
         visible = entries[0].isIntersecting
-        if (visible) {
-          started = true
-          kick()
-        }
+        if (visible) kick()
       },
-      { threshold: 0.25 },
+      { threshold: 0 },
     )
     io.observe(root)
     resize()
-    apply()
 
     return () => {
       disposed = true

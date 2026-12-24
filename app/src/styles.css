@@ -3,6 +3,9 @@
 @layer properties, theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+/* Tailwind создаёт классы по любым словам из исходников. Переменная ring в коде письма давала класс .ring с рамкой,
+   и она ложилась на кольцо в «Современном формате» */
+@source not inline("ring");
 
 @theme inline {
   --color-background: var(--pv-bg);

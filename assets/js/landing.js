@@ -38,18 +38,71 @@
     });
   }
 
-  /* «Заказать» в карточке макета и тарифа: выбираем значение в форме заявки и прокручиваем к ней */
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-order-maket], [data-order-tariff]");
-    if (!btn) return;
-    var maket = btn.getAttribute("data-order-maket");
-    var tariff = btn.getAttribute("data-order-tariff");
+  /* «Заказать» в карточке макета и тарифа: выбираем значение в форме заявки и прокручиваем к ней.
+     urgentDays приходит от карточек тарифов: 1 или 3 отмечают нужную срочность, 0 снимает обе */
+  function order(maket, tariff, urgentDays) {
     var mSel = document.getElementById("order-maket");
     var tSel = document.getElementById("order-tariff");
     if (maket && mSel) mSel.value = maket;
     if (tariff && tSel) tSel.value = tariff;
+    if (urgentDays !== undefined) {
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="extras"][data-urgent]'), function (box) {
+        box.checked = Number(box.getAttribute("data-urgent")) === urgentDays;
+      });
+    }
     var target = document.getElementById("order");
     if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-order-maket], [data-order-tariff]");
+    if (btn) order(btn.getAttribute("data-order-maket"), btn.getAttribute("data-order-tariff"));
+  });
+  /* стеклянные карточки тарифов (React) присылают выбор событием, после своей анимации */
+  document.addEventListener("order:pick", function (e) {
+    order(e.detail.maket ? String(e.detail.maket) : null, e.detail.tariff, e.detail.urgentDays);
+  });
+
+  /* «Вопросы»: открыт только один ответ. Выбранный выезжает, а открытый до него в это же время задвигается.
+     <details> сам открывается скачком, поэтому высоту ведём здесь. Без скрипта остаётся <details name="faq">:
+     браузер сам держит открытым один */
+  var questions = Array.prototype.slice.call(document.querySelectorAll(".faq details"));
+  function slide(item, open) {
+    var body = item.querySelector(".faq__body");
+    var from = item.getBoundingClientRect().height;   /* посреди движения берём ту высоту, что есть сейчас */
+    if (item.slideBox) item.slideBox.cancel();
+    if (item.slideText) item.slideText.cancel();
+    item.classList.toggle("is-open", open);
+    if (reduce || !item.animate) { item.open = open; return; }
+    item.open = true;                                 /* пока едет, ответ должен оставаться в разметке */
+    var to = open ? item.offsetHeight
+      : item.querySelector("summary").offsetHeight + item.offsetHeight - item.clientHeight;
+    var timing = { duration: open ? 320 : 240, easing: "cubic-bezier(.32, .72, 0, 1)", fill: "forwards" };
+    item.style.overflow = "hidden";
+    item.slideBox = item.animate([{ height: from + "px" }, { height: to + "px" }], timing);
+    item.slideText = body.animate(open
+      ? [{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "none" }]
+      : [{ opacity: 1 }, { opacity: 0 }], timing);
+    item.slideBox.onfinish = function () {
+      item.open = open;
+      item.style.overflow = "";
+      item.slideBox.cancel();
+      item.slideText.cancel();
+      item.slideBox = item.slideText = null;
+    };
+  }
+  questions.forEach(function (item) {
+    item.removeAttribute("name");   /* иначе браузер захлопнет соседний ответ мгновенно, без движения */
+    item.classList.toggle("is-open", item.open);
+    item.querySelector("summary").addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !item.classList.contains("is-open");
+      if (opening) {
+        questions.forEach(function (other) {
+          if (other !== item && other.classList.contains("is-open")) slide(other, false);
+        });
+      }
+      slide(item, opening);
+    });
   });
 
   /* Движение фона там, где браузер не умеет привязывать анимацию к прокрутке (айфоны до iOS 26,

@@ -122,7 +122,7 @@ export function MaketScreen({ n }: { n: number }) {
     // страницы любви: журнальная обложка, текст по левому краю
     return (
       <div className="absolute inset-0 flex flex-col justify-between px-[8cqw] pt-[24cqw] pb-[10cqw]" style={base}>
-        <div className="flex items-center justify-between border-b-[.4cqw] border-solid pb-[2.5cqw]" style={{ borderColor: t.ink }}>
+        <div className="flex items-center justify-between border-x-0 border-t-0 border-b-[.4cqw] border-solid pb-[2.5cqw]" style={{ borderColor: t.ink }}>
           <span className={`${caps} text-[3cqw] tracking-[.3em]`}>Свадьба</span>
           <span className="text-[2.8cqw] tracking-[.18em]">{date}</span>
         </div>
@@ -147,7 +147,7 @@ export function MaketScreen({ n }: { n: number }) {
         <span aria-hidden="true" className="absolute inset-x-[8cqw] top-[18cqw] bottom-[9cqw] rounded-t-[50cqw] border-[.35cqw] border-solid" style={{ borderColor: t.soft }} />
       ) : null}
       {n === 2 ? (
-        <span aria-hidden="true" className="absolute inset-[8cqw] top-[20cqw] border-y-[.35cqw] border-solid" style={{ borderColor: t.soft }} />
+        <span aria-hidden="true" className="absolute inset-[8cqw] top-[20cqw] border-x-0 border-y-[.35cqw] border-solid" style={{ borderColor: t.soft }} />
       ) : null}
       <p className={`${caps} relative text-[3cqw] tracking-[.3em]`}>Приглашение на свадьбу</p>
       <div className="relative">

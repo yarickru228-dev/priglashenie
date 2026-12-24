@@ -1,5 +1,5 @@
-// «Письмо в завтра» из компонента «Elias», переделанное в письмо от пары: текст печатается,
-// штемпель прижимается, лист уходит в конверт с сургучом и отметкой, потом приезжает следующий.
+// «Письмо в завтра» из компонента «Elias», переделанное в письмо от пары: бумага в линейку, пером пишется
+// строка за строкой, ставится чернильный штемпель, лист уходит в конверт с сургучом, потом приезжает следующий.
 // Под мышью письмо замирает, за пределами экрана ждёт.
 
 import * as React from "react"
@@ -7,17 +7,55 @@ import { AnimatePresence, m } from "motion/react"
 
 import { DELAYS, EASE, reveal } from "./timing"
 
-export type Letter = { eyebrow: string; greeting: string; messages: string[] }
+export type Letter = { eyebrow: string; greeting: string; messages: string[]; sign: string }
 
 type Props = { letter: Letter; started: boolean; onScreen: boolean; reduced: boolean }
 
 type Stage = "typing" | "pressing" | "sealing"
 
 // секунды
-const TIMING = { arrive: 0.9, perCharacter: 0.055, pause: 0.3, beforeSeal: 1.4, press: 0.8, sealHold: 4.4 }
+const TIMING = { arrive: 0.9, perCharacter: 0.055, pause: 0.3, beforeSeal: 1.4, press: 1.3, sealHold: 4.4 }
 
-const pad = (value: number) => String(value).padStart(2, "0")
-const today = () => new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" })
+const today = (month: "short" | "long") => new Date().toLocaleDateString("ru-RU", { day: "numeric", month })
+
+/** Перо вместо мигающей каретки. Обёртка пустая и строчная: внутри слова из-за неё строка не переносится. */
+function Pen() {
+  return (
+    <span className="hx-pen">
+      <svg viewBox="0 0 24 68" focusable="false">
+        <path className="hx-pen__barrel" d="M6.6 40 7.8 6.5C8 3.6 9.8 2 12 2s4 1.6 4.2 4.5L17.4 40Z" />
+        <path className="hx-pen__light" d="M9.6 8v29" />
+        <path className="hx-pen__clip" d="M15.8 7.5h2.4v19" />
+        <path className="hx-pen__grip" d="M7.2 42h9.6l-.9 8.5H8.1Z" />
+        <path className="hx-pen__gold" d="M6.4 39.4h11.2v3H6.4ZM8.1 50.5h7.8L12 66.5Z" />
+        <path className="hx-pen__slit" d="M12 55v10.5" />
+        <circle className="hx-pen__hole" cx="12" cy="54.6" r="1.1" />
+      </svg>
+    </span>
+  )
+}
+
+/** Чернильный штемпель: прижимается, когда письмо дописано. */
+function InkStamp({ pressed }: { pressed: boolean }) {
+  const ring = React.useId()
+  return (
+    <svg className={pressed ? "hx-inkstamp is-pressed" : "hx-inkstamp"} viewBox="0 0 100 100" focusable="false">
+      <defs>
+        <path id={ring} d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0" />
+      </defs>
+      <circle cx="50" cy="50" r="46" />
+      <circle cx="50" cy="50" r="27" />
+      <text>
+        <textPath href={`#${ring}`} textLength="224">
+          с любовью · с любовью ·
+        </textPath>
+      </text>
+      <text className="hx-inkstamp__amp" x="50" y="61" textAnchor="middle">
+        &amp;
+      </text>
+    </svg>
+  )
+}
 
 /** Конверт с обратной стороны: лист опускается в карман, клапан закрывается, ставятся сургуч и отметка. */
 function Envelope({ date, reduced }: { date: string; reduced: boolean }) {
@@ -114,7 +152,6 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
   }, [started, reduced, onScreen, held, index, stage, typed, message, total])
 
   if (total === 0) return null
-  const date = today()
 
   return (
     <m.section
@@ -128,7 +165,7 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
     >
       {/* экранный диктор читает письма целиком, а не по буквам */}
       <p className="hx-sr">
-        {letter.greeting} {letter.messages.join(" ")}
+        {letter.greeting} {letter.messages.join(" ")} {letter.sign}
       </p>
 
       <div aria-hidden="true" className="hx-pad__inner">
@@ -142,20 +179,27 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
               exit={{ opacity: 0, transform: "translateY(16px) rotate(-1.4deg)" }}
               transition={swap}
             >
-              <p className="hx-sheet__eyebrow">{letter.eyebrow}</p>
-              <span className={["hx-stamp", finished ? "is-ready" : "", stage === "pressing" ? "is-pressed" : ""].join(" ")}>
-                Отправить
-              </span>
-              <p className="hx-sheet__greeting">{letter.greeting}</p>
-              <p className="hx-sheet__text">
-                {shown}
-                {stage === "typing" && !reduced ? <span className="hx-caret" /> : null}
-                {/* ненапечатанный остаток невидим, но занимает место: слова не прыгают на новую строку */}
-                <span className="hx-sheet__rest">{message.slice(shown.length)}</span>
-              </p>
-              <p className="hx-sheet__meta">
-                Письмо {pad(index + 1)} / {pad(total)}
-              </p>
+              <span className="hx-sheet__under" />
+              <div className="hx-paper">
+                <div className="hx-paper__head">
+                  <p className="hx-paper__label">{letter.eyebrow}</p>
+                  <p className="hx-paper__date">{today("long")}</p>
+                </div>
+                <div className="hx-paper__body">
+                  <p className="hx-paper__greeting">{letter.greeting}</p>
+                  <p className="hx-paper__text">
+                    {shown}
+                    {!finished && !reduced ? <Pen /> : null}
+                    {/* ненаписанный остаток невидим, но занимает место: слова не прыгают на новую строку */}
+                    <span className="hx-paper__rest">{message.slice(shown.length)}</span>
+                  </p>
+                  <p className={finished ? "hx-paper__sign is-written" : "hx-paper__sign"}>{letter.sign}</p>
+                </div>
+                <p className="hx-paper__count">
+                  Письмо {index + 1} из {total}
+                </p>
+                <InkStamp pressed={stage === "pressing" || reduced} />
+              </div>
             </m.div>
           ) : (
             <m.div
@@ -166,8 +210,8 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
               exit={{ opacity: 0, x: "70%", rotate: 8 }}
               transition={reduced ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
             >
-              <p className="hx-sheet__eyebrow">Отправляем · {date}</p>
-              <Envelope date={date} reduced={reduced} />
+              <p className="hx-sealed__label">Отправляем · {today("short")}</p>
+              <Envelope date={today("short")} reduced={reduced} />
             </m.div>
           )}
         </AnimatePresence>

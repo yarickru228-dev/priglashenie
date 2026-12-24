@@ -273,6 +273,8 @@ html:has(dialog[open]) { overflow: hidden; }   /* пока открыт попа
   transform: translateY(-3px) rotate(45deg); transition: transform .25s var(--ease);
 }
 .faq details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+/* со скриптом ответ задвигается плавно и ещё «открыт», пока едет (landing.js): стрелка разворачивается сразу */
+.js .faq details:not(.is-open) summary::after { transform: translateY(-3px) rotate(45deg); }
 .faq__body { padding: 0 4px 24px; max-width: 760px; color: var(--ink-soft); }
 
 /* ---------- анимация появления (reveal.js) ---------- */

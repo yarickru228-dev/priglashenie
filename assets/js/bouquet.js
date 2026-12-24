@@ -71,9 +71,9 @@
     if (!wFrame || !sec) return;                         /* букет скрыт (узкий экран) */
     var li = sec.querySelectorAll(".numlist__item");
     if (li.length < 5) return;
+    var next = narrow.matches && li[1].offsetTop !== li[0].offsetTop ? li[3] : li[4];   /* первый факт под букетом */
     if (narrow.matches) {
       /* букет лежит в своём просвете: перед третьим фактом в одну колонку, перед третьим рядом в две */
-      var next = li[1].offsetTop === li[0].offsetTop ? li[4] : li[3];
       root.style.setProperty("--bq-bottom", (sec.offsetHeight - offTop(next) + K_LOW * wFrame + 4).toFixed(1) + "px");
       return;
     }

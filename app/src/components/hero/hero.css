@@ -89,41 +89,83 @@
 .hx-book__go:focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .hx-book__go:hover svg { transform: translate(2px, -2px); } }
 
-/* ---------- письмо ---------- */
+/* ---------- письмо: бумага в линейку, рукописный текст ---------- */
 
-.hx-pad { position: relative; z-index: 4; width: min(100% - 2 * var(--gutter), 460px); margin: 32px auto 0; }
-.hx-pad__inner { display: flex; flex-direction: column; height: 290px; }
+.hx-pad { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .42 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); position: relative; z-index: 4; width: min(100% - 2 * var(--gutter), 460px); margin: 32px auto 0; }
+.hx-pad__inner { display: flex; flex-direction: column; height: 310px; }
 .hx-sheet, .hx-sealed { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; }
-.hx-sheet {
-  padding: 22px 22px 18px; border: 1px solid #ECE5DA; border-radius: 4px; background: #FBF8F2;
-  box-shadow: 0 18px 40px -18px rgba(23, 20, 18, .34);
+
+/* второй лист, выглядывающий из-под письма */
+.hx-sheet__under {
+  position: absolute; inset: 0; border-radius: 3px; background: var(--grain), #F1E9D8;
+  box-shadow: 0 16px 30px -20px rgba(60, 40, 20, .55); transform: translate(5px, 4px) rotate(2.4deg);
 }
-.hx-sheet__eyebrow { margin: 0; padding-right: 82px; font-size: .6875rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); }
-.hx-stamp {
-  position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 76px; height: 76px;
-  border: 2px solid #8F6140; border-radius: 50%; color: #8F6140;
-  font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; text-align: center;
-  opacity: .35; transform: rotate(12deg);
-  transition: transform .45s cubic-bezier(.16, 1, .3, 1), background-color .3s, color .3s, opacity .4s;
+/* бумага: зерно, два сгиба, тень */
+.hx-paper {
+  --rule: 31px;
+  position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden;
+  padding: 18px 24px 12px; border-radius: 3px; color: #3B3128;
+  background:
+    var(--grain),
+    linear-gradient(180deg, transparent 0 32.4%, rgba(255, 255, 255, .8) 33%, rgba(96, 72, 40, .1) 33.5%, transparent 36.5% 65.6%,
+      rgba(96, 72, 40, .06) 66.4%, rgba(255, 255, 255, .75) 66.9%, transparent 69%),
+    radial-gradient(130% 100% at 38% 26%, #FFFDF8 0, #FBF6EB 55%, #F2E9D7 100%);
+  box-shadow: inset 0 0 0 1px rgba(150, 118, 76, .16), 0 1px 2px rgba(60, 40, 20, .14), 0 20px 36px -20px rgba(60, 40, 20, .46);
 }
-.hx-stamp.is-ready { opacity: 1; }
-.hx-stamp.is-pressed { background: #8F6140; color: #FBF8F2; transform: rotate(0deg) scale(.86); }
-.hx-sheet__greeting, .hx-sheet__text { font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; font-size: 1.0625rem; }
-.hx-sheet__greeting { margin: 26px 0 0; }
-.hx-sheet__text { margin: 4px 0 12px; line-height: 1.65; }
-.hx-sheet__rest { visibility: hidden; }
-/* каретка не занимает ширины, чтобы строки не переносились иначе, чем у готового текста */
-.hx-caret { display: inline-block; width: .55em; height: 1.1em; margin-right: -.55em; vertical-align: -.2em; background: #B07F58; animation: hx-caret 1s steps(2, jump-none) infinite; }
-@keyframes hx-caret { 50% { opacity: 0; } }
-.hx-sheet__meta { margin: auto 0 0; font-size: .6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.hx-paper__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hx-paper__label { margin: 0; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: #8A6440; }
+.hx-paper__date { margin: 0; font-family: "Marck Script", cursive; font-size: 1.0625rem; color: #6D5B49; white-space: nowrap; }
+/* строчки: текст стоит на них, потому что высота строки равна шагу линовки */
+.hx-paper__body {
+  flex: 1; min-height: 0; margin-top: 8px; line-height: var(--rule);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), rgba(132, 104, 70, .22) calc(var(--rule) - 1px) var(--rule)) 0 -5px;
+}
+.hx-paper__greeting, .hx-paper__text, .hx-paper__sign { margin: 0; line-height: var(--rule); }
+.hx-paper__greeting, .hx-paper__sign { font-family: var(--font-script); font-size: 1.875rem; color: #7F5536; white-space: nowrap; }
+.hx-paper__text { font-family: "Marck Script", cursive; font-size: 1.3125rem; }
+.hx-paper__rest { visibility: hidden; }
+/* подпись выводится слева направо, когда письмо дописано */
+.hx-paper__sign {
+  width: max-content; max-width: 100%; margin-left: auto; padding-right: 76px;
+  clip-path: inset(-30% 100% -30% -4%); transition: clip-path .9s cubic-bezier(.45, 0, .25, 1);
+}
+.hx-paper__sign.is-written { clip-path: inset(-30% -4% -30% -4%); }
+.hx-paper__count { margin: auto 0 0; padding-top: 6px; font-size: .625rem; letter-spacing: .16em; text-transform: uppercase; color: #8A7763; }
+
+/* перо: кончик стоит там, где появляется следующая буква */
+.hx-pen { position: relative; }
+.hx-pen svg {
+  position: absolute; left: -8px; bottom: .22em; width: 17px; max-width: none; height: 48px; overflow: visible; pointer-events: none;
+  transform-origin: 50% 98%; animation: hx-write .38s ease-in-out infinite alternate;
+  filter: drop-shadow(-3px 3px 2px rgba(60, 40, 20, .22));
+}
+@keyframes hx-write { from { transform: rotate(34deg); } to { transform: rotate(40deg) translate(1px, -1px); } }
+.hx-pen__barrel { fill: #3A2B25; }
+.hx-pen__light { stroke: rgba(255, 255, 255, .35); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.hx-pen__clip { stroke: #C79A6B; stroke-width: 1.6; fill: none; }
+.hx-pen__grip { fill: #261C18; }
+.hx-pen__gold { fill: #C79A6B; }
+.hx-pen__slit { stroke: #5A3F2A; stroke-width: .9; fill: none; }
+.hx-pen__hole { fill: #5A3F2A; }
+
+/* штемпель */
+.hx-inkstamp {
+  position: absolute; right: 16px; bottom: 16px; width: 74px; height: 74px; overflow: visible; color: #9A5B45;
+  opacity: 0; transform: rotate(-24deg) scale(1.45); mix-blend-mode: multiply;
+  transition: opacity .16s ease-out, transform .3s cubic-bezier(.23, 1, .32, 1);
+}
+.hx-inkstamp.is-pressed { opacity: .82; transform: rotate(-12deg) scale(1); }
+.hx-inkstamp circle { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.hx-inkstamp text { fill: currentColor; font-family: var(--font-body); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; }
+.hx-inkstamp .hx-inkstamp__amp { font-family: var(--font-script); font-size: 36px; text-transform: none; }
 
 .hx-sealed { align-items: center; justify-content: center; gap: 18px; text-align: center; }
-.hx-sealed .hx-sheet__eyebrow { padding: 0; }
+.hx-sealed__label { margin: 0; font-size: .6875rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); }
 
 /* конверт: лист, два боковых клапана, нижний и верхний, всё в долях его ширины */
 .hx-envelope {
   position: relative; display: block; width: min(100%, 320px); aspect-ratio: 1.62; border-radius: 6px;
-  background: #E6DCCB; box-shadow: 0 22px 40px -22px rgba(23, 20, 18, .45), 0 2px 6px -2px rgba(23, 20, 18, .14);
+  background: var(--grain), #E6DCCB; box-shadow: 0 22px 40px -22px rgba(23, 20, 18, .45), 0 2px 6px -2px rgba(23, 20, 18, .14);
   container-type: inline-size; perspective: 900px;
 }
 .hx-envelope > span { position: absolute; }
@@ -131,10 +173,10 @@
   inset: 6% 7% auto; height: 86%; border-radius: 3px; box-shadow: 0 2px 6px rgba(23, 20, 18, .12);
   background: repeating-linear-gradient(to bottom, transparent 0 9cqw, rgba(60, 45, 30, .22) 9cqw 9.6cqw) 12% 22% / 62% 40% no-repeat, #FBF8F2;
 }
-.hx-envelope__side { inset: 0; border-radius: 6px; background: #ECE3D4; }
+.hx-envelope__side { inset: 0; border-radius: 6px; background: var(--grain), #ECE3D4; }
 .hx-envelope__left { clip-path: polygon(0 0, 52% 56%, 0 100%); }
 .hx-envelope__right { clip-path: polygon(100% 0, 48% 56%, 100% 100%); }
-.hx-envelope__bottom { inset: 0; border-radius: 6px; background: #F4EEE4; clip-path: polygon(0 100%, 50% 47%, 100% 100%); }
+.hx-envelope__bottom { inset: 0; border-radius: 6px; background: var(--grain), #F4EEE4; clip-path: polygon(0 100%, 50% 47%, 100% 100%); }
 .hx-envelope__flap { inset: 0 0 auto; height: 60%; transform-origin: top center; filter: drop-shadow(0 3px 3px rgba(23, 20, 18, .15)); }
 .hx-envelope__flap span { position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: linear-gradient(to bottom, #DDD0BB, #E3D7C4); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .hx-envelope__seal {
@@ -217,11 +259,11 @@
   .hx-book__frame { aspect-ratio: auto; height: calc(213 * var(--u)); border-radius: calc(12 * var(--u)); }
 
   /* лист ниже большого слова и не доходит до следующего блока */
-  .hx-pad { position: absolute; right: calc(40 * var(--u)); top: calc(528 * var(--u)); bottom: max(24px, 32 * var(--u)); width: max(320px, 400 * var(--u)); margin: 0; }
+  .hx-pad { position: absolute; right: calc(40 * var(--u)); top: calc(522 * var(--u)); bottom: max(22px, 30 * var(--u)); width: max(330px, 420 * var(--u)); margin: 0; }
   .hx-pad__inner { height: 100%; }
-  .hx-sheet { padding: calc(24 * var(--u)) calc(26 * var(--u)) calc(18 * var(--u)); }
-  .hx-sheet__greeting, .hx-sheet__text { font-size: max(13px, 17 * var(--u)); }
-  .hx-sheet__greeting { margin-top: calc(24 * var(--u)); }
-  .hx-stamp { width: max(72px, 78 * var(--u)); height: max(72px, 78 * var(--u)); font-size: .5625rem; }
+  .hx-paper { --rule: max(25px, 32 * var(--u)); padding: calc(18 * var(--u)) calc(26 * var(--u)) calc(12 * var(--u)); }
+  .hx-paper__greeting, .hx-paper__sign { font-size: max(22px, 31 * var(--u)); }
+  .hx-paper__text { font-size: max(16px, 22 * var(--u)); }
+  .hx-inkstamp { width: max(62px, 78 * var(--u)); height: max(62px, 78 * var(--u)); }
   .hx-envelope { width: min(100%, 320 * var(--u)); }
 }

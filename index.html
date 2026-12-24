@@ -21,10 +21,10 @@
   <link rel="preload" href="assets/fonts/priglashenie-serif-500.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/couple-walk.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=5">
-  <link rel="stylesheet" href="assets/css/base.css?v=4">
-  <link rel="stylesheet" href="assets/css/landing.css?v=69">
-  <link rel="stylesheet" href="assets/app/variants.css?v=8">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=6">
+  <link rel="stylesheet" href="assets/css/base.css?v=5">
+  <link rel="stylesheet" href="assets/css/landing.css?v=71">
+  <link rel="stylesheet" href="assets/app/variants.css?v=13">
   <script src="assets/js/boot.js?v=2"></script>
 </head>
 <body>
@@ -67,6 +67,7 @@
               <li>Нравится розовый макет. Можно туда программу и дресс-код?</li>
               <li>Нужна анкета: кто придёт и что будет пить.</li>
             </ul>
+            <p class="hero__letter-sign">Жених и невеста</p>
           </div>
         </div>
       </div>
@@ -103,9 +104,8 @@
 
     <!-- ===== Современный формат ===== -->
     <section class="section section--ring" id="format" aria-labelledby="format-title">
-      <!-- фоны на весь экран: «невеста кидает букет», ниже «свадебный стол» (.backdrop в landing.css) -->
+      <!-- фон на весь блок: «невеста кидает букет» (.backdrop в landing.css) -->
       <div class="backdrop backdrop--drift backdrop--bride" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/bride-bouquet-tall.webp" width="768" height="1376"><img src="assets/img/bride-bouquet.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
-      <div class="backdrop backdrop--cake" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/feast-table-tall.webp" width="768" height="1376"><img src="assets/img/feast-table.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></picture></div>
       <!-- кольцо: бриллиант летит к оправе по мере прокрутки и садится на место (assets/js/ring.js) -->
       <div class="ring" data-ring aria-hidden="true">
         <div class="ring__tilt">
@@ -392,106 +392,108 @@
           <p class="section-lead">Выберите тариф с нужными функциями: от базовой настройки до продвинутого дизайна. Предлагаем 3 варианта создания пригласительного.</p>
         </header>
 
-        <div class="tariffs">
-          <article class="tariff reveal">
-            <span class="tariff__tag" aria-hidden="true">Тариф 1</span>
-            <h3 class="tariff__name caps">Базовый</h3>
-            <p class="tariff__lead">Используем макет выбранного вами дизайна в качестве шаблона.</p>
-            <p class="tariff__sub">Что можем изменить:</p>
-            <ul class="tariff__list">
-              <li>Персонализация текста: имена молодоженов, приветственная фраза, название ресторана и его геопозиция, дата мероприятия, программа дня, цвет дресс-кода, настройка данных получения анкеты гостей, контакты организатора.</li>
-              <li>Фото вашей пары в макетах №4, 5 и 6 на ваши фото.</li>
-              <li>Оставляем блоки, которые соответствуют вашим задачам и предпочтениям.</li>
-            </ul>
-            <div class="tariff__foot">
-              <p class="tariff__term">Срок создания 2–3 дня</p>
-              <p class="tariff__price">3 500 ₽</p>
-              <button class="btn btn--block" type="button" data-order-tariff="basic">Заказать</button>
-            </div>
-          </article>
-
-          <article class="tariff reveal">
-            <span class="tariff__tag" aria-hidden="true">Тариф 2</span>
-            <h3 class="tariff__name caps">Продвинутый</h3>
-            <p class="tariff__lead">Создаём приглашение на основе выбранного вами макета.</p>
-            <p class="tariff__sub">Что входит в тариф:</p>
-            <ul class="tariff__list">
-              <li>Полная замена текста: вы можете написать собственные слова приглашения к празднику.</li>
-              <li>Замена всех фотографий пары. Подбор фото, если нет своих.</li>
-              <li>Индивидуальный выбор структуры и дополнение блоков: вы можете выбрать, какие элементы важны для вашего приглашения, добавить блоки, которых нет в шаблоне.</li>
-              <li>Настройка фона и цветовой гаммы: подберём палитру, которая будет гармонично сочетаться с концепцией вашей свадьбы.</li>
-              <li>Дополнение изображениями и персональными деталями согласно вашей свадебной теме.</li>
-            </ul>
-            <div class="tariff__foot">
-              <p class="tariff__term">Срок создания 3–5 дней</p>
-              <p class="tariff__price">5 500 ₽</p>
-              <button class="btn btn--block" type="button" data-order-tariff="advanced">Заказать</button>
-            </div>
-          </article>
-
-          <article class="tariff reveal">
-            <span class="tariff__tag" aria-hidden="true">Тариф 3</span>
-            <h3 class="tariff__name caps">VIP: индивидуальный</h3>
-            <p class="tariff__lead">Эксклюзивная разработка дизайна пригласительного.</p>
-            <p class="tariff__sub">Уникальный подход:</p>
-            <ul class="tariff__list">
-              <li>Заполнение анкеты: вы поделитесь своими идеями, предпочтениями и темами, которые вам близки.</li>
-              <li>Выбор и утверждение дизайн-концепции: на основе референсов предложим несколько концепций.</li>
-              <li>Разработка дизайна: создадим несколько вариантов дизайна, которые будут включать в себя обложку и один блок содержимого.</li>
-              <li>Создание остальных блоков.</li>
-              <li>Передача пригласительного, которое будет полностью готово к отправке вашим гостям.</li>
-            </ul>
-            <div class="tariff__foot">
-              <p class="tariff__term">Срок создания 5–7 дней</p>
-              <p class="tariff__price">12 000 ₽</p>
-              <button class="btn btn--block" type="button" data-order-tariff="vip">Заказать</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="tariffs tariffs--extra">
-          <article class="tariff reveal">
-            <h3 class="tariff__name caps">Дополнительные услуги</h3>
-            <div class="extras">
-              <div class="extras__row">
-                <p class="extras__text">Каждый дополнительный блок, который не входит в дизайн для тарифа «Базовый»</p>
-                <p class="extras__price">+ 300 ₽</p>
+        <div id="prices-root">
+          <div class="tariffs">
+            <article class="tariff reveal" data-urgent-add="1000" data-urgent-days="1">
+              <span class="tariff__tag" aria-hidden="true">Тариф 1</span>
+              <h3 class="tariff__name caps">Базовый</h3>
+              <p class="tariff__lead">Используем макет выбранного вами дизайна в качестве шаблона.</p>
+              <p class="tariff__sub">Что можем изменить:</p>
+              <ul class="tariff__list">
+                <li>Персонализация текста: имена молодоженов, приветственная фраза, название ресторана и его геопозиция, дата мероприятия, программа дня, цвет дресс-кода, настройка данных получения анкеты гостей, контакты организатора.</li>
+                <li>Фото вашей пары в макетах №4, 5 и 6 на ваши фото.</li>
+                <li>Оставляем блоки, которые соответствуют вашим задачам и предпочтениям.</li>
+              </ul>
+              <div class="tariff__foot">
+                <p class="tariff__term">Срок создания 2–3 дня</p>
+                <p class="tariff__price">3 500 ₽</p>
+                <button class="btn btn--block" type="button" data-order-tariff="basic">Заказать</button>
               </div>
-              <div class="extras__row">
-                <p class="extras__text">Срочность выполнения заказа за 1 день для тарифов «Базовый» и «Продвинутый»</p>
-                <p class="extras__price">+ 1 000 ₽</p>
-              </div>
-              <div class="extras__row">
-                <p class="extras__text">Срочность выполнения заказа за 3 дня для тарифа «Индивидуальный»</p>
-                <p class="extras__price">+ 3 000 ₽</p>
-              </div>
-              <div class="extras__row">
-                <p class="extras__text">Именные пригласительные: для каждого гостя будет сформирована дополнительная ссылка</p>
-                <p class="extras__price">+ 200 ₽/шт.</p>
-              </div>
-            </div>
-            <div class="tariff__foot">
-              <button class="btn btn--block" type="button" data-order-tariff="">Заказать</button>
-            </div>
-          </article>
+            </article>
 
-          <article class="tariff tariff--accent reveal">
-            <span class="tariff__tag" aria-hidden="true">Акция</span>
-            <h3 class="tariff__name caps">Спеццена для макета №2</h3>
-            <p class="tariff__sub">Условия:</p>
-            <ul class="tariff__list">
-              <li>Используем этот макет в качестве шаблона.</li>
-              <li>Меняем только текст согласно вашим данным.</li>
-              <li>Сохраняем необходимые вам блоки.</li>
-              <li>Фон и фотографии остаются без изменений.</li>
-            </ul>
-            <span class="ph promo__shot" data-ph="Превью макета 2"></span>
-            <div class="tariff__foot">
-              <p class="tariff__term">Срок создания 1–2 дня</p>
-              <p class="tariff__price">2 500 ₽</p>
-              <button class="btn btn--block" type="button" data-order-maket="2" data-order-tariff="special">Заказать</button>
-            </div>
-          </article>
+            <article class="tariff reveal" data-urgent-add="1000" data-urgent-days="1">
+              <span class="tariff__tag" aria-hidden="true">Тариф 2</span>
+              <h3 class="tariff__name caps">Продвинутый</h3>
+              <p class="tariff__lead">Создаём приглашение на основе выбранного вами макета.</p>
+              <p class="tariff__sub">Что входит в тариф:</p>
+              <ul class="tariff__list">
+                <li>Полная замена текста: вы можете написать собственные слова приглашения к празднику.</li>
+                <li>Замена всех фотографий пары. Подбор фото, если нет своих.</li>
+                <li>Индивидуальный выбор структуры и дополнение блоков: вы можете выбрать, какие элементы важны для вашего приглашения, добавить блоки, которых нет в шаблоне.</li>
+                <li>Настройка фона и цветовой гаммы: подберём палитру, которая будет гармонично сочетаться с концепцией вашей свадьбы.</li>
+                <li>Дополнение изображениями и персональными деталями согласно вашей свадебной теме.</li>
+              </ul>
+              <div class="tariff__foot">
+                <p class="tariff__term">Срок создания 3–5 дней</p>
+                <p class="tariff__price">5 500 ₽</p>
+                <button class="btn btn--block" type="button" data-order-tariff="advanced">Заказать</button>
+              </div>
+            </article>
+
+            <article class="tariff reveal" data-urgent-add="3000" data-urgent-days="3">
+              <span class="tariff__tag" aria-hidden="true">Тариф 3</span>
+              <h3 class="tariff__name caps">VIP: индивидуальный</h3>
+              <p class="tariff__lead">Эксклюзивная разработка дизайна пригласительного.</p>
+              <p class="tariff__sub">Уникальный подход:</p>
+              <ul class="tariff__list">
+                <li>Заполнение анкеты: вы поделитесь своими идеями, предпочтениями и темами, которые вам близки.</li>
+                <li>Выбор и утверждение дизайн-концепции: на основе референсов предложим несколько концепций.</li>
+                <li>Разработка дизайна: создадим несколько вариантов дизайна, которые будут включать в себя обложку и один блок содержимого.</li>
+                <li>Создание остальных блоков.</li>
+                <li>Передача пригласительного, которое будет полностью готово к отправке вашим гостям.</li>
+              </ul>
+              <div class="tariff__foot">
+                <p class="tariff__term">Срок создания 5–7 дней</p>
+                <p class="tariff__price">12 000 ₽</p>
+                <button class="btn btn--block" type="button" data-order-tariff="vip">Заказать</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="tariffs tariffs--extra">
+            <article class="tariff reveal">
+              <h3 class="tariff__name caps">Дополнительные услуги</h3>
+              <div class="extras">
+                <div class="extras__row">
+                  <p class="extras__text">Каждый дополнительный блок, который не входит в дизайн для тарифа «Базовый»</p>
+                  <p class="extras__price">+ 300 ₽</p>
+                </div>
+                <div class="extras__row">
+                  <p class="extras__text">Срочность выполнения заказа за 1 день для тарифов «Базовый» и «Продвинутый»</p>
+                  <p class="extras__price">+ 1 000 ₽</p>
+                </div>
+                <div class="extras__row">
+                  <p class="extras__text">Срочность выполнения заказа за 3 дня для тарифа «Индивидуальный»</p>
+                  <p class="extras__price">+ 3 000 ₽</p>
+                </div>
+                <div class="extras__row">
+                  <p class="extras__text">Именные пригласительные: для каждого гостя будет сформирована дополнительная ссылка</p>
+                  <p class="extras__price">+ 200 ₽/шт.</p>
+                </div>
+              </div>
+              <div class="tariff__foot">
+                <button class="btn btn--block" type="button" data-order-tariff="">Заказать</button>
+              </div>
+            </article>
+
+            <article class="tariff tariff--accent reveal">
+              <span class="tariff__tag" aria-hidden="true">Акция</span>
+              <h3 class="tariff__name caps">Спеццена для макета №2</h3>
+              <p class="tariff__sub">Условия:</p>
+              <ul class="tariff__list">
+                <li>Используем этот макет в качестве шаблона.</li>
+                <li>Меняем только текст согласно вашим данным.</li>
+                <li>Сохраняем необходимые вам блоки.</li>
+                <li>Фон и фотографии остаются без изменений.</li>
+              </ul>
+              <span class="ph promo__shot" data-ph="Превью макета 2"></span>
+              <div class="tariff__foot">
+                <p class="tariff__term">Срок создания 1–2 дня</p>
+                <p class="tariff__price">2 500 ₽</p>
+                <button class="btn btn--block" type="button" data-order-maket="2" data-order-tariff="special">Заказать</button>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -639,8 +641,8 @@
               <legend class="field__label">Дополнительные услуги</legend>
               <div class="checks">
                 <label class="check"><input type="checkbox" name="extras" value="Дополнительный блок, +300 ₽"><span>Дополнительный блок <small>+300 ₽</small></span></label>
-                <label class="check"><input type="checkbox" name="extras" value="Срочность за 1 день (Базовый, Продвинутый), +1 000 ₽"><span>Срочность за 1 день для тарифов «Базовый» и «Продвинутый» <small>+1 000 ₽</small></span></label>
-                <label class="check"><input type="checkbox" name="extras" value="Срочность за 3 дня (Индивидуальный), +3 000 ₽"><span>Срочность за 3 дня для тарифа «Индивидуальный» <small>+3 000 ₽</small></span></label>
+                <label class="check"><input type="checkbox" name="extras" value="Срочность за 1 день (Базовый, Продвинутый), +1 000 ₽" data-urgent="1"><span>Срочность за 1 день для тарифов «Базовый» и «Продвинутый» <small>+1 000 ₽</small></span></label>
+                <label class="check"><input type="checkbox" name="extras" value="Срочность за 3 дня (Индивидуальный), +3 000 ₽" data-urgent="3"><span>Срочность за 3 дня для тарифа «Индивидуальный» <small>+3 000 ₽</small></span></label>
                 <label class="check"><input type="checkbox" name="extras" value="Именные пригласительные, +200 ₽ за имя"><span>Именные пригласительные <small>+200 ₽ за имя</small></span></label>
               </div>
             </fieldset>
@@ -666,20 +668,20 @@
       <div class="container faq-wrap">
         <h2 class="faq-title caps reveal" id="faq-title">Часто задаваемые вопросы</h2>
         <div class="faq reveal">
-          <details>
+          <details name="faq">
             <summary>Что делать, если нет подходящих фотографий для сайта?</summary>
             <p class="faq__body">Не переживайте! Мы поможем подобрать нейтральные изображения, которые соответствуют тематике вашего события. Ваши пригласительные будут выглядеть стильно и профессионально!</p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Как долго будет работать ссылка на пригласительные?</summary>
             <p class="faq__body">Ссылка будет действовать в течение одного года со дня проведения мероприятия. Так вы сможете поделиться фото- и видеоматериалами со свадьбы с вашими гостями.</p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Куда приходят ответы на ваш опросник?</summary>
             <!-- В эталоне: «Ответы сохраняются в Google-таблицу». Изменено по решению 7 из PLAN.md. -->
             <p class="faq__body">Ответы гостей сохраняются на нашем сервере. Мы дадим вам закрытую ссылку: на ней виден список гостей, кто придёт и с кем, и его можно скачать в Excel.</p>
           </details>
-          <details>
+          <details name="faq">
             <summary>Можно ли сделать именные пригласительные?</summary>
             <p class="faq__body">Да, мы предлагаем создание именных пригласительных. Для каждого гостя будет действовать отдельная ссылка. Эта дополнительная услуга стоит 200 рублей за каждое имя.</p>
           </details>
@@ -801,10 +803,10 @@
   <script src="assets/js/reveal.js" defer></script>
   <script src="assets/js/popup.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
-  <script src="assets/js/landing.js?v=5" defer></script>
+  <script src="assets/js/landing.js?v=6" defer></script>
   <script src="assets/js/champagne.js?v=3" defer></script>
   <script src="assets/js/ring.js?v=3" defer></script>
-  <script src="assets/js/bouquet.js?v=9" defer></script>
-  <script src="assets/app/variants.js?v=7" type="module"></script>
+  <script src="assets/js/bouquet.js?v=11" defer></script>
+  <script src="assets/app/variants.js?v=10" type="module"></script>
 </body>
 </html>
