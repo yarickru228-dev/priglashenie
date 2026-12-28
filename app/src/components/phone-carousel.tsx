@@ -7,6 +7,7 @@
 import * as React from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
+import { LivePreview, canPreview } from "@/components/live-preview"
 import { IPhoneFrame } from "@/components/ui/iphone-frame"
 import { cn } from "@/lib/utils"
 import { offsetOf, pad2, REDUCED_MOTION, restFor, springStep, wrap } from "@/lib/motion"
@@ -41,6 +42,24 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
   const itemRefs = React.useRef<(HTMLDivElement | null)[]>([])
   const [index, setIndex] = React.useState(0)
   const api = React.useRef({ go: (_d: number) => {}, to: (_i: number) => {} })
+  // на большом экране средний телефон, постояв, показывает живой макет поверх картинки
+  const [onStage, setOnStage] = React.useState(false)
+  const [live, setLive] = React.useState(-1)
+
+  React.useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || !canPreview()) return
+    const io = new IntersectionObserver(([entry]) => setOnStage(entry.isIntersecting), { threshold: 0.4 })
+    io.observe(stage)
+    return () => io.disconnect()
+  }, [])
+
+  React.useEffect(() => {
+    setLive(-1)
+    if (!onStage) return
+    const timer = window.setTimeout(() => setLive(index), 900)
+    return () => window.clearTimeout(timer)
+  }, [index, onStage])
 
   React.useEffect(() => {
     const stage = stageRef.current
@@ -234,6 +253,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
           >
             <IPhoneFrame className="w-full">
               {s.screen}
+              {live === i ? <LivePreview src={s.href + "?preview=1"} /> : null}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black [opacity:var(--dim,0)]" />
             </IPhoneFrame>
           </div>

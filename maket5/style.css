@@ -1,0 +1,155 @@
+/* Макет 5 «Цветочная симфония»: летний луг, небо, рукописные подписи. */
+:root {
+  --paper: #f6f8ee;
+  --ink: #213420;
+  --accent: #b5351f;
+  --muted: #55684f;
+  --line: rgba(33, 52, 32, 0.18);
+  --field: #fff;
+  --field-ink: #213420;
+  --btn-bg: #b5351f;
+  --btn-ink: #fffaf2;
+  --radius: 16px;
+  --sky: linear-gradient(180deg, #a9cdea 0%, #cfe3f0 38%, #eef0df 62%, #dfe9df 100%);
+  --font-display: "Kurale", serif;
+  --font-body: "Kurale", serif;
+}
+body { font-size: 17px; background: #dfe9df; }
+.invite { background: var(--paper); }
+.sec { text-align: center; }
+.sec__title { font-size: calc(var(--u) * 9.6); line-height: 1.12; color: var(--ink); }
+
+/* ---------- обложка ---------- */
+.cover { background: var(--sky); }
+.cover__meadow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover__text { position: absolute; left: 0; right: 0; top: calc(9svh + env(safe-area-inset-top, 0px)); text-align: center; pointer-events: none; }
+.cover__pre { font-size: 16px; color: #33512f; }
+.cover__names { display: flex; flex-direction: column; align-items: center; margin-top: 6px; font: 700 calc(var(--u) * 21) / 0.9 "Caveat", cursive; color: #1f3a1c; }
+.cover__names span { font-size: 0.45em; color: var(--accent); margin: 2px 0 4px; }
+.cover__date { margin-top: 12px; font-size: 18px; color: #33512f; }
+.cover__bottom { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 10px; }
+.cover__hint { font-size: 13px; color: #fbfdf4; padding: 4px 14px; border-radius: 999px; background: rgba(24, 44, 14, 0.62); }
+.flash { position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0; background: #eef3e2; }
+html.skip-cover .flash, html:not(.js) .flash { display: none; }
+
+.no-gl .cover, .no-gl .hero { background: linear-gradient(180deg, rgba(207, 227, 240, 0.95) 0%, rgba(223, 233, 223, 0.7) 50%, rgba(223, 233, 223, 0) 70%), url(../assets/invite/photos/m5-meadow.webp) center bottom / cover no-repeat; }
+
+/* ---------- первый экран ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 580px; overflow: hidden; background: var(--sky); }
+.hero .meadow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__text { position: relative; z-index: 1; text-align: center; padding-top: calc(12svh + env(safe-area-inset-top, 0px)); }
+.hero__names { display: flex; flex-direction: column; align-items: center; font: 700 calc(var(--u) * 23) / 0.88 "Caveat", cursive; color: #1f3a1c; }
+.hero__names em { font-style: normal; font-size: 0.42em; color: var(--accent); margin: 4px 0; }
+.hero__date { margin-top: 16px; font-size: 19px; color: #2f4a2b; }
+html.js .hero__names > *, html.js .hero__date { opacity: 0; }
+
+/* ---------- приветствие ---------- */
+.greet { padding-top: calc(var(--u) * 14); }
+.greet__title { font: 700 calc(var(--u) * 14) / 1 "Caveat", cursive; color: var(--accent); margin-bottom: calc(var(--u) * 6); }
+
+/* ---------- гербарий ---------- */
+.herbarium { display: grid; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 4); }
+.herbarium li {
+  position: relative;
+  width: 84%;
+  padding: calc(var(--u) * 7) calc(var(--u) * 6) calc(var(--u) * 6);
+  background: #fdfbf2;
+  box-shadow: 0 18px 34px rgba(33, 52, 32, 0.13);
+  text-align: left;
+  font-size: 15px;
+}
+html.js .herbarium li.is-in:nth-child(odd) { transform: rotate(-2deg); }
+html.js .herbarium li.is-in:nth-child(even) { transform: rotate(2.2deg); }
+.herbarium li:nth-child(even) { justify-self: end; }
+.herbarium li::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 88px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(214, 198, 150, 0.55);
+}
+.pressed { height: calc(var(--u) * 44); margin-bottom: 8px; }
+.pressed svg { width: 100%; height: 100%; }
+.herbarium__name { font: 700 calc(var(--u) * 8) / 1.1 "Caveat", cursive; color: var(--accent); margin-bottom: 4px; }
+
+/* ---------- календарь ---------- */
+.notebook { padding: calc(var(--u) * 6) calc(var(--u) * 4); background: #fffef8; border-radius: 6px; box-shadow: 0 18px 34px rgba(33, 52, 32, 0.12); background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(79, 111, 214, 0.16) 31px 32px); }
+.cal__month { font: 700 calc(var(--u) * 10) / 1 "Caveat", cursive; color: #2f4fb0; margin-bottom: calc(var(--u) * 5); }
+.cal__day { font-size: 16px; }
+.cal__day.is-wedding { font: 700 24px/1 "Caveat", cursive; color: var(--accent); }
+.scribble { position: absolute; inset: -8% -12%; width: 124%; height: 116%; max-width: none; }
+.scribble path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 200; stroke-dashoffset: 200; }
+.is-in .scribble path { animation: scribble 1.1s var(--ease-out) 0.7s forwards; }
+html:not(.js) .scribble path { stroke-dashoffset: 0; }
+@keyframes scribble { to { stroke-dashoffset: 0; } }
+.when__day { margin-top: calc(var(--u) * 4); font: 700 calc(var(--u) * 7) / 1.2 "Caveat", cursive; color: #2f4fb0; }
+
+/* ---------- ромашки с отсчётом ---------- */
+.hero::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(180deg, rgba(246, 248, 238, 0), var(--paper)); pointer-events: none; }
+.daisy path { stroke: rgba(84, 104, 60, 0.42); stroke-width: 0.9; }
+.daisies { gap: 4px; margin-top: calc(var(--u) * 4); }
+.daisy { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.daisy svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.daisy [data-num] { position: relative; font: 700 calc(var(--u) * 7) / 1 "Caveat", cursive; color: #3a2a06; }
+.daisies [data-label] { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* ---------- полоса луга ---------- */
+.band { height: 48svh; overflow: hidden; }
+.band img { width: 100%; height: 135%; object-fit: cover; }
+
+/* ---------- место ---------- */
+.place__photo { border: 10px solid #fff; box-shadow: 0 22px 40px rgba(33, 52, 32, 0.16); margin-bottom: calc(var(--u) * 7); transform: rotate(-1.2deg); }
+.place__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.place .map {
+  --map-bg: #e6eed7; --map-block: #d8e2c3; --map-road: #fbf8ea; --map-main: #fffdf2; --map-water: #a9cbe8; --map-park: #c3d99d; --map-pin: #b5351f; --map-dot: #fff;
+  margin: calc(var(--u) * 7) 0;
+}
+
+/* ---------- указатели ---------- */
+.signs { position: relative; display: grid; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 6); text-align: left; }
+.signs::before { content: ""; position: absolute; left: 50%; top: -10px; bottom: -34px; width: 10px; margin-left: -5px; border-radius: 6px; background: linear-gradient(90deg, #8a6b41, #b08f5e 45%, #7b5d36); }
+.signs li { position: relative; width: 61%; padding: 14px 26px 14px 18px; color: #3b2a12; background: linear-gradient(180deg, #ecd9ae, #dcc291); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.signs li:nth-child(even) { justify-self: end; padding: 14px 18px 14px 28px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); }
+html.js .signs li { transform: translate3d(-40px, 0, 0); }
+html.js .signs li:nth-child(even) { transform: translate3d(40px, 0, 0); }
+html.js .signs li.is-in { transform: none; }
+.signs time { font: 700 calc(var(--u) * 8) / 1 "Caveat", cursive; color: #8c2a17; }
+.signs h3 { font-size: 15px; line-height: 1.25; font-weight: 400; }
+.signs p { font-size: 13px; line-height: 1.4; color: #5c4a2c; }
+
+/* ---------- цвета луга ---------- */
+.blooms { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 8); }
+.bloom { display: grid; justify-items: center; gap: 8px; width: calc(var(--u) * 20); font: 700 calc(var(--u) * 6.4) / 1 "Caveat", cursive; }
+.bloom i { width: calc(var(--u) * 17); height: calc(var(--u) * 17); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); box-shadow: 0 10px 18px rgba(33, 52, 32, 0.18); }
+.bloom--poppy i { background: radial-gradient(circle at 70% 25%, #b3271b, #ee4a31); }
+.bloom--corn i { background: radial-gradient(circle at 70% 25%, #2a3a9c, #5b7ee8); }
+.bloom--butter i { background: radial-gradient(circle at 70% 25%, #eca40c, #ffdb46); }
+.bloom--grass i { background: radial-gradient(circle at 70% 25%, #3d6b2b, #8db352); }
+.bloom--daisy i { background: radial-gradient(circle at 70% 25%, #f2b21c 0 12%, #fffdf4 34%); }
+
+/* ---------- бирки с просьбами ---------- */
+.tags { display: grid; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 4); }
+.tags li { position: relative; padding: 14px 18px 14px 44px; text-align: left; background: #fffef6; border-radius: 10px 40px 40px 10px; box-shadow: 0 10px 20px rgba(33, 52, 32, 0.1); }
+.tags li::before { content: ""; position: absolute; left: 18px; top: 50%; width: 11px; height: 11px; margin-top: -5px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+/* ---------- анкета ---------- */
+.sheet { margin-top: calc(var(--u) * 8); padding: calc(var(--u) * 7) calc(var(--u) * 6); background: #fff; border-radius: 22px; box-shadow: 0 22px 44px rgba(33, 52, 32, 0.12); text-align: left; }
+.sheet .btn { width: 100%; }
+.rsvp__done { text-align: center; }
+.rsvp__big { font: 700 calc(var(--u) * 16) / 1.1 "Caveat", cursive; color: var(--accent); }
+
+.contacts { padding-top: 0; }
+.contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
+.contacts__row .btn { color: var(--ink); }
+
+/* ---------- подвал на поле васильков ---------- */
+.foot { position: relative; color: #fdfef6; text-align: center; overflow: hidden; }
+.foot__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foot__body { position: relative; padding-top: calc(var(--u) * 30); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(20, 34, 16, 0.2), rgba(20, 34, 16, 0.78)); }
+.foot__sign { font: 700 calc(var(--u) * 14) / 1 "Caveat", cursive; text-wrap: balance; }
+.foot__names { margin-top: 10px; }
+.foot .foot__note { color: #e3ead6; }
+.foot .btn { background: #fdfbf0; color: #213420; }

@@ -284,14 +284,22 @@ export function VitraPricing({ data }: { data: PricingData }) {
       setOnScreen(true)
       return
     }
+    // следим и за нижними карточками: если прыгнуть сразу к ним (ссылка ниже по странице), они тоже проявятся
+    const extra = root.current?.querySelector(".vt-extra")
+    const inView = new Set<Element>()
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setOnScreen(entry.isIntersecting)
-        if (entry.intersectionRatio >= 0.12) setSeen(true)
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) inView.add(entry.target)
+          else inView.delete(entry.target)
+          if (entry.intersectionRatio >= 0.12) setSeen(true)
+        }
+        setOnScreen(inView.size > 0)
       },
       { threshold: [0, 0.12] }
     )
     observer.observe(el)
+    if (extra) observer.observe(extra)
     return () => observer.disconnect()
   }, [])
 

@@ -485,9 +485,7 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
 @media (min-width: 560px) { .card { grid-template-columns: minmax(0, 220px) 1fr; } }
 .card__media { position: relative; padding-bottom: 8%; }
 @media (max-width: 559px) { .card__media { width: min(78%, 260px); margin-inline: auto; } }
-.card__shot { aspect-ratio: 347 / 521; width: 100%; }
-.card__phone { position: absolute; right: 6%; bottom: 0; width: 40%; aspect-ratio: 199 / 400; border: 4px solid #C9C5BC; border-radius: 14px; box-shadow: var(--shadow); }
-.card__phone::after { content: none; }
+.card__shot { aspect-ratio: 9 / 16; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 .card__num { font-size: 2.4rem; color: #A9645D; line-height: 1; }   /* темнее --accent-ink: под ним теперь картинка */
 .card__title { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 2px 0 14px; }
 .card__list { display: grid; gap: 8px; font-size: 1rem; }
@@ -550,7 +548,7 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
 .extras__price { font-family: var(--font-caps); font-size: 1.5rem; white-space: nowrap; }
 .extras__text { font-size: 1rem; }
 
-.promo__shot { margin-top: 20px; aspect-ratio: 16 / 10; }
+.promo__shot { display: block; margin-top: 20px; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); }
 
 /* ---------- заявка и контакты ---------- */
 

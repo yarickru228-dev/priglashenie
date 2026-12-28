@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru" data-date="+155" data-time="14:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#bcd8ee">
+  <title>Варвара и Глеб. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/fonts/Caveat-n400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/invite/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/invite/boot.js"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/lib/three.min.js" defer></script>
+  <script src="scene.js" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <canvas class="meadow cover__meadow" aria-hidden="true"></canvas>
+    <div class="cover__text">
+      <p class="cover__pre">Свадьба в поле</p>
+      <p class="cover__names">Варвара<span>и</span>Глеб</p>
+      <p class="cover__date" data-fill="long">5 июня 2027</p>
+    </div>
+    <div class="cover__bottom">
+      <button class="btn cover__open" type="button">Открыть приглашение</button>
+      <p class="cover__hint">Траву можно приминать пальцем</p>
+    </div>
+  </div>
+  <div class="flash" aria-hidden="true"></div>
+
+  <main class="invite">
+    <header class="hero">
+      <div class="hero__text">
+        <h1 class="hero__names"><span>Варвара</span><em>и</em><span>Глеб</span></h1>
+        <p class="hero__date"><span data-fill="dayMonth">5 июня</span>, <span data-fill="weekday">суббота</span></p>
+      </div>
+    </header>
+
+    <section class="sec greet" aria-labelledby="greet-title">
+      <h2 class="greet__title" id="greet-title" data-reveal>Привет, родные!</h2>
+      <p data-reveal>Мы решили пожениться там, где пахнет скошенной травой и стрекочут кузнечики. Будет церемония в поле, ужин под открытым небом и костёр до ночи. Очень ждём вас!</p>
+    </section>
+
+    <section class="sec story" aria-labelledby="story-title">
+      <h2 class="sec__title" id="story-title" data-reveal>Гербарий нашей истории</h2>
+      <ol class="herbarium">
+        <li data-reveal>
+          <div class="pressed" data-pressed="cornflower" aria-hidden="true"></div>
+          <p class="herbarium__name">Василёк, 2021</p>
+          <p>Познакомились в походе на Алтае: Глеб два дня нёс её рюкзак.</p>
+        </li>
+        <li data-reveal>
+          <div class="pressed" data-pressed="poppy" aria-hidden="true"></div>
+          <p class="herbarium__name">Мак, 2023</p>
+          <p>Переехали в Тулу и взяли щенка. Щенка зовут Бублик, он тоже придёт.</p>
+        </li>
+        <li data-reveal>
+          <div class="pressed" data-pressed="daisy" aria-hidden="true"></div>
+          <p class="herbarium__name">Ромашка, 2026</p>
+          <p>Глеб сделал предложение на лугу у дедушкиного дома. Гадать на лепестках не пришлось.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="sec__title" id="when-title" data-reveal>Когда</h2>
+      <div class="notebook" data-reveal>
+        <div class="cal" data-calendar>
+          <template><svg class="scribble" viewBox="0 0 60 52" aria-hidden="true"><path d="M31 5C48 3 58 14 56 27C54 42 38 49 24 47C10 45 2 35 5 23C8 11 22 4 36 7"/></svg></template>
+        </div>
+        <p class="when__day">Ждём всех к <span data-fill="time">14:00</span></p>
+      </div>
+    </section>
+
+    <section class="sec until" aria-labelledby="until-title">
+      <h2 class="sec__title" id="until-title" data-reveal>До встречи в поле</h2>
+      <div class="count daisies" data-countdown data-reveal>
+        <div data-unit="days"><div class="daisy"><span data-num>0</span></div><span data-label>дней</span></div>
+        <div data-unit="hours"><div class="daisy"><span data-num>00</span></div><span data-label>часов</span></div>
+        <div data-unit="minutes"><div class="daisy"><span data-num>00</span></div><span data-label>минут</span></div>
+        <div data-unit="seconds"><div class="daisy"><span data-num>00</span></div><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <div class="band" aria-hidden="true">
+      <img src="../assets/invite/photos/m5-meadow.webp" alt="" loading="lazy" width="900" height="1200">
+    </div>
+
+    <section class="sec place" aria-labelledby="place-title">
+      <h2 class="sec__title" id="place-title" data-reveal>Усадьба «Васильки»</h2>
+      <figure class="place__photo" data-reveal>
+        <img src="../assets/invite/photos/m5-venue.webp" alt="Каменный дом и длинный накрытый стол во дворе" loading="lazy" width="1080" height="1440">
+      </figure>
+      <p data-reveal>Тульская область, деревня Васильково, дом 14. Из Тулы в 13:00 идёт наш автобус, машины ставим у пруда.</p>
+      <canvas class="map" role="img" aria-label="Схема проезда" data-reveal data-seed="5"></canvas>
+      <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет место в Яндекс Картах.">Открыть в Яндекс Картах</button>
+    </section>
+
+    <section class="sec plan" aria-labelledby="plan-title">
+      <h2 class="sec__title" id="plan-title" data-reveal>Куда и когда идти</h2>
+      <ol class="signs">
+        <li data-reveal><time>14:00</time><h3>Сбор гостей</h3><p>Квас, лимонад и пироги от бабушки.</p></li>
+        <li data-reveal><time>14:40</time><h3>Церемония в поле</h3><p>Идти пять минут по тропинке.</p></li>
+        <li data-reveal><time>15:30</time><h3>Прогулка и венки</h3><p>Плетём прямо на месте.</p></li>
+        <li data-reveal><time>17:00</time><h3>Ужин</h3><p>Длинный стол под открытым небом.</p></li>
+        <li data-reveal><time>20:00</time><h3>Игры и танцы</h3><p>Лапта, ручеёк и магнитофон.</p></li>
+        <li data-reveal><time>22:30</time><h3>Костёр</h3><p>Пледы и зефир выдадим.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="sec__title" id="dress-title" data-reveal>Что надеть</h2>
+      <p data-reveal>Всё, что растёт на лугу: выбирайте любой цвет отсюда.</p>
+      <ul class="blooms" data-reveal>
+        <li class="bloom bloom--poppy"><i></i>мак</li>
+        <li class="bloom bloom--corn"><i></i>василёк</li>
+        <li class="bloom bloom--butter"><i></i>лютик</li>
+        <li class="bloom bloom--grass"><i></i>трава</li>
+        <li class="bloom bloom--daisy"><i></i>ромашка</li>
+      </ul>
+    </section>
+
+    <section class="sec wishes" aria-labelledby="wishes-title">
+      <h2 class="sec__title" id="wishes-title" data-reveal>Наши просьбы</h2>
+      <ul class="tags">
+        <li data-reveal>Вместо букета подарите саженец: посадим аллею у деда.</li>
+        <li data-reveal>Конверт тоже подойдёт.</li>
+        <li data-reveal>Каблуки оставьте дома, земля мягкая.</li>
+        <li data-reveal>Возьмите кофту: вечером в поле прохладно.</li>
+      </ul>
+    </section>
+
+    <section class="sec form-sec" aria-labelledby="rsvp-title">
+      <h2 class="sec__title" id="rsvp-title" data-reveal>Придёте?</h2>
+      <p data-reveal>Напишите до <span data-fill="deadline">6 мая</span>, чтобы на всех хватило пирогов.</p>
+      <div class="sheet" data-reveal>
+        <form class="rsvp" data-rsvp novalidate>
+          <div class="field">
+            <label for="name">Как вас зовут</label>
+            <input id="name" name="name" autocomplete="name">
+          </div>
+          <fieldset>
+            <legend>Ваш ответ</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="going" value="yes"> Ура, приду!</label>
+              <label class="choice"><input type="radio" name="going" value="plus"> Придём вдвоём</label>
+              <label class="choice"><input type="radio" name="going" value="no"> Не получится</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Поедете на автобусе из Тулы?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="bus" value="yes"> Да, займите место</label>
+              <label class="choice"><input type="radio" name="bus" value="no"> Нет, приеду сам</label>
+            </div>
+          </fieldset>
+          <p class="rsvp__error" role="alert"></p>
+          <button class="btn" type="submit">Отправить ответ</button>
+        </form>
+        <div class="rsvp__done" tabindex="-1" hidden>
+          <p class="rsvp__big">Спасибо!</p>
+          <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="sec__title" id="contacts-title" data-reveal>Вопросы?</h2>
+      <p data-reveal>Сестра невесты Ася поможет с автобусом и ночлегом.</p>
+      <div class="contacts__row" data-reveal>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Аси.">Позвонить Асе</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <img class="foot__photo" src="../assets/invite/photos/m5-field.webp" alt="" loading="lazy" width="1080" height="1620">
+      <div class="foot__body sec">
+        <p class="foot__sign" data-reveal>До встречи в поле!</p>
+        <p class="foot__names" data-reveal>Варвара и Глеб</p>
+        <div class="foot__links">
+          <a class="btn" href="../?maket=5#order">Хочу такое приглашение</a>
+          <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+        </div>
+        <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru" data-date="+230" data-time="16:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3a0a12">
+  <title>Юля и Серёжа. Свадьба в стиле 90-х (демо)</title>
+  <link rel="preload" href="../assets/invite/fonts/DelaGothicOne-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/invite/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/invite/boot.js"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="scene.js" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <canvas class="carpet cover__carpet" aria-hidden="true"></canvas>
+    <p class="sticker cover__sticker">Тили-тили тесто!</p>
+    <div class="tv">
+      <svg class="tv__antenna" viewBox="0 0 200 80" aria-hidden="true"><path d="M100 78 42 8M100 78 172 16"/><circle cx="42" cy="8" r="5"/><circle cx="172" cy="16" r="5"/></svg>
+      <div class="tv__body">
+        <div class="tv__screen">
+          <canvas class="tv__noise" width="160" height="120" aria-hidden="true"></canvas>
+          <img class="tv__tape" src="../assets/invite/photos/m9-2.webp" alt="" width="1080" height="720">
+          <p class="osd osd--play"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>PLAY</p>
+          <p class="osd osd--av">AV 1</p>
+          <p class="osd osd--title">Юля и Серёжа<br>женятся!</p>
+          <p class="osd osd--time" data-fill="dot">22.08.2027</p>
+          <span class="tv__lines" aria-hidden="true"></span>
+        </div>
+        <div class="tv__panel" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="tv__brand">СЧАСТЬЕ-90</span><span class="grill"></span></div>
+      </div>
+      <div class="tv__legs" aria-hidden="true"></div>
+    </div>
+    <button class="btn cover__open" type="button"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Включить кассету</button>
+  </div>
+  <div class="zap" aria-hidden="true"></div>
+
+  <main class="invite">
+    <header class="hero">
+      <p class="hero__kicker">Дети 90-х женятся!</p>
+      <figure class="hero__photo">
+        <img src="../assets/invite/photos/m9-3.webp" alt="Юля и Серёжа в банданах со скейтбордом" width="1080" height="1620">
+        <span class="stamp" data-fill="dot">22.08.2027</span>
+        <p class="sticker hero__sticker">Свадьба!</p>
+      </figure>
+      <h1 class="hero__names"><span>Юля</span><em>+</em><span>Серёжа</span></h1>
+    </header>
+
+    <section class="sec greet" aria-labelledby="greet-title">
+      <div class="paper" data-reveal>
+        <h2 id="greet-title">Привет!</h2>
+        <p>Помнишь кассеты, которые перематывали карандашом? Мы тоже. Поэтому гуляем как в 90-х: с ковром на стене, оливье в хрустале и танцами под магнитофон.</p>
+        <p>Приходи, будет весело!</p>
+      </div>
+    </section>
+
+    <section class="sec board" aria-labelledby="board-title">
+      <h2 class="title" id="board-title" data-reveal>Доска счастья</h2>
+      <p data-reveal>Стикеры можно двигать пальцем.</p>
+      <div class="board__area">
+        <figure class="board__photo"><img src="../assets/invite/photos/m9-4.webp" alt="" loading="lazy" width="1080" height="1620"></figure>
+        <button class="drag st st--boom" type="button">БУМ!</button>
+        <button class="drag st st--love" type="button">любовь</button>
+        <button class="drag st st--cool" type="button">кайф</button>
+        <button class="drag st st--wow" type="button">ВАУ</button>
+        <button class="drag st st--heart" type="button" aria-label="Сердечко"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 34C10 26 2 20 2 11 2 5 7 2 12 2c4 0 7 3 8 6 1-3 4-6 8-6 5 0 10 3 10 9 0 9-8 15-18 23z"/></svg></button>
+        <button class="drag st st--star" type="button" aria-label="Звезда"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 12 13 1-10 9 3 13-11-7-11 7 3-13L2 15l13-1z"/></svg></button>
+      </div>
+    </section>
+
+    <section class="sec rewind" aria-labelledby="rewind-title">
+      <h2 class="title" id="rewind-title" data-reveal>Перемотка назад</h2>
+      <ol class="spines">
+        <li data-reveal><span class="spines__year">2009</span><p>Сидели за одной партой: Юля списывала математику, Серёжа русский.</p></li>
+        <li data-reveal><span class="spines__year">2015</span><p>Разъехались по разным городам и переписывались ночами.</p></li>
+        <li data-reveal><span class="spines__year">2021</span><p>Встретились на вечеринке в стиле 90-х: он в варёнках, она в лосинах.</p></li>
+        <li data-reveal><span class="spines__year">2026</span><p>Серёжа сделал предложение под кассету с медляками.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec diary" aria-labelledby="diary-title">
+      <h2 class="title" id="diary-title" data-reveal>Запиши в дневник</h2>
+      <div class="diary__page" data-reveal>
+        <div class="cal" data-calendar><template><span class="grade">5+</span></template></div>
+        <p class="diary__note">За явку ставим пять с плюсом. Ждём к <span data-fill="time">16:00</span>.</p>
+      </div>
+    </section>
+
+    <section class="sec vcr" aria-labelledby="vcr-title">
+      <h2 class="title" id="vcr-title" data-reveal>До свадьбы</h2>
+      <div class="vcr__box" data-reveal>
+        <div class="count vcr__panel" data-countdown>
+          <div data-unit="days"><span class="seg" aria-hidden="true"></span><span class="vh" data-num>0</span><span data-label>дней</span></div>
+          <div data-unit="hours"><span class="seg" aria-hidden="true"></span><span class="vh" data-num>00</span><span data-label>часов</span></div>
+          <div data-unit="minutes"><span class="seg" aria-hidden="true"></span><span class="vh" data-num>00</span><span data-label>минут</span></div>
+          <div data-unit="seconds"><span class="seg" aria-hidden="true"></span><span class="vh" data-num>00</span><span data-label>секунд</span></div>
+        </div>
+        <div class="vcr__slot" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="sec place" aria-labelledby="place-title">
+      <h2 class="title" id="place-title" data-reveal>Кафе «Золотой петушок»</h2>
+      <figure class="photo-frame" data-reveal>
+        <img src="../assets/invite/photos/m9-venue.webp" alt="Банкетный зал с накрытым столом" loading="lazy" width="1080" height="1620">
+      </figure>
+      <p data-reveal>Тверь, улица Кассетная, 7. Маршрутка № 90 до конечной, дальше сто метров пешком.</p>
+      <canvas class="map" role="img" aria-label="Схема проезда" data-reveal data-seed="90"></canvas>
+      <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет кафе в Яндекс Картах.">Открыть в Яндекс Картах</button>
+    </section>
+
+    <section class="sec mix" aria-labelledby="mix-title">
+      <h2 class="title" id="mix-title" data-reveal>Программа вечера</h2>
+      <div class="cassette" data-reveal aria-hidden="true">
+        <div class="cassette__label">Юля и Серёжа: лучшее за вечер</div>
+        <div class="cassette__window">
+          <span class="reel"></span><span class="cassette__tape"></span><span class="reel"></span>
+        </div>
+        <div class="cassette__foot"></div>
+      </div>
+      <div class="tracklist" data-reveal>
+        <h3>Сторона А</h3>
+        <ol>
+          <li><b>A1</b><time>16:00</time><p>Сбор гостей<small>Ситро и бутерброды со шпротами</small></p></li>
+          <li><b>A2</b><time>17:00</time><p>Регистрация<small>Марш Мендельсона на синтезаторе</small></p></li>
+          <li><b>A3</b><time>18:00</time><p>Банкет<small>Оливье, селёдка под шубой и «горько»</small></p></li>
+        </ol>
+        <h3>Сторона Б</h3>
+        <ol>
+          <li><b>Б1</b><time>20:00</time><p>Дискотека<small>Медляки и белый танец</small></p></li>
+          <li><b>Б2</b><time>22:00</time><p>Торт<small>«Наполеон» в три этажа</small></p></li>
+          <li><b>Б3</b><time>23:30</time><p>Финал<small>Фото на фоне ковра</small></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title" data-reveal>Дресс-код: 90-е</h2>
+      <p data-reveal>Доставайте из шкафа всё самое яркое. Мамины тоже подойдут.</p>
+      <ul class="wear">
+        <li data-reveal>варёнки</li>
+        <li data-reveal>олимпийка</li>
+        <li data-reveal>лосины</li>
+        <li data-reveal>малиновый пиджак</li>
+        <li data-reveal>заколки-крабики</li>
+        <li data-reveal>кроссовки</li>
+      </ul>
+    </section>
+
+    <section class="sec wraps-sec" aria-labelledby="wraps-title">
+      <h2 class="title" id="wraps-title" data-reveal>Вкладыши с пожеланиями</h2>
+      <ul class="wraps">
+        <li data-reveal><span>№ 1</span><p>Вместо цветов подарите лотерейный билет: вдруг повезёт.</p></li>
+        <li data-reveal><span>№ 2</span><p>Подарок в конверте снова в моде.</p></li>
+        <li data-reveal><span>№ 3</span><p>Возьмите сменку для танцев.</p></li>
+      </ul>
+    </section>
+
+    <section class="sec anketa" aria-labelledby="anketa-title">
+      <div class="notebook" data-reveal>
+        <h2 id="anketa-title">Анкета</h2>
+        <form class="rsvp" data-rsvp novalidate>
+          <div class="field">
+            <label for="name">1. Как тебя зовут?</label>
+            <input id="name" name="name" autocomplete="name">
+          </div>
+          <fieldset>
+            <legend>2. Придёшь на свадьбу?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="going" value="yes"> Конечно!</label>
+              <label class="choice"><input type="radio" name="going" value="plus"> Приду с парой</label>
+              <label class="choice"><input type="radio" name="going" value="no"> Не смогу :(</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="hit">3. Твой любимый хит 90-х?</label>
+            <input id="hit" name="hit">
+          </div>
+          <p class="rsvp__error" role="alert"></p>
+          <button class="btn" type="submit">Отправить анкету</button>
+        </form>
+        <div class="rsvp__done" tabindex="-1" hidden>
+          <p class="rsvp__big">Спасибо!</p>
+          <p>Это демонстрационное приглашение, поэтому анкета никуда не отправилась.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title" data-reveal>Есть вопросы?</h2>
+      <p data-reveal>Тамада Виталий знает всё про дорогу, тайминг и конкурсы.</p>
+      <div class="contacts__row" data-reveal>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон тамады.">Позвонить Виталию</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <canvas class="carpet foot__carpet" aria-hidden="true"></canvas>
+      <div class="sec foot__body">
+        <div class="foot__screen" data-reveal>
+          <p class="foot__end">КОНЕЦ КАССЕТЫ</p>
+          <button class="foot__rewind" type="button"><svg class="ico" viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1 1 6l6 5zM14 1 8 6l6 5z"/></svg>Перемотать в начало</button>
+        </div>
+        <p class="foot__sign" data-reveal>До встречи на дискотеке!</p>
+        <p class="foot__names" data-reveal>Юля и Серёжа</p>
+        <div class="foot__links">
+          <a class="btn" href="../?maket=9#order">Хочу такое приглашение</a>
+          <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+        </div>
+        <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

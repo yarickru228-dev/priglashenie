@@ -1,0 +1,277 @@
+/* Макет 1 «Нежность розового»: атлас, жемчуг, гравированная монограмма. */
+:root {
+  --paper: #fbefee;
+  --blush: #f4d8d7;
+  --wine: #5b2733;
+  --ink: #4a1f29;
+  --accent: #9b4657;
+  --gold: #966a3f;
+  --pearl: #fffaf8;
+  --muted: #84565e;
+  --line: rgba(91, 39, 51, 0.18);
+  --field: #fff;
+  --field-ink: #3d1a22;
+  --btn-bg: #8f3d4f;
+  --btn-ink: #fff8f7;
+  --font-display: "Noto Serif Display", serif;
+  --font-body: "Onest", system-ui, sans-serif;
+}
+body { background: #ecd0cf; }
+.invite { background: var(--paper); }
+
+.sec__title {
+  font-stretch: 72%;
+  font-style: italic;
+  font-weight: 200;
+  font-size: calc(var(--u) * 14);
+  line-height: 0.98;
+  color: var(--wine);
+  text-align: center;
+}
+.lead { text-align: center; max-width: 32ch; margin: 0 auto; }
+
+/* ---------- обложка ---------- */
+.cover { background: transparent; display: grid; place-items: center; }
+.cover__drape { position: absolute; inset: 0; display: flex; }
+.cover__drape i {
+  flex: 1;
+  background: repeating-linear-gradient(90deg, #eec6c7 0, #e2aeb3 22px, #f7dedc 40px, #eec6c7 62px);
+  transition: transform 1.8s var(--ease-in-out);
+}
+.cover.gl .cover__drape { display: none; }
+.cover.is-open .cover__drape i:first-child { transform: translateX(-101%); }
+.cover.is-open .cover__drape i:last-child { transform: translateX(101%); }
+.cover__card { position: relative; z-index: 1; width: min(78vw, 330px); display: grid; justify-items: center; text-align: center; }
+.cover__names {
+  margin: 14px 0 22px;
+  padding: 2px 22px 6px;
+  border-radius: 999px;
+  background: rgba(255, 250, 248, 0.92);
+  font: 400 34px/1.3 "Great Vibes", cursive;
+  color: var(--wine);
+}
+.cover__open { box-shadow: 0 10px 28px rgba(91, 39, 51, 0.28); }
+
+.mono { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 30px rgba(91, 39, 51, 0.25)); }
+.mono__disk { fill: var(--pearl); }
+.mono__ring { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+.mono__pearls { fill: none; stroke: #d9b9ae; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.01 8.4; }
+.mono text { font-family: "Great Vibes", cursive; fill: var(--wine); }
+.mono__a { font-size: 92px; }
+.mono__m { font-size: 86px; fill: var(--accent) !important; }
+.mono__swirl { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; }
+html.js .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+html.js .mono text { opacity: 0; }
+
+/* ---------- первый экран ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--u) * 14) calc(var(--u) * 6) calc(var(--u) * 8);
+  text-align: center;
+  background:
+    radial-gradient(120% 60% at 50% 0%, #fdf6f4 0%, transparent 70%),
+    linear-gradient(180deg, var(--paper), #f7dfde 100%);
+}
+.hero__pre { font-size: 14px; color: var(--muted); }
+.hero__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--u) * 4);
+  font: 400 calc(var(--u) * 23) / 0.98 "Great Vibes", cursive;
+  color: var(--wine);
+}
+.hero__name { display: block; padding: 0 0.08em; }
+.hero__name:first-child { transform: translateX(-12%); }
+.hero__name:last-child { transform: translateX(12%); }
+.hero__amp { font-size: calc(var(--u) * 9); line-height: 1; color: var(--gold); }
+.arch { position: relative; width: calc(var(--u) * 70); aspect-ratio: 5 / 7; margin: calc(var(--u) * 6) auto 0; }
+.arch img {
+  position: absolute;
+  inset: 6.6% 9% 0;
+  width: 82%;
+  height: 93.4%;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+.hero .arch { overflow: hidden; }
+.arch__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arch__frame path { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+.hero__date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: calc(var(--u) * 7);
+  font: 300 calc(var(--u) * 8) / 1 var(--font-display);
+  font-stretch: 75%;
+  color: var(--wine);
+  font-variant-numeric: lining-nums;
+}
+.hero__date i, .pearl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ecd2d2 55%, #bd8b93);
+}
+html.js .hero__pre,
+html.js .hero__amp,
+html.js .hero__date { opacity: 0; }
+html.js .hero__name { clip-path: inset(-20% 105% -30% -10%); }
+html.js .hero .arch { clip-path: inset(100% 0 0 0); }
+
+/* ---------- приветствие ---------- */
+.greet { padding-top: calc(var(--u) * 24); text-align: center; }
+.greet .sec__title { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; font-size: calc(var(--u) * 14); }
+
+/* ---------- история ---------- */
+.thread { position: relative; margin-top: calc(var(--u) * 4); padding: calc(var(--u) * 6) 0; }
+.thread__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.thread__line circle { transition: opacity 0.4s; }
+.moment { position: relative; width: 74%; padding: calc(var(--u) * 6) 0; }
+.moment--right { margin-left: auto; text-align: right; }
+.moment__when { font: 400 calc(var(--u) * 7.4) / 1.1 "Great Vibes", cursive; color: var(--gold); }
+.moment h3 { margin: 4px 0 6px; font: 300 calc(var(--u) * 7) / 1.05 var(--font-display); font-stretch: 75%; color: var(--wine); }
+.moment p:last-child { text-wrap: pretty; }
+
+/* ---------- календарь ---------- */
+.when { background: var(--blush); }
+.when__day { text-align: center; margin-top: calc(var(--u) * -3); margin-bottom: calc(var(--u) * 7); }
+.cal {
+  padding: calc(var(--u) * 7) calc(var(--u) * 5) calc(var(--u) * 5);
+  background: var(--pearl);
+  border-radius: 200px 200px 24px 24px;
+  outline: 1px solid rgba(168, 125, 79, 0.5);
+  outline-offset: 8px;
+}
+.cal__month { font: italic 300 calc(var(--u) * 7.6) / 1 var(--font-display); font-stretch: 75%; color: var(--wine); margin-bottom: calc(var(--u) * 5); padding-top: calc(var(--u) * 5); }
+.cal__day { font-size: 15px; }
+.cal__day.is-wedding { color: var(--wine); font-weight: 600; }
+.heart { position: absolute; inset: -14% -18%; width: 136%; height: 128%; overflow: visible; }
+.heart path { fill: rgba(228, 164, 170, 0.35); stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-in-out) 0.5s, fill-opacity 0.6s 1.6s; fill-opacity: 0; }
+.cal.is-in .heart path { stroke-dashoffset: 0; fill-opacity: 1; }
+
+/* ---------- отсчёт ---------- */
+.until {
+  padding: calc(var(--u) * 18) calc(var(--u) * 5);
+  text-align: center;
+  color: var(--pearl);
+  background: radial-gradient(90% 70% at 50% 0%, #7b3b49, var(--wine) 70%);
+}
+.until h2 { font: 400 calc(var(--u) * 14) / 1 "Great Vibes", cursive; margin-bottom: calc(var(--u) * 8); }
+.pearls { gap: calc(var(--u) * 2.4); }
+.pearls > div { display: grid; justify-items: center; gap: 10px; }
+.pearls [data-num] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 9%, #fdf0f0 24%, #efd6d8 52%, #dcb8bd 76%, #bd929b 100%);
+  box-shadow: inset -6px -8px 14px rgba(110, 45, 60, 0.28), 0 14px 22px rgba(0, 0, 0, 0.3);
+  font: 300 calc(var(--u) * 8.4) / 1 var(--font-display);
+  font-stretch: 72%;
+  color: var(--wine);
+}
+.pearls [data-label] { font-size: 12px; color: #f3d9da; }
+
+/* ---------- место ---------- */
+.place { text-align: center; }
+.arch--wide { width: 100%; aspect-ratio: auto; height: calc(var(--u) * 96); margin: 0 auto calc(var(--u) * 8); }
+.arch--wide img { inset: 0; width: 100%; height: 100%; border-radius: 999px 999px 22px 22px; }
+.place__name { font: italic 300 calc(var(--u) * 8.6) / 1.05 var(--font-display); font-stretch: 72%; color: var(--wine); margin-bottom: 8px; text-wrap: balance; }
+.place .map {
+  --map-bg: #f6e3e2; --map-block: #efd0d0; --map-road: #fffaf8; --map-main: #fff; --map-water: #c9d6e2; --map-park: #d7e0cc; --map-pin: #9b4657; --map-dot: #fffaf8;
+  margin: calc(var(--u) * 7) 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+/* ---------- программа ---------- */
+.plan { background: var(--pearl); }
+.times { position: relative; }
+.times::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(var(--u) * 20 - 3.5px);
+  width: 7px;
+  background: radial-gradient(circle closest-side, #fff 10%, #e2bfc2 55%, #bf919a 88%, transparent 100%) 0 0 / 7px 14px repeat-y;
+}
+.times li { display: grid; grid-template-columns: calc(var(--u) * 20) 1fr; column-gap: calc(var(--u) * 7); padding: calc(var(--u) * 4) 0; }
+.times time { font: 300 calc(var(--u) * 7.8) / 1 var(--font-display); font-stretch: 72%; color: var(--accent); text-align: right; padding-right: calc(var(--u) * 3); font-variant-numeric: lining-nums tabular-nums; }
+.times h3 { font-size: 17px; font-weight: 600; color: var(--wine); line-height: 1.3; }
+.times p { font-size: 14px; color: var(--muted); }
+
+/* ---------- дресс-код ---------- */
+.dress { text-align: center; }
+.silks { display: flex; justify-content: center; margin: calc(var(--u) * 8) 0; }
+.silk {
+  width: calc(var(--u) * 17);
+  aspect-ratio: 1;
+  margin-left: calc(var(--u) * -2.2);
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 10px 18px rgba(91, 39, 51, 0.18);
+}
+.silk:first-child { margin-left: 0; }
+.silk--1 { background: linear-gradient(140deg, #fbe4e4 0%, #efc1c4 34%, #fff0ef 48%, #e9b3b8 66%, #f6d5d6 100%); }
+.silk--2 { background: linear-gradient(140deg, #efc2c8 0%, #d8919b 34%, #f4d1d5 48%, #c97c88 66%, #e3a9b1 100%); }
+.silk--3 { background: linear-gradient(140deg, #c67c89 0%, #9b4657 34%, #cf8f9a 48%, #84374a 66%, #ab5868 100%); }
+.silk--4 { background: linear-gradient(140deg, #fbf4ec 0%, #eadccb 34%, #fffaf3 48%, #e2d0bc 66%, #f4eadd 100%); }
+.silk--5 { background: linear-gradient(140deg, #e2d1bd 0%, #c6ac91 34%, #ecdfcd 48%, #b99d81 66%, #d5c0a8 100%); }
+.dress__photo { width: calc(var(--u) * 56); margin: 0 auto; }
+.dress__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px; }
+
+/* ---------- пожелания ---------- */
+.wishes { background: var(--blush); }
+.notes { display: grid; gap: calc(var(--u) * 7); margin-top: calc(var(--u) * 4); }
+.notes li {
+  position: relative;
+  padding: calc(var(--u) * 7) calc(var(--u) * 6) calc(var(--u) * 5);
+  border: 1px solid rgba(168, 125, 79, 0.45);
+  border-radius: 24px;
+  background: var(--pearl);
+  text-align: center;
+  text-wrap: balance;
+}
+.notes li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ecd2d2 55%, #b9868f);
+  box-shadow: 0 3px 6px rgba(91, 39, 51, 0.25);
+}
+
+/* ---------- анкета и контакты ---------- */
+.card {
+  margin-top: calc(var(--u) * 8);
+  padding: calc(var(--u) * 8) calc(var(--u) * 6);
+  background: var(--pearl);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 24px 50px rgba(91, 39, 51, 0.1);
+}
+.card .btn { width: 100%; }
+.rsvp__done { text-align: center; }
+.rsvp__big { font: 400 calc(var(--u) * 13) / 1.2 "Great Vibes", cursive; color: var(--wine); }
+.contacts { text-align: center; }
+.contacts__row { display: flex; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
+.contacts__row .btn { min-width: 140px; color: var(--wine); }
+
+/* ---------- подвал ---------- */
+.foot { background: linear-gradient(180deg, var(--blush), #eec9c8); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); }
+.foot__sign { font: 400 calc(var(--u) * 20) / 1 "Great Vibes", cursive; color: var(--wine); }
+.foot .foot__note { color: #6e3e47; }
+.foot__names { margin-top: 10px; font: italic 300 calc(var(--u) * 6.4) / 1.2 var(--font-display); font-stretch: 75%; }
+
+@media (min-width: 640px) {
+  body { background: radial-gradient(60% 70% at 15% 20%, #f7dfde, transparent), radial-gradient(60% 70% at 85% 80%, #dfb4b8, transparent), #ecd0cf; background-attachment: fixed; }
+}

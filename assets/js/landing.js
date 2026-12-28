@@ -182,4 +182,29 @@
       }).observe(section);
     });
   }
+
+  /* Ссылки из демо-приглашений: ?maket=3 выбирает макет в заявке и ведёт к форме, ?to=variants ведёт к вариантам.
+     Якорь из адреса убирает boot.js, поэтому цель передаётся параметром. После перехода адрес чистим:
+     обновление страницы снова начнётся сверху. */
+  var params = new URLSearchParams(location.search);
+  var picked = params.get("maket");
+  if (!/^[1-9]$/.test(picked || "")) picked = null;
+  if (picked || params.get("to") === "variants") {
+    var goal = document.getElementById(picked ? "order" : "variants");
+    var select = document.getElementById("order-maket");
+    if (picked && select) select.value = picked;
+    try { history.replaceState(null, "", location.pathname); } catch (e) { /* адрес не меняем */ }
+    var touched = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) {
+      window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+    });
+    var go = function () {
+      if (goal && !touched) goal.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    window.addEventListener("load", function () {
+      /* дважды: карусель и тарифы дорисовываются после загрузки и сдвигают страницу */
+      setTimeout(go, 200);
+      setTimeout(go, 1200);
+    });
+  }
 })();

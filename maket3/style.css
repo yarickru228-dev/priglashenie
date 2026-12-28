@@ -1,0 +1,139 @@
+/* Макет 3 «Танец цветов»: акварельный сад на плотной бумаге. */
+:root {
+  --paper: #fbf9f4;
+  --ink: #3b2237;
+  --accent: #a83b50;
+  --muted: #6d5868;
+  --line: rgba(59, 34, 55, 0.18);
+  --field: #fffefb;
+  --field-ink: #3b2237;
+  --btn-bg: #a83b50;
+  --btn-ink: #fffdfb;
+  --radius: 16px;
+  --font-display: "Yeseva One", serif;
+  --font-body: "Alice", Georgia, serif;
+}
+body { font-size: 17px; }
+.sec__title { text-align: center; color: var(--ink); font-size: calc(var(--u) * 9.6); line-height: 1.12; }
+.lead { text-align: center; max-width: 30ch; margin: 0 auto; }
+
+canvas[data-paint] { width: 100%; height: 100%; }
+html.js canvas[data-paint] { clip-path: circle(0% at 50% 50%); transition: clip-path 1.6s var(--ease-out); }
+html.js canvas[data-paint].is-painted { clip-path: circle(80% at 50% 50%); }
+
+/* У заглавных в Marck Script большой правый отступ, прижимаем. */
+.cap { font-weight: 400; margin-right: -0.1em; }
+.cap--s { margin-right: -0.05em; }
+
+/* ---------- обложка ---------- */
+.cover { background: var(--paper); }
+.cover__petals { pointer-events: none; }
+.cover__text {
+  position: absolute;
+  inset: 0 0 8svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.cover__pre { font-size: 15px; color: var(--muted); }
+.cover__names { display: grid; justify-items: center; margin: 4px 0 8px; font: 400 calc(var(--u) * 19) / 1.02 "Marck Script", cursive; }
+.cover__names span { display: block; padding: 0 0.1em; }
+.cover__and { font-size: 0.42em; color: var(--accent); }
+.cover__date { font: 400 calc(var(--u) * 4.8) / 1.2 "Yeseva One", serif; }
+.cover__bottom { position: absolute; left: 0; right: 0; bottom: calc(13svh + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; }
+
+/* ---------- первый экран ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 580px; overflow: hidden; display: grid; place-items: center; text-align: center; }
+.hero__garden, .hero__petals { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__petals { pointer-events: none; }
+.hero__text { position: relative; z-index: 1; padding: 0 20px; }
+.hero__pre { font-size: 16px; color: var(--muted); }
+.hero__names { display: grid; justify-items: center; margin: 8px 0 14px; font: 400 calc(var(--u) * 22) / 1 "Marck Script", cursive; }
+.hero__names span { display: block; padding: 0 0.1em; }
+.hero__and { font-size: 0.4em; color: var(--accent); }
+.hero__date { font: 400 calc(var(--u) * 7.6) / 1.2 var(--font-display); }
+.hero__date small { display: block; font-size: 0.55em; color: var(--muted); }
+html.js .hero__pre, html.js .hero__names span, html.js .hero__date { opacity: 0; }
+
+/* ---------- приветствие ---------- */
+.greet { text-align: center; padding-top: calc(var(--u) * 12); }
+.sprig { width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin: 0 auto calc(var(--u) * 4); }
+
+/* ---------- сезоны ---------- */
+.story { padding-top: 0; }
+.seasons { display: grid; gap: calc(var(--u) * 11); }
+.seasons li { display: grid; grid-template-columns: calc(var(--u) * 27) 1fr; column-gap: calc(var(--u) * 5); align-items: center; }
+.seasons li:nth-child(even) { grid-template-columns: 1fr calc(var(--u) * 27); text-align: right; }
+.seasons__flower { grid-row: span 2; width: calc(var(--u) * 27); height: calc(var(--u) * 27); }
+.seasons li:nth-child(even) .seasons__flower { grid-column: 2; grid-row: 1 / span 2; }
+.seasons li:nth-child(even) p { grid-column: 1; }
+.seasons__when { font: 400 calc(var(--u) * 7.6) / 1.1 "Marck Script", cursive; color: var(--accent); align-self: end; }
+.seasons li p:last-child { align-self: start; font-size: 16px; }
+
+/* ---------- календарь ---------- */
+.when { padding-top: calc(var(--u) * 8); }
+.garland { height: calc(var(--u) * 22); margin: 0 calc(var(--u) * -3) calc(var(--u) * 2); }
+.cal__month { font: 400 calc(var(--u) * 9) / 1 "Marck Script", cursive; color: var(--accent); margin-bottom: calc(var(--u) * 6); }
+.cal__day { font-size: 16px; }
+.cal__day.is-weekend { color: #a83b50; }
+.cal__day.is-wedding { font: 400 20px/1 var(--font-display); }
+.day-ring { position: absolute; left: -26%; top: -24%; width: 152%; height: 148%; max-width: none; opacity: 0; transition: opacity 0.8s; }
+.day-ring.is-painted { opacity: 1; }
+.when__day { margin-top: calc(var(--u) * 7); text-align: center; color: var(--muted); }
+
+/* ---------- отсчёт ---------- */
+.until { padding-top: 0; }
+.blots > div { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.blots canvas { position: absolute; inset: -14%; width: 128%; height: 128%; max-width: none; }
+.blots [data-num] { position: relative; font: 400 calc(var(--u) * 9) / 1.05 var(--font-display); }
+.blots [data-label] { position: relative; font-size: 12px; }
+
+/* ---------- место ---------- */
+.place { text-align: center; }
+.place__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.place .lead { margin-top: calc(var(--u) * 5); }
+.place .map {
+  --map-bg: #f4eee2; --map-block: #ebe2d0; --map-road: #fffdf8; --map-main: #fff; --map-water: #b7cdea; --map-park: #cddfc4; --map-pin: #a83b50; --map-dot: #fff;
+  margin: calc(var(--u) * 7) 0;
+}
+
+/* ---------- программа ---------- */
+.plan__box { position: relative; }
+.day__vine { position: absolute; left: 0; top: 0; width: 56px; height: 100%; }
+.day { display: grid; gap: calc(var(--u) * 9); }
+.day li { padding-left: 72px; }
+.day time { display: block; font: 400 calc(var(--u) * 7.2) / 1.2 var(--font-display); color: var(--accent); }
+.day h3 { font-size: 18px; font-weight: 400; margin: 2px 0; }
+.day p { font-size: 15px; color: var(--muted); }
+
+/* ---------- дресс-код ---------- */
+.paints { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 2) calc(var(--u) * 4); margin-top: calc(var(--u) * 8); }
+.paints li { width: calc(var(--u) * 24); text-align: center; font: 400 calc(var(--u) * 5.6) / 1.1 "Marck Script", cursive; }
+.paints canvas { aspect-ratio: 1; height: auto; }
+
+/* ---------- просьбы ---------- */
+.asks { display: grid; gap: calc(var(--u) * 5); }
+.asks li { padding: calc(var(--u) * 5) calc(var(--u) * 6); text-align: center; border-radius: 40px 28px 44px 30px / 30px 44px 28px 40px; background: #fff; box-shadow: 0 16px 30px rgba(59, 34, 55, 0.07); }
+.asks li:nth-child(2) { border-radius: 30px 46px 28px 42px / 44px 30px 40px 28px; }
+.wishes__photo { width: 74%; margin: calc(var(--u) * 10) auto 0; }
+.wishes__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+
+/* ---------- анкета ---------- */
+.sheet { margin-top: calc(var(--u) * 9); padding: calc(var(--u) * 8) calc(var(--u) * 6); background: #fff; border-radius: 28px; box-shadow: 0 24px 50px rgba(59, 34, 55, 0.09); }
+.sheet .btn { width: 100%; }
+.rsvp__done { text-align: center; }
+.rsvp__big { font: 400 calc(var(--u) * 14) / 1.2 "Marck Script", cursive; color: var(--accent); }
+
+/* ---------- контакты и подвал ---------- */
+.contacts { text-align: center; }
+.contacts .sec__title { font-size: calc(var(--u) * 8); }
+.contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
+.contacts__row .btn { color: var(--ink); }
+.foot { padding-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 15 + env(safe-area-inset-bottom, 0px)); }
+.foot__paint { height: calc(var(--u) * 24); margin-bottom: calc(var(--u) * 5); }
+.foot__sign { font: 400 calc(var(--u) * 12) / 1.1 "Marck Script", cursive; color: var(--accent); }
+.foot__names { margin-top: 8px; font-family: var(--font-display); }

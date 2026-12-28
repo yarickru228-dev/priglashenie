@@ -1,0 +1,144 @@
+/* Макет 7 «Завораживающие блёстки»: ночь, золото, живые искры. */
+:root {
+  --paper: #07080c;
+  --ink: #ece4d3;
+  --accent: #e3c27e;
+  --muted: #a59d8d;
+  --line: rgba(227, 194, 126, 0.24);
+  --field: rgba(255, 255, 255, 0.04);
+  --field-ink: #f4ecdb;
+  --btn-bg: #e3c27e;
+  --btn-ink: #1a1408;
+  --radius: 4px;
+  --font-display: "Prata", serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --gold: #e8cc8d;
+}
+html { color-scheme: dark; }
+body { font-weight: 300; }
+.invite { background: var(--paper); }
+.sec { text-align: center; }
+.sec__title { color: var(--gold); font-size: calc(var(--u) * 8.4); line-height: 1.18; }
+.sec p { max-width: 32ch; margin-left: auto; margin-right: auto; }
+.btn { border-radius: 2px; font-weight: 500; }
+.btn--line { color: var(--gold); }
+
+/* ---------- обложка ---------- */
+.cover { background: #07080c; }
+.glitter { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover__text { position: absolute; left: 0; right: 0; bottom: calc(19svh + env(safe-area-inset-bottom, 0px)); text-align: center; pointer-events: none; }
+.cover__names { font: 400 calc(var(--u) * 10.5) / 1.3 "Great Vibes", cursive; color: var(--gold); }
+.cover__names span { font-size: 0.65em; }
+.cover__date { margin-top: 4px; font-size: 13px; letter-spacing: 0.24em; color: var(--muted); }
+.cover__open { position: absolute; left: 50%; bottom: calc(7svh + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); white-space: nowrap; }
+.cover__open:active { transform: translateX(-50%) scale(0.97); }
+.no-gl .cover { background: url(../assets/invite/photos/m7-night.webp) center / cover; }
+
+/* ---------- первый экран ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; text-align: center; }
+.hero__night { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 8, 12, 0.6), rgba(7, 8, 12, 0.45) 36%, rgba(7, 8, 12, 0) 56%, rgba(7, 8, 12, 0) 72%, #07080c); pointer-events: none; }
+.hero .glitter { z-index: 1; pointer-events: none; }
+.hero__text { position: relative; z-index: 2; padding-top: calc(9svh + env(safe-area-inset-top, 0px)); }
+.hero__pre { font-size: 14px; letter-spacing: 0.04em; color: #e8e1d2; }
+.hero__names { display: flex; flex-direction: column; margin-top: 10px; font: 400 calc(var(--u) * 17) / 1.1 "Great Vibes", cursive; color: var(--gold); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+.hero__names em { font-style: normal; font-size: 0.55em; line-height: 0.9; }
+.hero__date { margin-top: 14px; font: 400 18px/1 var(--font-display); letter-spacing: 0.18em; color: #f4ecdb; }
+html.js .hero__text > *, html.js .hero__names > * { opacity: 0; }
+html.js .hero__text > .hero__names { opacity: 1; }
+
+/* ---------- созвездие ---------- */
+.sky { position: relative; margin-top: calc(var(--u) * 6); }
+.sky__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sky__lines path { fill: none; stroke: var(--gold); stroke-width: 1; opacity: 0.7; }
+html.js .sky__lines path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sky__lines circle { fill: var(--gold); opacity: 0.75; }
+.sky ol { display: grid; gap: calc(var(--u) * 16); }
+.star { position: relative; width: 70%; padding-left: 30px; text-align: left; }
+.star--right { justify-self: end; padding: 0 30px 0 0; text-align: right; }
+.star i { position: absolute; z-index: 1; left: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff8e4 0 25%, var(--gold) 45%, rgba(232, 204, 141, 0) 72%); box-shadow: 0 0 14px 4px rgba(232, 204, 141, 0.28); }
+.star--right i { left: auto; right: 0; }
+.star__year { font: 400 calc(var(--u) * 8) / 1.1 var(--font-display); color: var(--gold); margin-bottom: 4px; }
+.sec .star p { margin-left: 0; margin-right: 0; font-size: 15px; }
+
+/* ---------- дата ---------- */
+.cal__month { font: 400 calc(var(--u) * 6.6) / 1 var(--font-display); color: var(--gold); margin-bottom: calc(var(--u) * 6); }
+.cal__day { font-size: 15px; }
+.cal__day.is-weekend { color: #c9b07c; }
+.cal__day.is-wedding { color: #191207; font-weight: 700; }
+.spark { position: absolute; left: -22%; top: -22%; width: 144%; height: 144%; max-width: none; fill: var(--gold); animation: spark 3.2s var(--ease-in-out) infinite; }
+.cal__day.is-wedding::before { content: ""; position: absolute; inset: 16%; border-radius: 50%; background: var(--gold); }
+@keyframes spark { 0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.55; } 50% { transform: scale(1.08) rotate(12deg); opacity: 0.95; } }
+.when__day { margin-top: calc(var(--u) * 7); color: var(--muted); }
+
+/* ---------- кольца отсчёта ---------- */
+.until { padding-top: 0; }
+.rings { gap: 8px; }
+.ring { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: rgba(227, 194, 126, 0.18); stroke-width: 1.5; }
+.ring .ring__arc { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s var(--ease-out); }
+.ring [data-num] { font: 400 calc(var(--u) * 6.4) / 1 var(--font-display); color: #f4ecdb; }
+.rings [data-label] { margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+/* ---------- место ---------- */
+.place__photo { position: relative; margin: 0 auto calc(var(--u) * 8); width: 86%; padding: 9px; border: 1px solid var(--line); border-radius: 200px 200px 2px 2px; }
+.place__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 190px 190px 0 0; }
+.place .map {
+  --map-bg: #111319; --map-block: #191c25; --map-road: #2a2e3a; --map-main: #5b5137; --map-water: #1c2a45; --map-park: #16231c; --map-pin: #e3c27e; --map-dot: #07080c;
+  margin: calc(var(--u) * 7) 0;
+  border: 1px solid var(--line);
+}
+
+/* ---------- программа ---------- */
+.path { position: relative; text-align: left; margin-top: calc(var(--u) * 4); }
+.path::before { content: ""; position: absolute; left: 76px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent); opacity: 0.6; }
+.path li { position: relative; display: grid; grid-template-columns: 58px 1fr; column-gap: 40px; padding: 14px 0; }
+.path li::after { content: ""; position: absolute; left: 72px; top: 23px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--paper), 0 0 12px 3px rgba(227, 194, 126, 0.5); }
+.path time { font: 400 18px/1.5 var(--font-display); color: var(--gold); }
+.sec .path p { margin: 0; font-size: 14px; color: var(--muted); }
+.path b { display: block; font-weight: 500; font-size: 17px; color: var(--ink); margin-bottom: 2px; }
+
+/* ---------- дресс-код ---------- */
+.metals { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 8); }
+.metal { display: grid; justify-items: center; gap: 8px; width: calc(var(--u) * 14.4); font-size: 12px; color: var(--muted); }
+.metal::before { content: ""; width: calc(var(--u) * 13); height: calc(var(--u) * 13); border-radius: 50%; background: var(--m); box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.3), inset 0 -8px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line); }
+.metal--night { --m: conic-gradient(from 30deg, #121a33, #2f416f, #121a33, #25345c, #121a33); }
+.metal--plum { --m: conic-gradient(from 30deg, #361a35, #6b3466, #361a35, #572a53, #361a35); }
+.metal--emerald { --m: conic-gradient(from 30deg, #0d3a30, #1f7460, #0d3a30, #175a4a, #0d3a30); }
+.metal--champagne { --m: conic-gradient(from 30deg, #cdbb97, #f6ecd4, #cdbb97, #e8dbbd, #cdbb97); }
+.metal--gold { --m: conic-gradient(from 30deg, #9a7632, #f3d68f, #9a7632, #d8b368, #9a7632); }
+
+/* ---------- пожелания ---------- */
+.cards { display: grid; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 4); }
+.cards li { position: relative; padding: calc(var(--u) * 7) calc(var(--u) * 6); border: 1px solid var(--line); background: rgba(227, 194, 126, 0.04); }
+.cards li::before { content: ""; position: absolute; left: 50%; top: -11px; width: 22px; height: 22px; margin-left: -11px; background: var(--gold); clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); }
+
+/* ---------- анкета ---------- */
+.rsvp { margin-top: calc(var(--u) * 8); }
+.sheet .btn, .rsvp .btn { width: 100%; }
+.rsvp__done { margin-top: calc(var(--u) * 8); }
+.rsvp__big { font: 400 calc(var(--u) * 14) / 1.3 "Great Vibes", cursive; color: var(--gold); }
+.field input:focus { border-color: var(--gold); }
+
+.contacts { padding-top: 0; }
+.contacts__row { display: flex; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
+.contacts__row .btn { min-width: 140px; }
+
+.foot {
+  padding-top: calc(var(--u) * 20);
+  padding-bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(1px 1px at 12% 20%, #fff 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 12%, #f8e7bd 50%, transparent 60%),
+    radial-gradient(1px 1px at 34% 8%, #fff 50%, transparent 60%),
+    radial-gradient(1px 1px at 62% 34%, #fff 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 22% 46%, #f8e7bd 50%, transparent 60%),
+    radial-gradient(1px 1px at 90% 44%, #fff 50%, transparent 60%),
+    radial-gradient(1px 1px at 8% 70%, #fff 50%, transparent 60%),
+    radial-gradient(1px 1px at 70% 76%, #fff 50%, transparent 60%),
+    linear-gradient(180deg, #07080c, #111627);
+}
+.foot__sign { font: 400 calc(var(--u) * 12) / 1.3 "Great Vibes", cursive; color: var(--gold); text-wrap: balance; }
+.foot__names { margin-top: 6px; font-family: var(--font-display); }
+.foot .foot__note { color: var(--muted); }

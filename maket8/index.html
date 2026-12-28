@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru" data-date="+210" data-time="16:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#161210">
+  <title>Алиса и Марк. Свадебный номер (демо)</title>
+  <link rel="preload" href="../assets/invite/fonts/NotoSerifDisplay-n100-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/invite/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/invite/boot.js"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/lib/SplitText.min.js" defer></script>
+  <script src="scene.js" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка журнала">
+    <img class="cover__photo" src="../assets/invite/photos/m8-1.webp" alt="Алиса и Марк на обложке" width="1080" height="1620">
+    <div class="cover__mast">
+      <svg class="mast" viewBox="0 0 1000 236" role="img" aria-label="Страницы любви"><text x="0" y="218" textLength="1000" lengthAdjust="spacingAndGlyphs">СТРАНИЦЫ</text></svg>
+      <p class="cover__love" aria-hidden="true">любви</p>
+      <p class="cover__issue"><span>Свадебный номер</span><span data-fill="dot">31.07.2027</span></p>
+    </div>
+    <ul class="cover__lines">
+      <li class="cover__big">Алиса и Марк<span>говорят «да»</span></li>
+      <li>Интервью: кто написал первым</li>
+      <li>Стиль номера: сливки и графит</li>
+      <li>Купон гостя внутри</li>
+    </ul>
+    <div class="cover__foot">
+      <div class="barcode" aria-hidden="true"><i></i><span>4 607027 310727</span></div>
+      <button class="btn cover__open" type="button">Открыть номер</button>
+    </div>
+    <div class="cover__shade" aria-hidden="true"></div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <figure class="hero__photo">
+        <img src="../assets/invite/photos/m8-6.webp" alt="Алиса и Марк в вечернем солнце" width="1080" height="1620">
+      </figure>
+      <div class="hero__head">
+        <h1 class="hero__names">Алиса <em>и</em> Марк</h1>
+        <p class="hero__deck">женятся <span data-fill="long">31 июля 2027</span> в Нижнем Новгороде и зовут вас на праздник</p>
+      </div>
+      <p class="folio" aria-hidden="true">3</p>
+    </header>
+
+    <nav class="sec toc" aria-labelledby="toc-title">
+      <h2 class="headline" id="toc-title" data-reveal>В номере</h2>
+      <ol>
+        <li data-reveal><a href="#letter"><span>Главная новость</span><b>4</b></a></li>
+        <li data-reveal><a href="#interview"><span>Интервью</span><b>6</b></a></li>
+        <li data-reveal><a href="#photos"><span>Фотосессия</span><b>10</b></a></li>
+        <li data-reveal><a href="#date"><span>Дата номера</span><b>16</b></a></li>
+        <li data-reveal><a href="#place"><span>Место действия</span><b>18</b></a></li>
+        <li data-reveal><a href="#program"><span>Хроника вечера</span><b>20</b></a></li>
+        <li data-reveal><a href="#style"><span>Стиль номера</span><b>22</b></a></li>
+        <li data-reveal><a href="#coupon"><span>Купон гостя</span><b>24</b></a></li>
+      </ol>
+    </nav>
+
+    <section class="sec letter" id="letter" aria-labelledby="letter-title">
+      <h2 class="headline" id="letter-title" data-reveal>Главная новость</h2>
+      <p class="dropcap" data-reveal>Мы долго придумывали, как рассказать вам о свадьбе, и решили выпустить свой журнал. Тираж небольшой: только для своих. Полистайте, отметьте дату в календаре и приходите праздновать вместе с нами.</p>
+      <p class="letter__sign" data-reveal>Алиса и Марк</p>
+      <p class="folio" aria-hidden="true">4</p>
+    </section>
+
+    <section class="sec interview" id="interview" aria-labelledby="interview-title">
+      <h2 class="headline" id="interview-title" data-reveal>Кто написал первым?</h2>
+      <dl class="qa">
+        <div data-reveal>
+          <dt>Как вы познакомились?</dt>
+          <dd><b>Алиса.</b> На рабочем проекте. В половине первого ночи я написала Марку про ошибку в таблице.</dd>
+          <dd><b>Марк.</b> Ошибку исправили за пять минут. Переписываемся до сих пор.</dd>
+        </div>
+      </dl>
+      <p class="pull" data-words>Переписываемся до сих пор</p>
+      <dl class="qa">
+        <div data-reveal>
+          <dt>Как было предложение?</dt>
+          <dd><b>Марк.</b> На крыше. Речь репетировал неделю и всё равно забыл слова.</dd>
+          <dd><b>Алиса.</b> Зато кольцо не забыл.</dd>
+        </div>
+        <div data-reveal>
+          <dt>Чего ждать гостям?</dt>
+          <dd><b>Алиса.</b> Танцев. Очень много танцев.</dd>
+          <dd><b>Марк.</b> И хорошей еды: меню я проверял лично. Три раза.</dd>
+        </div>
+      </dl>
+      <p class="folio" aria-hidden="true">6</p>
+    </section>
+
+    <section class="flip" id="photos" aria-labelledby="flip-title">
+      <div class="flip__sticky">
+        <h2 class="headline" id="flip-title">Фотосессия</h2>
+        <div class="book">
+          <figure class="leaf">
+            <div class="leaf__front"><img src="../assets/invite/photos/m8-2.webp" alt="Алиса поднимает букет" loading="lazy" width="1080" height="1620"><figcaption>Это точно «да»</figcaption></div>
+            <div class="leaf__back"><span>11</span></div>
+          </figure>
+          <figure class="leaf">
+            <div class="leaf__front"><img src="../assets/invite/photos/m8-4.webp" alt="Алиса и Марк на пирсе" loading="lazy" width="1080" height="1620"><figcaption>У воды</figcaption></div>
+            <div class="leaf__back"><span>13</span></div>
+          </figure>
+          <figure class="leaf">
+            <div class="leaf__front"><img src="../assets/invite/photos/m8-3.webp" alt="Объятия на закате" loading="lazy" width="1080" height="1620"><figcaption>Тихая минута</figcaption></div>
+            <div class="leaf__back"><span>15</span></div>
+          </figure>
+          <figure class="leaf">
+            <div class="leaf__front"><img src="../assets/invite/photos/m8-5.webp" alt="На деревянной лестнице" loading="lazy" width="1080" height="1620"><figcaption>Лестница в сад</figcaption></div>
+          </figure>
+        </div>
+        <p class="flip__hint">Листайте дальше, страницы перевернутся</p>
+      </div>
+    </section>
+
+    <section class="sec date" id="date" aria-labelledby="date-title">
+      <h2 class="headline" id="date-title" data-reveal>Дата номера</h2>
+      <p class="date__big" data-reveal><span data-fill="day">31</span><em data-fill="month">июля</em></p>
+      <p class="date__day" data-reveal><span data-fill="weekday">суббота</span>, гостей ждём к <span data-fill="time">16:00</span></p>
+      <div class="cal" data-calendar data-reveal></div>
+      <div class="count mag-count" data-countdown data-reveal>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+      <p class="folio" aria-hidden="true">16</p>
+    </section>
+
+    <section class="place" id="place" aria-labelledby="place-title">
+      <figure class="place__cover">
+        <img src="../assets/invite/photos/m8-venue.webp" alt="Терраса на крыше с гирляндами и накрытыми столами" loading="lazy" width="1080" height="1920">
+        <figcaption>
+          <h2 class="headline" id="place-title">Журнальный дом</h2>
+          <p>Терраса на крыше, вид на реку</p>
+        </figcaption>
+      </figure>
+      <div class="sec">
+        <p data-reveal>Нижний Новгород, Издательский переулок, 5. Вход со двора, на лифте до последнего этажа.</p>
+        <canvas class="map" role="img" aria-label="Схема проезда" data-reveal data-seed="12"></canvas>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет место в Яндекс Картах.">Открыть в Яндекс Картах</button>
+        <p class="folio" aria-hidden="true">18</p>
+      </div>
+    </section>
+
+    <section class="sec program" id="program" aria-labelledby="program-title">
+      <h2 class="headline" id="program-title" data-reveal>Хроника вечера</h2>
+      <ol class="chrono">
+        <li data-reveal><time>16:00</time><div><h3>Сбор гостей</h3><p>Лимонад, игристое и вид на реку.</p></div></li>
+        <li data-reveal><time>17:00</time><div><h3>Церемония</h3><p>Под зонтами на крыше.</p></div></li>
+        <li data-reveal><time>18:00</time><div><h3>Ужин</h3><p>Тосты по очереди, без длинных речей.</p></div></li>
+        <li data-reveal><time>20:30</time><div><h3>Первый танец</h3><p>Потом присоединяйтесь.</p></div></li>
+        <li data-reveal><time>21:00</time><div><h3>Дискотека</h3><p>Заявки на песни пишите в купоне.</p></div></li>
+        <li data-reveal><time>23:00</time><div><h3>Общий кадр</h3><p>Фото всех вместе и такси.</p></div></li>
+      </ol>
+      <p class="folio" aria-hidden="true">20</p>
+    </section>
+
+    <section class="sec style" id="style" aria-labelledby="style-title">
+      <h2 class="headline" id="style-title" data-reveal>Стиль номера</h2>
+      <p data-reveal>Светлые спокойные тона и один тёмный акцент. Белое платье оставим невесте.</p>
+      <ul class="picks">
+        <li class="pick pick--cream" data-reveal><span>Сливки</span></li>
+        <li class="pick pick--sand" data-reveal><span>Песок</span></li>
+        <li class="pick pick--mist" data-reveal><span>Дымка</span></li>
+        <li class="pick pick--graphite" data-reveal><span>Графит</span></li>
+      </ul>
+      <p class="folio" aria-hidden="true">22</p>
+    </section>
+
+    <section class="sec requests" aria-labelledby="requests-title">
+      <h2 class="headline" id="requests-title" data-reveal>Редакция просит</h2>
+      <ul class="asks">
+        <li data-reveal>Вместо букета принесите книгу с подписью: соберём домашнюю библиотеку.</li>
+        <li data-reveal>Конверт поможет нашему медовому месяцу.</li>
+        <li data-reveal>Возьмите удобную обувь для танцпола.</li>
+      </ul>
+    </section>
+
+    <section class="sec coupon-sec" id="coupon" aria-labelledby="coupon-title">
+      <div class="coupon" data-reveal>
+        <svg class="coupon__cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8.6 8.6 21 18M8.6 15.4 21 6"/></svg>
+        <h2 class="headline" id="coupon-title">Купон гостя</h2>
+        <p>Заполните и отправьте до <span data-fill="deadline">1 июля</span>.</p>
+        <form class="rsvp" data-rsvp novalidate>
+          <div class="field">
+            <label for="name">Имя и фамилия</label>
+            <input id="name" name="name" autocomplete="name">
+          </div>
+          <fieldset>
+            <legend>Ваш ответ</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="going" value="yes"> Оформляю, приду</label>
+              <label class="choice"><input type="radio" name="going" value="plus"> Приду с парой</label>
+              <label class="choice"><input type="radio" name="going" value="no"> Не смогу в этот раз</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="song">Под какую песню вы точно выйдете танцевать?</label>
+            <input id="song" name="song">
+          </div>
+          <p class="rsvp__error" role="alert"></p>
+          <button class="btn" type="submit">Отправить купон</button>
+        </form>
+        <div class="rsvp__done" tabindex="-1" hidden>
+          <p class="rsvp__big">Принято в печать</p>
+          <p>Это демонстрационное приглашение, поэтому купон никуда не отправился.</p>
+        </div>
+      </div>
+      <p class="folio" aria-hidden="true">24</p>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="headline" id="contacts-title" data-reveal>Редакция</h2>
+      <p data-reveal>Выпускающий редактор Катя, подруга невесты, ответит на вопросы о месте, подарках и тайминге.</p>
+      <div class="contacts__row" data-reveal>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Кати.">Позвонить Кате</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="sec foot">
+      <p class="foot__sign" data-reveal>До встречи на&nbsp;празднике</p>
+      <p class="foot__names" data-reveal>Алиса и Марк</p>
+      <div class="barcode barcode--light" aria-hidden="true"><i></i><span>4 607027 310727</span></div>
+      <div class="foot__links">
+        <a class="btn" href="../?maket=8#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+    </footer>
+  </main>
+</body>
+</html>
