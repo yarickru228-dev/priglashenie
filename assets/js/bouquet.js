@@ -12,7 +12,6 @@
   var items = Array.prototype.slice.call(root.querySelectorAll(".bq")).sort(function (a, b) {
     return Number(a.getAttribute("data-i")) - Number(b.getAttribute("data-i"));
   });
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Когда играть. Точка вылета (низ букета у левого края) ползёт вверх по экрану.
      Начало: бриллиант встаёт в кольцо (ring.js, верх кольца на RING_END высоты окна), а букет начинает выезжать
@@ -157,8 +156,6 @@
     var nl = sec.querySelector(".numlist");
     if (nl) new ResizeObserver(function () { place(); }).observe(nl);
   }
-  if (reduce) { finish(); root.classList.add("is-ready"); return; }
-
   maxP = progress();
   if (maxP >= 1) finish(); else render(maxP);
   root.classList.add("is-ready");

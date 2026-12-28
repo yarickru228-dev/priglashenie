@@ -10,7 +10,6 @@
   var ring = document.querySelector("[data-ring]");
   if (!ring) return;
   var gem = ring.querySelector(".ring__gem");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var TILT = 28;                  /* наклон кольца влево, градусов (как в landing.css) */
   var COS = Math.cos(TILT * Math.PI / 180), SIN = Math.sin(TILT * Math.PI / 180);
@@ -95,13 +94,6 @@
   }
 
   measure();
-  if (reduce) {
-    done = true;
-    render(1);
-    ring.classList.add("is-ready");
-    return;
-  }
-
   maxP = progress();
   render(maxP);
   ring.classList.add("is-ready");

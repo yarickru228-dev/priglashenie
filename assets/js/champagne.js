@@ -15,7 +15,6 @@
   var rig = section.querySelector(".pop__rig");
   var cork = section.querySelector(".pop__cork");
   var splash = section.querySelector(".pop__splash");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Координаты на исходном кадре 768 px в ширину */
   var IMG_W = 768;
@@ -244,14 +243,6 @@
 
   /* ---------- старт ---------- */
   measure();
-  if (reduce) {
-    section.classList.add("is-static");
-    measure();
-    done = true;
-    show(1);
-    section.classList.add("is-ready");
-    return;
-  }
   maxA = Math.min(progress() / END, 1);
   show(maxA);
   section.classList.add("is-ready");

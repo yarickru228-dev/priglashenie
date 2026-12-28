@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { IPhoneFrame } from "@/components/ui/iphone-frame"
 import { cn } from "@/lib/utils"
-import { offsetOf, pad2, restFor, springStep, wrap } from "@/lib/motion"
+import { offsetOf, pad2, REDUCED_MOTION, restFor, springStep, wrap } from "@/lib/motion"
 
 export type PhoneSlide = {
   id: string
@@ -46,7 +46,6 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
     const stage = stageRef.current
     const root = rootRef.current
     if (!stage || !root || n === 0) return
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     const items = itemRefs.current
 
     let W = 1, H = 1, pw = 200, step = 190
@@ -95,7 +94,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
       last = now
       if (!dragging) {
-        if (reduced.matches) {
+        if (REDUCED_MOTION) {
           pos = target
           vel = 0
         } else [pos, vel] = springStep(pos, vel, target, dt)
@@ -167,13 +166,10 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       vel = flick
       kick()
     }
-    const onMotion = () => kick()
-
     stage.addEventListener("pointerdown", onDown)
     stage.addEventListener("pointermove", onMove)
     stage.addEventListener("pointerup", onUp)
     stage.addEventListener("pointercancel", onUp)
-    reduced.addEventListener("change", onMotion)
 
     const ro = new ResizeObserver(resize)
     ro.observe(stage)
@@ -196,7 +192,6 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       stage.removeEventListener("pointermove", onMove)
       stage.removeEventListener("pointerup", onUp)
       stage.removeEventListener("pointercancel", onUp)
-      reduced.removeEventListener("change", onMotion)
     }
   }, [n, bend])
 

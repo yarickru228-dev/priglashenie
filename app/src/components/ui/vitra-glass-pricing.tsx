@@ -12,6 +12,7 @@ import { domAnimation, LazyMotion, m, useSpring } from "motion/react"
 
 import { MaketScreen } from "@/components/maket-screen"
 import { IPhoneFrame } from "@/components/ui/iphone-frame"
+import { REDUCED_MOTION } from "@/lib/motion"
 import "./vitra-glass-pricing.css"
 
 export type PlanData = {
@@ -296,7 +297,7 @@ function PlanCard({
 /* ───────────── весь блок ───────────── */
 
 export function VitraPricing({ data }: { data: PricingData }) {
-  const reduce = useMedia("(prefers-reduced-motion: reduce)")
+  const reduce = REDUCED_MOTION
   const fine = useMedia("(hover: hover) and (pointer: fine)")
   const root = React.useRef<HTMLDivElement>(null)
   const row = React.useRef<HTMLDivElement>(null)

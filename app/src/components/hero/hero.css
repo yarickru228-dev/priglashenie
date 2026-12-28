@@ -215,7 +215,6 @@
 .hx-splash__outline text { fill: #2A2522; paint-order: stroke; stroke-width: 3px; vector-effect: non-scaling-stroke; }
 .hx-splash__outline .hx-splash__first { stroke: #C08D64; }
 .hx-splash__outline .hx-splash__last { stroke: #FEFDFC; }
-@media (prefers-reduced-motion: reduce) { .hx-splash { display: none; } }
 
 /* ---------- курсор ---------- */
 

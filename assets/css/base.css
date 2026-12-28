@@ -283,10 +283,3 @@ html:has(dialog[open]) { overflow: hidden; }   /* пока открыт попа
 .js .reveal--left { transform: translateX(-36px); }
 .js .reveal--right { transform: translateX(36px); }
 .js .reveal.is-in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .js .reveal, .js .reveal--left, .js .reveal--right { opacity: 1; transform: none; transition: none; }
-  .modal[open] { animation: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}

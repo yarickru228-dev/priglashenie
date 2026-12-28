@@ -114,11 +114,9 @@
    если скрипт так и не пришёл, через 3,5 секунды он появится сам */
 .js .hero__static { visibility: hidden; animation: hero-show 0s linear 3.5s forwards; }
 @keyframes hero-show { to { visibility: visible; } }
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero:has(.hero__static)::before {
-    content: ""; position: fixed; inset: 0; z-index: 150; background: #2A2522;
-    animation: hero-hide 0s linear 3.5s forwards;
-  }
+.js .hero:has(.hero__static)::before {
+  content: ""; position: fixed; inset: 0; z-index: 150; background: #2A2522;
+  animation: hero-hide 0s linear 3.5s forwards;
 }
 @keyframes hero-hide { to { visibility: hidden; } }
 
@@ -220,10 +218,6 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
   .champagne__in { grid-template-areas: "title" "scene"; grid-template-rows: auto 1fr; padding-bottom: 12px; }
   .champagne__title { grid-area: title; font-size: clamp(1.45rem, 7.2vw, 2.9rem); letter-spacing: .05em; }
   .pop { grid-area: scene; align-self: center; justify-self: center; margin-bottom: 0; width: min(100%, calc((var(--stage-h) - var(--header-h) - 200px) * 1.052)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .champagne { height: auto; }
-  .js .champagne__stage { position: relative; }
 }
 
 /* ---------- нумерованные списки: «Современный формат» и «Процесс работы» ---------- */
@@ -329,16 +323,14 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
 }
 
 /* Движение через одну: у .backdrop--drift картинка плывёт медленнее текста, у соседней стоит. Привязано к
-   прокрутке самим браузером, без скрипта; где он так не умеет и при «уменьшить движение» стоят все. «Контакты» и
+   прокрутке самим браузером; где он так не умеет, картинку двигает landing.js. «Контакты» и
    подвал стоят: у них одна картинка на двоих, и при движении на стыке был бы шов.
    Картинка выше экрана на 10% сверху и снизу, это запас на ход */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* overflow: hidden делает секцию своим окном прокрутки, и движение внутри неё стоит; clip обрезает так же */
-    .section.scene { overflow: clip; }
-    .backdrop--drift { view-timeline: --bd block; }
-    .backdrop--drift img { top: -10vh; top: -10lvh; height: 120vh; height: 120lvh; animation: bg-drift 1ms linear both; animation-timeline: --bd; }
-  }
+  /* overflow: hidden делает секцию своим окном прокрутки, и движение внутри неё стоит; clip обрезает так же */
+  .section.scene { overflow: clip; }
+  .backdrop--drift { view-timeline: --bd block; }
+  .backdrop--drift img { top: -10vh; top: -10lvh; height: 120vh; height: 120lvh; animation: bg-drift 1ms linear both; animation-timeline: --bd; }
 }
 @keyframes bg-drift { from { transform: translate3d(0, 10lvh, 0); } to { transform: translate3d(0, -10lvh, 0); } }
 /* тот же запас на ход, когда фон двигает landing.js (браузер без привязки анимации к прокрутке) */
@@ -455,7 +447,6 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
   .section--ring { padding-top: calc(var(--section-y) + 76px); }
   .ring { top: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .ring__glint { display: none; } }
 
 /* ---------- варианты дизайна ---------- */
 

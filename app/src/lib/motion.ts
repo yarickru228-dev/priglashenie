@@ -1,6 +1,9 @@
 // Движение карусели. Функции взяты из компонента 3d-curved-carousel (Blank by Craftwork):
 // петля из n слайдов, расстояние до центра, точка покоя после броска и критически затухающая пружина.
 
+/** Анимации идут всегда, даже при «уменьшить движение» в настройках (решение заказчика, декабрь 2026). */
+export const REDUCED_MOTION: boolean = false
+
 /** Wraps any index into 0..n-1. */
 export function wrap(i: number, n: number): number {
   return n > 0 ? ((i % n) + n) % n : 0

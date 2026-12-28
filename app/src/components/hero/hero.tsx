@@ -14,6 +14,8 @@ import {
   useTransform,
 } from "motion/react"
 
+import { REDUCED_MOTION } from "@/lib/motion"
+
 import { InkCursor, InkFilters, InkSplash } from "./ink"
 import { HeroLetter, type Letter } from "./letter"
 import { MaskedWord } from "./masked-word"
@@ -37,7 +39,7 @@ const LIFT = 60 // на касании круг идёт выше пальца, 
 const UI = ".hx-intro, .hx-book, .hx-pad" // над текстом, телефоном и письмом «лупа» закрывается
 
 export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
-  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)")
+  const reduced = REDUCED_MOTION
   const fine = useMediaQuery("(hover: hover) and (pointer: fine)")
   const wide = useMediaQuery("(min-width: 1024px) and (min-aspect-ratio: 5/4)")
   const touch = useMediaQuery("(hover: none) and (pointer: coarse)")

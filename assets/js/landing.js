@@ -5,7 +5,6 @@
   var header = document.querySelector(".site-header");
   var burger = document.querySelector(".burger");
   var nav = document.getElementById("site-nav");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* шапка получает фон после прокрутки */
   function onScroll() {
@@ -51,7 +50,7 @@
       });
     }
     var target = document.getElementById("order");
-    if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-order-maket], [data-order-tariff]");
@@ -72,7 +71,7 @@
     if (item.slideBox) item.slideBox.cancel();
     if (item.slideText) item.slideText.cancel();
     item.classList.toggle("is-open", open);
-    if (reduce || !item.animate) { item.open = open; return; }
+    if (!item.animate) { item.open = open; return; }
     item.open = true;                                 /* пока едет, ответ должен оставаться в разметке */
     var to = open ? item.offsetHeight
       : item.querySelector("summary").offsetHeight + item.offsetHeight - item.clientHeight;
@@ -109,7 +108,7 @@
      Firefox на Android): те же ±10% высоты экрана, что и в landing.css */
   var drifting = Array.prototype.slice.call(document.querySelectorAll(".backdrop--drift"));
   var hasTimelines = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
-  if (drifting.length && !reduce && !hasTimelines) {
+  if (drifting.length && !hasTimelines) {
     var waiting = false;
     var drift = function () {
       waiting = false;
