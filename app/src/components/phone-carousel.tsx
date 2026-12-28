@@ -164,6 +164,8 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       if (!dragging) return
       const dts = Math.max(1, e.timeStamp - lastT) / 1000
       dragDist = Math.max(dragDist, Math.abs(e.clientX - dragX))
+      // пока палец не ушёл вбок, это может быть обычная прокрутка страницы: телефоны не трогаем
+      if (dragDist < 6) return
       flick = flick * 0.6 + (-(e.clientX - lastX) / step / dts) * 0.4
       vel = flick
       lastX = e.clientX
@@ -185,10 +187,19 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       vel = flick
       kick()
     }
+    // Браузер забрал жест себе (палец повёл страницу вверх или вниз): это не тап и не бросок,
+    // телефоны возвращаются туда, где были. Иначе прокрутка мимо бокового телефона переключала макет.
+    const onCancel = () => {
+      if (!dragging) return
+      dragging = false
+      target = Math.round(dragPos)
+      vel = 0
+      kick()
+    }
     stage.addEventListener("pointerdown", onDown)
     stage.addEventListener("pointermove", onMove)
     stage.addEventListener("pointerup", onUp)
-    stage.addEventListener("pointercancel", onUp)
+    stage.addEventListener("pointercancel", onCancel)
 
     const ro = new ResizeObserver(resize)
     ro.observe(stage)
@@ -210,7 +221,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       stage.removeEventListener("pointerdown", onDown)
       stage.removeEventListener("pointermove", onMove)
       stage.removeEventListener("pointerup", onUp)
-      stage.removeEventListener("pointercancel", onUp)
+      stage.removeEventListener("pointercancel", onCancel)
     }
   }, [n, bend])
 

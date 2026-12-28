@@ -66,7 +66,7 @@ html.js .mono text { opacity: 0; }
 /* ---------- первый экран ---------- */
 .hero {
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(var(--svh) * 100);
   padding: calc(var(--u) * 14) calc(var(--u) * 6) calc(var(--u) * 8);
   text-align: center;
   background:

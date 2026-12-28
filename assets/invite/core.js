@@ -2,6 +2,9 @@
 
 const root = document.documentElement
 
+// на телефоне панель браузера прячется и меняет высоту окна: пересчёт всех прокруток на каждый такой раз дёргает страницу
+window.ScrollTrigger?.config({ ignoreMobileResize: true })
+
 export const $ = (selector, scope = document) => scope.querySelector(selector)
 export const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector))
 export const preview = root.classList.contains('preview')

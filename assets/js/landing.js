@@ -153,6 +153,16 @@
       });
     }, { rootMargin: Math.round(window.innerHeight * 2) + "px 0px" });
     pictures.forEach(function (img) { ahead.observe(img.closest(".backdrop")); });
+
+    /* Каждый фон это картинка во весь экран, прижатая к нему, то есть отдельный слой в несколько мегабайт.
+       Десять таких слоёв телефону тяжело держать, айфон начинает дёргаться и дорисовывать страницу кусками.
+       На сенсорных экранах оставляем только фоны рядом с экраном: полтора экрана вверх и вниз */
+    if (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+      var near = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { entry.target.classList.toggle("is-far", !entry.isIntersecting); });
+      }, { rootMargin: Math.round(window.innerHeight * 1.5) + "px 0px" });
+      pictures.forEach(function (img) { near.observe(img.closest(".backdrop")); });
+    }
   }
   window.addEventListener("load", function () {
     (function queue(i) {

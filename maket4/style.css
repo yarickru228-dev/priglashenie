@@ -27,7 +27,7 @@ body { background: #0c0c0c; font-weight: 300; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9svh;
+  gap: calc(var(--svh) * 9);
 }
 .cover__top { font: 400 calc(var(--u) * 8) / 1 var(--font-display); }
 .cover__hint { font-size: 14px; color: #b9b9b5; }
@@ -93,7 +93,7 @@ body { background: #0c0c0c; font-weight: 300; }
 .env:focus-visible { outline: 2px solid #f4f4f2; outline-offset: 8px; }
 
 /* ---------- первый экран ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #111; }
+.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 560px; overflow: hidden; background: #111; }
 .hero__photo { position: absolute; inset: 0; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .hero__names {
@@ -141,17 +141,17 @@ html.js .hero__date { opacity: 0; }
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: calc(var(--svh) * 100);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4svh;
+  gap: calc(var(--svh) * 4);
   overflow: hidden;
 }
 .film__title { padding: 0 calc(var(--u) * 7); font: 400 calc(var(--u) * 9) / 1.1 var(--font-display); }
 .film__track { display: flex; gap: calc(var(--u) * 6); width: max-content; padding: 0 calc(var(--u) * 7); }
 .shot { width: calc(var(--u) * 70); flex: none; }
-.shot img { width: 100%; height: min(52svh, calc(var(--u) * 92)); object-fit: cover; }
+.shot img { width: 100%; height: min(calc(var(--svh) * 52), calc(var(--u) * 92)); object-fit: cover; }
 .shot__year { margin-top: 14px; font: 400 calc(var(--u) * 9) / 1 var(--font-display); }
 .shot p:last-child { margin-top: 6px; font-size: 15px; color: #c9c9c5; }
 .film__bar { margin: 0 calc(var(--u) * 7); height: 1px; background: rgba(244, 244, 242, 0.2); }
@@ -188,7 +188,7 @@ html.js .hero__date { opacity: 0; }
 .tile .leaf .bottom { transform: rotateX(180deg); }
 
 /* ---------- место ---------- */
-.place__photo { height: 78svh; overflow: hidden; }
+.place__photo { height: calc(var(--svh) * 78); overflow: hidden; }
 .place__photo img { width: 100%; height: 115%; object-fit: cover; }
 .place__body { text-align: left; }
 .place__name { font: 400 calc(var(--u) * 14) / 1.02 var(--font-display); margin-bottom: calc(var(--u) * 5); }

@@ -22,7 +22,7 @@ body { font-size: 17px; background: #dfe9df; }
 /* ---------- обложка ---------- */
 .cover { background: var(--sky); }
 .cover__meadow { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover__text { position: absolute; left: 0; right: 0; top: calc(9svh + env(safe-area-inset-top, 0px)); text-align: center; pointer-events: none; }
+.cover__text { position: absolute; left: 0; right: 0; top: calc(calc(var(--svh) * 9) + env(safe-area-inset-top, 0px)); text-align: center; pointer-events: none; }
 .cover__pre { font-size: 16px; color: #33512f; }
 .cover__names { display: flex; flex-direction: column; align-items: center; margin-top: 6px; font: 700 calc(var(--u) * 21) / 0.9 "Caveat", cursive; color: #1f3a1c; }
 .cover__names span { font-size: 0.45em; color: var(--accent); margin: 2px 0 4px; }
@@ -35,9 +35,9 @@ html.skip-cover .flash, html:not(.js) .flash { display: none; }
 .no-gl .cover, .no-gl .hero { background: linear-gradient(180deg, rgba(207, 227, 240, 0.95) 0%, rgba(223, 233, 223, 0.7) 50%, rgba(223, 233, 223, 0) 70%), url(../assets/invite/photos/m5-meadow.webp) center bottom / cover no-repeat; }
 
 /* ---------- первый экран ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 580px; overflow: hidden; background: var(--sky); }
+.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 580px; overflow: hidden; background: var(--sky); }
 .hero .meadow { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__text { position: relative; z-index: 1; text-align: center; padding-top: calc(12svh + env(safe-area-inset-top, 0px)); }
+.hero__text { position: relative; z-index: 1; text-align: center; padding-top: calc(calc(var(--svh) * 12) + env(safe-area-inset-top, 0px)); }
 .hero__names { display: flex; flex-direction: column; align-items: center; font: 700 calc(var(--u) * 23) / 0.88 "Caveat", cursive; color: #1f3a1c; }
 .hero__names em { font-style: normal; font-size: 0.42em; color: var(--accent); margin: 4px 0; }
 .hero__date { margin-top: 16px; font-size: 19px; color: #2f4a2b; }
@@ -97,7 +97,7 @@ html:not(.js) .scribble path { stroke-dashoffset: 0; }
 .daisies [data-label] { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 /* ---------- полоса луга ---------- */
-.band { height: 48svh; overflow: hidden; }
+.band { height: calc(var(--svh) * 48); overflow: hidden; }
 .band img { width: 100%; height: 135%; object-fit: cover; }
 
 /* ---------- место ---------- */

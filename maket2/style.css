@@ -57,7 +57,7 @@ body { background: var(--mist); }
 .hero {
   position: relative;
   height: 100vh;
-  height: 100svh;
+  height: calc(var(--svh) * 100);
   min-height: 560px;
   overflow: hidden;
   display: flex;
@@ -68,7 +68,7 @@ body { background: var(--mist); }
 }
 .hero__sea { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__top, .hero__date { position: relative; }
-.hero__top { padding-top: 16svh; color: #1d2b39; }
+.hero__top { padding-top: calc(var(--svh) * 16); color: #1d2b39; }
 .hero__pre { font-size: 14px; letter-spacing: 0.08em; }
 .hero__names { display: flex; flex-direction: column; margin-top: 16px; font: 400 calc(var(--u) * 20) / 0.92 var(--font-display); }
 .hero__names em { font-style: normal; font-size: 0.3em; margin: 0.5em 0; color: var(--muted); }
@@ -126,7 +126,7 @@ html.js .hero__pre, html.js .hero__names > *, html.js .hero__date { opacity: 0; 
 
 /* ---------- место ---------- */
 .place { background: var(--pearl); }
-.place__photo { height: 62svh; overflow: hidden; }
+.place__photo { height: calc(var(--svh) * 62); overflow: hidden; }
 .place__photo img { width: 100%; height: 118%; object-fit: cover; }
 .place__body { text-align: center; }
 .place .map {

@@ -14,3 +14,27 @@ try { if (location.hash) history.replaceState(null, "", location.pathname + loca
 window.addEventListener("pageshow", function (e) {
   if (e.persisted) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 });
+
+/* Высота экрана на телефонах. Браузер внутри Telegram на айфоне прячет и показывает свои панели, меняя высоту
+   окна, а вместе с ней все svh и lvh: блоки выше вырастали на ходу, и страница отпрыгивала против прокрутки.
+   Поэтому на сенсорных экранах высоту меряем один раз и держим, пересчитываем только при повороте.
+   --svh: видимая высота с панелями, --lvh: с запасом на спрятанные панели (для фонов, чтобы не было полосы). */
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+  var root = document.documentElement;
+  var width = 0;
+  function fix() {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (!w || !h || w === width) return;
+    width = w;
+    var side = h >= w ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    root.style.setProperty("--svh", h / 100 + "px");
+    root.style.setProperty("--lvh", Math.max(h, Math.min(side, h + 140)) / 100 + "px");
+  }
+  fix();
+  window.addEventListener("resize", fix);
+  /* пока страницу не трогали, перемеряем: некоторые браузеры сообщают верную высоту не сразу */
+  window.addEventListener("load", function () {
+    if (!window.scrollY) { width = 0; fix(); }
+  });
+})();

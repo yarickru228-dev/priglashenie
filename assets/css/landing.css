@@ -1,5 +1,10 @@
 /* landing.css: главная страница. Общие компоненты лежат в base.css. */
 
+/* Высота экрана. На сенсорных телефонах boot.js ставит обе в пикселях один раз (там написано зачем),
+   поэтому всё, что зависит от высоты экрана, считаем через них, а не через svh и lvh напрямую. */
+:root { --svh: 1vh; --lvh: 1vh; }
+@supports (height: 100svh) { :root { --svh: 1svh; --lvh: 1lvh; } }
+
 /* ---------- шапка ---------- */
 
 .site-header {
@@ -130,13 +135,10 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
    Фон кадра растянут на большую, иначе под ним белая полоса. Заголовок и бутылка лежат в меньшей:
    они видны целиком в любом случае. Проигранный блок, обычная картинка, снова меньшей высоты. */
 .champagne {
-  --stage-h: max(560px, 100vh);
-  --screen-h: var(--stage-h);
-  --travel: 110vh;
+  --stage-h: max(560px, calc(var(--svh) * 100));
+  --screen-h: max(560px, calc(var(--lvh) * 100));
+  --travel: calc(var(--svh) * 110);
   position: relative; background: var(--bg);
-}
-@supports (height: 100svh) {
-  .champagne { --stage-h: max(560px, 100svh); --screen-h: max(560px, 100lvh); --travel: 110svh; }
 }
 .js .champagne { height: calc(var(--screen-h) + var(--travel)); }
 .js .champagne.is-static { height: auto; }
@@ -188,7 +190,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 }
 .champagne__title {
   grid-area: stack; align-self: start; z-index: 0;
-  margin: clamp(8px, 3svh, 32px) 0 0; text-align: center;
+  margin: clamp(8px, calc(var(--svh) * 3), 32px) 0 0; text-align: center;
   font-size: clamp(2.2rem, 5.55vw, 5.9rem); letter-spacing: .05em; line-height: 1.12;
   color: var(--dark); text-wrap: balance;
 }
@@ -293,11 +295,12 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .scene .section--soft { background: none; }
 .backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-clip-path: inset(0); clip-path: inset(0); }
 .backdrop img {
-  position: fixed; top: 0; left: 0; display: block; width: 100%; max-width: none; height: 100vh; height: 100lvh;
+  position: fixed; top: 0; left: 0; display: block; width: 100%; max-width: none; height: calc(var(--lvh) * 100);
   object-fit: cover; object-position: var(--pos, 50% 50%); opacity: var(--o, .9);
   transition: opacity .4s cubic-bezier(.23, 1, .32, 1);
 }
 .backdrop img.is-waiting { opacity: 0; }   /* картинка ещё грузится (landing.js) */
+.backdrop.is-far img { visibility: hidden; }   /* далеко от экрана: телефон не держит для неё память (landing.js) */
 .backdrop--bride { top: var(--seam-cut); --pos: 50% 40%; --o: .45; }
 #variants { --pos: 50% 100%; --o: .82; }
 #process { --pos: 20% 100%; --o: .65; }
@@ -334,11 +337,11 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
   /* overflow: hidden делает секцию своим окном прокрутки, и движение внутри неё стоит; clip обрезает так же */
   .section.scene { overflow: clip; }
   .backdrop--drift { view-timeline: --bd block; }
-  .backdrop--drift img { top: -10vh; top: -10lvh; height: 120vh; height: 120lvh; animation: bg-drift 1ms linear both; animation-timeline: --bd; }
+  .backdrop--drift img { top: calc(var(--lvh) * -10); height: calc(var(--lvh) * 120); animation: bg-drift 1ms linear both; animation-timeline: --bd; }
 }
 @keyframes bg-drift { from { transform: translate3d(0, 10lvh, 0); } to { transform: translate3d(0, -10lvh, 0); } }
 /* тот же запас на ход, когда фон двигает landing.js (браузер без привязки анимации к прокрутке) */
-.drift-js .backdrop--drift img { top: -10vh; top: -10lvh; height: 120vh; height: 120lvh; will-change: transform; }
+.drift-js .backdrop--drift img { top: calc(var(--lvh) * -10); height: calc(var(--lvh) * 120); will-change: transform; }
 
 /* «Процесс работы»: пара стоит слева, шаги идут правее в два столбца (просьба заказчика), номер над заголовком.
    Под столбцами лежит лёгкая белая дымка: пара остаётся яркой, а текст читается */
@@ -357,7 +360,7 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
 
 /* конец страницы: машина с молодожёнами за «Контактами» и подвалом (у обоих одна картинка на одном месте
    экрана, поэтому стык не виден); под формой оставлено место, чтобы машина открылась */
-#contacts { padding-bottom: 38vh; }
+#contacts { padding-bottom: calc(var(--lvh) * 38); }
 .site-footer.scene { padding: 22px 0 26px; }
 .site-footer.scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(254, 253, 252, .78); }
 
