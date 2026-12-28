@@ -198,6 +198,8 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 .champagne__word { display: inline-block; white-space: nowrap; }
 .js .champagne__ch { display: inline-block; opacity: 0; will-change: opacity, transform; }
 .js .champagne:not(.is-ready) .champagne__title { opacity: 0; }
+/* проигранный блок уже картинка: отдельные слои под буквы, бутылку и пробку телефону больше не нужны */
+.js .champagne.is-static .champagne__ch, .champagne.is-static .pop__rig, .champagne.is-static .pop__cork { will-change: auto; }
 
 /* Кадр из фото 768×730. Слои лежат в процентах кадра, поэтому всё масштабируется вместе. */
 .pop {
@@ -342,6 +344,19 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
 @keyframes bg-drift { from { transform: translate3d(0, 10lvh, 0); } to { transform: translate3d(0, -10lvh, 0); } }
 /* тот же запас на ход, когда фон двигает landing.js (браузер без привязки анимации к прокрутке) */
 .drift-js .backdrop--drift img { top: calc(var(--lvh) * -10); height: calc(var(--lvh) * 120); will-change: transform; }
+/* На айфоне движение фона обновляется реже прокрутки, и картинка прыгает на 10–20 px. Там фон стоит */
+.is-ios .backdrop--drift img, .scroll-inner .backdrop--drift img { top: 0; height: calc(var(--lvh) * 100); animation: none; }
+
+/* Пробный режим (?scroll=inner, boot.js): окно стоит, прокручивается body */
+html.scroll-inner { height: 100%; overflow: hidden; }
+html.scroll-inner body { height: 100%; overflow: hidden auto; overscroll-behavior-y: contain; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+html.scroll-inner:has(dialog[open]) body { overflow: hidden; }
+/* Фон прилипает (sticky), а не прижат к окну: внутри прокручиваемого блока айфон рисует такой ровнее.
+   overflow: hidden у секции сделал бы её своим окном прокрутки, и прилипание внутри неё не работало бы */
+html.scroll-inner .section:not(.section--ring) { overflow: clip; }
+html.scroll-inner .backdrop img, html.scroll-inner #prices.is-glass > .backdrop--second img { position: sticky; }
+/* подвал ниже экрана: прилипать нечему, показываем низ картинки, как в обычном режиме */
+html.scroll-inner .site-footer .backdrop img { position: absolute; top: auto; bottom: 0; }
 
 /* «Процесс работы»: пара стоит слева, шаги идут правее в два столбца (просьба заказчика), номер над заголовком.
    Под столбцами лежит лёгкая белая дымка: пара остаётся яркой, а текст читается */

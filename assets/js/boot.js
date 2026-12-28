@@ -2,6 +2,16 @@
    чтобы анимации появления не мигали, а без JS весь текст оставался видимым. */
 document.documentElement.classList.add("js");
 
+/* Айфон и айпад, любой браузер на них (-webkit-touch-callout есть только там). Для CSS и скриптов */
+if (window.CSS && CSS.supports && CSS.supports("-webkit-touch-callout", "none")) document.documentElement.classList.add("is-ios");
+
+/* Пробный режим, только по ссылке с ?scroll=inner на телефоне: прокручивается не окно, а body.
+   Встроенный браузер Telegram на айфоне прячет и показывает свои панели, когда прокручивается окно, и вся страница
+   от этого подпрыгивает. Когда окно стоит, панели должны оставаться на месте. Стили режима в landing.css */
+if (/[?&]scroll=inner(&|$)/.test(location.search) && window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+  document.documentElement.classList.add("scroll-inner");
+}
+
 /* Анимации идут всегда: настройку «уменьшить движение» сайт не учитывает (решение заказчика, декабрь 2026). */
 
 /* Каждый заход и каждое обновление начинаются с самого верха.
@@ -12,7 +22,9 @@ try { if (location.hash) history.replaceState(null, "", location.pathname + loca
 
 /* страница вернулась из кэша кнопкой «назад»: прокрутка там сохранилась, сбрасываем её */
 window.addEventListener("pageshow", function (e) {
-  if (e.persisted) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  if (!e.persisted) return;
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  if (document.documentElement.classList.contains("scroll-inner")) document.body.scrollTo({ top: 0, left: 0, behavior: "instant" });
 });
 
 /* Высота экрана на телефонах. Браузер внутри Telegram на айфоне прячет и показывает свои панели, меняя высоту
@@ -35,6 +47,6 @@ window.addEventListener("pageshow", function (e) {
   window.addEventListener("resize", fix);
   /* пока страницу не трогали, перемеряем: некоторые браузеры сообщают верную высоту не сразу */
   window.addEventListener("load", function () {
-    if (!window.scrollY) { width = 0; fix(); }
+    if (!Math.max(window.scrollY, document.body.scrollTop)) { width = 0; fix(); }
   });
 })();

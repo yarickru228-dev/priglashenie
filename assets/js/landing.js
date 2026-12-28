@@ -8,10 +8,10 @@
 
   /* шапка получает фон после прокрутки */
   function onScroll() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (header) header.classList.toggle("is-scrolled", Math.max(window.scrollY, document.body.scrollTop) > 8);
   }
   onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("scroll", onScroll, { passive: true, capture: true });
 
   /* бургер */
   function setMenu(open) {
@@ -108,7 +108,7 @@
      Firefox на Android): те же ±10% высоты экрана, что и в landing.css */
   var drifting = Array.prototype.slice.call(document.querySelectorAll(".backdrop--drift"));
   var hasTimelines = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
-  if (drifting.length && !hasTimelines) {
+  if (drifting.length && !hasTimelines && !document.documentElement.classList.contains("is-ios")) {
     var waiting = false;
     var drift = function () {
       waiting = false;
@@ -124,7 +124,7 @@
       if (!waiting) { waiting = true; window.requestAnimationFrame(drift); }
     };
     document.documentElement.classList.add("drift-js");
-    window.addEventListener("scroll", later, { passive: true });
+    document.addEventListener("scroll", later, { passive: true, capture: true });
     window.addEventListener("resize", later);
     drift();
   }
@@ -145,13 +145,15 @@
     img.addEventListener("error", show, { once: true });
   });
   if (window.IntersectionObserver) {
+    /* пробный режим (boot.js): прокручивается body, и запас вокруг экрана надо считать от него */
+    var scroller = document.documentElement.classList.contains("scroll-inner") ? document.body : null;
     var ahead = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         ahead.unobserve(entry.target);
         entry.target.querySelector("img").loading = "eager";
       });
-    }, { rootMargin: Math.round(window.innerHeight * 2) + "px 0px" });
+    }, { root: scroller, rootMargin: Math.round(window.innerHeight * 2) + "px 0px" });
     pictures.forEach(function (img) { ahead.observe(img.closest(".backdrop")); });
 
     /* Каждый фон это картинка во весь экран, прижатая к нему, то есть отдельный слой в несколько мегабайт.
@@ -160,7 +162,7 @@
     if (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
       var near = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) { entry.target.classList.toggle("is-far", !entry.isIntersecting); });
-      }, { rootMargin: Math.round(window.innerHeight * 1.5) + "px 0px" });
+      }, { root: scroller, rootMargin: Math.round(window.innerHeight * 1.5) + "px 0px" });
       pictures.forEach(function (img) { near.observe(img.closest(".backdrop")); });
     }
   }

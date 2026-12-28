@@ -188,14 +188,14 @@ export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
     let frame = 0
     const update = () => {
       frame = 0
-      pointerX.set(Math.min(1, window.scrollY / (window.innerHeight * 0.8)))
+      pointerX.set(Math.min(1, Math.max(window.scrollY, document.body.scrollTop) / (window.innerHeight * 0.8)))
     }
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update)
     }
-    window.addEventListener("scroll", onScroll, { passive: true })
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true })
     return () => {
-      window.removeEventListener("scroll", onScroll)
+      document.removeEventListener("scroll", onScroll, true)
       window.cancelAnimationFrame(frame)
     }
   }, [swipe, pointerX])

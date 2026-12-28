@@ -128,7 +128,9 @@
   var leaving = false;            /* зритель повернул назад, не дождавшись конца */
   var maxA = 0;                   /* самый дальний кадр, до которого дошли (назад анимация не идёт) */
   var curA = 0;                   /* кадр, который сейчас на экране */
-  var lastY = window.scrollY;
+  /* в пробном режиме (boot.js) прокручивается body, а не окно */
+  function pageY() { return Math.max(window.scrollY, document.body.scrollTop); }
+  var lastY = pageY();
   var ticking = false, idleTimer = 0, autoId = 0;
 
   function travelPx() { return section.offsetHeight - stage.offsetHeight; }
@@ -152,25 +154,46 @@
   function collapse() {
     if (section.classList.contains("is-static")) return;
     clearTimeout(idleTimer);
-    window.removeEventListener("scroll", onScroll);
-    var y = window.scrollY;
+    document.removeEventListener("scroll", onScroll, true);
+    var y = pageY();
     var top = section.getBoundingClientRect().top + y;
     var before = section.offsetHeight;
     section.classList.add("is-static");
     var shift = clamp(y - top, 0, before - section.offsetHeight);
-    if (shift > 0) window.scrollBy({ top: -shift, left: 0, behavior: "instant" });
+    var scroller = document.documentElement.classList.contains("scroll-inner") ? document.body : window;
+    if (shift > 0) scroller.scrollBy({ top: -shift, left: 0, behavior: "instant" });
     measure();
     show(1);
   }
 
   /* Блок ушёл с экрана: сворачиваем его, но только когда прокрутка остановилась,
      иначе поправка оборвёт плавный переход по ссылке из меню. */
-  function collapseOffscreen() {
-    if (!onScreen()) collapse();
+  function collapseIdle() {
+    if (finger) return;                  /* палец ещё на экране: touchend заведёт таймер снова */
+    if (wanted || !onScreen()) collapse();
   }
   function collapseWhenIdle() {
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(collapseOffscreen, 160);
+    idleTimer = setTimeout(collapseIdle, 160);
+  }
+
+  /* На айфоне нельзя поправлять прокрутку, пока палец на экране или страница катится по инерции:
+     она в этот момент дёргается. Там блок на экране сворачивается, когда всё остановилось */
+  var ios = document.documentElement.classList.contains("is-ios");
+  var finger = false, wanted = false;
+  function collapseSoon() {
+    if (!ios) { collapse(); return; }
+    wanted = true;
+    collapseWhenIdle();
+  }
+  if (ios) {
+    document.addEventListener("touchstart", function () { finger = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        finger = e.touches.length > 0;
+        if (!section.classList.contains("is-static") && done) collapseWhenIdle();
+      }, { passive: true });
+    });
   }
 
   function finish() {
@@ -178,7 +201,7 @@
     auto = false;
     done = true;
     show(1);
-    if (leaving && onScreen()) collapse();
+    if (leaving && onScreen()) collapseSoon();
     else collapseWhenIdle();
   }
 
@@ -200,12 +223,12 @@
   }
 
   function step() {
-    var y = window.scrollY;
+    var y = pageY();
     var up = y < lastY;
     lastY = y;
     if (done) {
       /* после просмотра на блоке не останавливаемся: пошли вверх, он уже картинка */
-      if (up && onScreen()) collapse();
+      if (up && onScreen()) collapseSoon();
       else collapseWhenIdle();
       return;
     }
@@ -246,6 +269,6 @@
   maxA = Math.min(progress() / END, 1);
   show(maxA);
   section.classList.add("is-ready");
-  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   if (maxA >= 1) finish();
 })();

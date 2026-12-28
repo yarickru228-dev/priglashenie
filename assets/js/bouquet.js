@@ -121,7 +121,7 @@
       items[i].style.removeProperty("--ty");
     }
     root.classList.add("is-done");
-    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("scroll", onScroll, true);
   }
 
   function step() {
@@ -161,5 +161,5 @@
   root.classList.add("is-ready");
   window.addEventListener("resize", onResize);
   window.addEventListener("load", onResize);
-  if (!done) window.addEventListener("scroll", onScroll, { passive: true });
+  if (!done) document.addEventListener("scroll", onScroll, { passive: true, capture: true });
 })();

@@ -90,12 +90,13 @@ export function InkSplash({ first, last, label, onOpen }: SplashProps) {
   // пока заставка закрывает страницу, она не прокручивается
   React.useEffect(() => {
     if (done) return
-    const root = document.documentElement
-    const previous = root.style.overflow
-    root.style.overflow = "hidden"
+    // в пробном режиме (boot.js) прокручивается body, поэтому запираем и его
+    const inner = document.documentElement.classList.contains("scroll-inner")
+    const locked = (inner ? [document.documentElement, document.body] : [document.documentElement]).map((el) => ({ el, previous: el.style.overflow }))
+    for (const { el } of locked) el.style.overflow = "hidden"
     window.addEventListener("keydown", open)
     return () => {
-      root.style.overflow = previous
+      for (const { el, previous } of locked) el.style.overflow = previous
       window.removeEventListener("keydown", open)
     }
   }, [done, open])
@@ -211,11 +212,11 @@ export function InkCursor() {
     hero.addEventListener("pointermove", move, { passive: true })
     hero.addEventListener("pointerleave", leave)
     // при прокрутке колесом мышь стоит на месте, а блок уезжает: капля остаётся под стрелкой
-    window.addEventListener("scroll", place, { passive: true })
+    document.addEventListener("scroll", place, { passive: true, capture: true })
     return () => {
       hero.removeEventListener("pointermove", move)
       hero.removeEventListener("pointerleave", leave)
-      window.removeEventListener("scroll", place)
+      document.removeEventListener("scroll", place, true)
     }
   }, [x, y, visible])
 

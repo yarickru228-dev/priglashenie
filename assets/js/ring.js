@@ -63,7 +63,7 @@
     done = true;
     render(1);
     ring.classList.add("is-docked");
-    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("scroll", onScroll, true);
   }
 
   function step() {
@@ -100,5 +100,5 @@
   window.addEventListener("resize", onResize);
   window.addEventListener("load", onResize);
   if (maxP >= 1) { dock(); return; }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("scroll", onScroll, { passive: true, capture: true });
 })();

@@ -72,9 +72,9 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
       if (!frame) frame = window.requestAnimationFrame(update)
     }
     update()
-    window.addEventListener("scroll", onScroll, { passive: true })
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true })
     return () => {
-      window.removeEventListener("scroll", onScroll)
+      document.removeEventListener("scroll", onScroll, true)
       window.cancelAnimationFrame(frame)
     }
   }, [touch, phone, reduced, n, pointerX, pointerY])
