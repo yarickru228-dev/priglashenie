@@ -345,9 +345,9 @@ section[data-split] > .backdrop:not(.backdrop--second) { bottom: calc(100% - var
 /* тот же запас на ход, когда фон двигает landing.js (браузер без привязки анимации к прокрутке) */
 .drift-js .backdrop--drift img { top: calc(var(--lvh) * -10); height: calc(var(--lvh) * 120); will-change: transform; }
 /* На айфоне движение фона обновляется реже прокрутки, и картинка прыгает на 10–20 px. Там фон стоит */
-.is-ios .backdrop--drift img, .scroll-inner .backdrop--drift img { top: 0; height: calc(var(--lvh) * 100); animation: none; }
+.is-ios .backdrop--drift img { top: 0; height: calc(var(--lvh) * 100); animation: none; }
 
-/* Пробный режим (?scroll=inner, boot.js): окно стоит, прокручивается body */
+/* На айфоне (класс ставит boot.js, там написано зачем) окно стоит, прокручивается body */
 html.scroll-inner { height: 100%; overflow: hidden; }
 html.scroll-inner body { height: 100%; overflow: hidden auto; overscroll-behavior-y: contain; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 html.scroll-inner:has(dialog[open]) body { overflow: hidden; }

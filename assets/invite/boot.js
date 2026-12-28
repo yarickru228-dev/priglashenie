@@ -18,7 +18,7 @@
     fix()
     addEventListener('resize', fix)
     addEventListener('load', function () {
-      if (!scrollY) {
+      if (!Math.max(scrollY, document.body.scrollTop)) { // на айфоне прокручивается body
         width = 0
         fix()
       }

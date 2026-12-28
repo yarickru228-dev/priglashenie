@@ -173,7 +173,7 @@ $$('.drag', area).forEach((el) => {
 
 gsap.fromTo('.board__area .st', { scale: 0 }, { scale: 1, duration: 0.5, stagger: 0.09, ease: 'back.out(2.4)', scrollTrigger: { trigger: '.board__area', start: 'top 75%' } })
 
-$('.foot__rewind').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }))
+$('.foot__rewind').addEventListener('click', () => (document.documentElement.classList.contains('scroll-inner') ? document.body : window).scrollTo({ top: 0, behavior: 'smooth' }))
 
 gsap.fromTo('.photo-frame img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.photo-frame', start: 'top bottom', end: 'center center', scrub: true } })
 

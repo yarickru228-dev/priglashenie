@@ -90,7 +90,7 @@ export function InkSplash({ first, last, label, onOpen }: SplashProps) {
   // пока заставка закрывает страницу, она не прокручивается
   React.useEffect(() => {
     if (done) return
-    // в пробном режиме (boot.js) прокручивается body, поэтому запираем и его
+    // на айфоне прокручивается body (boot.js), поэтому запираем и его
     const inner = document.documentElement.classList.contains("scroll-inner")
     const locked = (inner ? [document.documentElement, document.body] : [document.documentElement]).map((el) => ({ el, previous: el.style.overflow }))
     for (const { el } of locked) el.style.overflow = "hidden"

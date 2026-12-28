@@ -145,7 +145,7 @@
     img.addEventListener("error", show, { once: true });
   });
   if (window.IntersectionObserver) {
-    /* пробный режим (boot.js): прокручивается body, и запас вокруг экрана надо считать от него */
+    /* на айфоне прокручивается body (boot.js), и запас вокруг экрана надо считать от него */
     var scroller = document.documentElement.classList.contains("scroll-inner") ? document.body : null;
     var ahead = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

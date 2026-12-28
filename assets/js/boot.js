@@ -3,13 +3,12 @@
 document.documentElement.classList.add("js");
 
 /* Айфон и айпад, любой браузер на них (-webkit-touch-callout есть только там). Для CSS и скриптов */
-if (window.CSS && CSS.supports && CSS.supports("-webkit-touch-callout", "none")) document.documentElement.classList.add("is-ios");
-
-/* Пробный режим, только по ссылке с ?scroll=inner на телефоне: прокручивается не окно, а body.
-   Встроенный браузер Telegram на айфоне прячет и показывает свои панели, когда прокручивается окно, и вся страница
-   от этого подпрыгивает. Когда окно стоит, панели должны оставаться на месте. Стили режима в landing.css */
-if (/[?&]scroll=inner(&|$)/.test(location.search) && window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
-  document.documentElement.classList.add("scroll-inner");
+if (window.CSS && CSS.supports && CSS.supports("-webkit-touch-callout", "none")) {
+  document.documentElement.classList.add("is-ios");
+  /* На айфоне прокручивается не окно, а body. Встроенный браузер Telegram прячет и показывает свои панели, когда
+     прокручивается окно, и вся страница от этого подпрыгивает. Пока окно стоит, панели не двигаются.
+     Поэтому всё, что читает или двигает прокрутку, учитывает класс scroll-inner. Стили режима в landing.css */
+  if (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) document.documentElement.classList.add("scroll-inner");
 }
 
 /* Анимации идут всегда: настройку «уменьшить движение» сайт не учитывает (решение заказчика, декабрь 2026). */

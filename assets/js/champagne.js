@@ -128,7 +128,7 @@
   var leaving = false;            /* зритель повернул назад, не дождавшись конца */
   var maxA = 0;                   /* самый дальний кадр, до которого дошли (назад анимация не идёт) */
   var curA = 0;                   /* кадр, который сейчас на экране */
-  /* в пробном режиме (boot.js) прокручивается body, а не окно */
+  /* на айфоне прокручивается body, а не окно (boot.js) */
   function pageY() { return Math.max(window.scrollY, document.body.scrollTop); }
   var lastY = pageY();
   var ticking = false, idleTimer = 0, autoId = 0;

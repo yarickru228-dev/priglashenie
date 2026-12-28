@@ -15,6 +15,7 @@
   --ui: "Golos Text", system-ui, sans-serif;
 }
 html { scroll-behavior: smooth; }
+html.scroll-inner body { scroll-behavior: smooth; }
 body { font-size: 17px; background: #161210; }
 .invite { background: var(--paper); }
 .sec { position: relative; text-align: left; }

@@ -177,6 +177,7 @@ export function gate({ cover, button, content, open }) {
   root.classList.add('locked')
   content.inert = true
   window.scrollTo(0, 0)
+  document.body.scrollTop = 0 // на айфоне прокручивается body (scroller.js)
   let started = false
   button.addEventListener('click', async () => {
     if (started) return

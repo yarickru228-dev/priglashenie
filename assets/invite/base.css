@@ -42,6 +42,11 @@ body {
 html.locked,
 html.locked body { overflow: hidden; height: 100%; overscroll-behavior: none; }
 
+/* айфон (scroller.js): окно стоит, прокручивается body */
+html.scroll-inner { height: 100%; overflow: hidden; }
+html.scroll-inner body { height: 100%; overflow: hidden auto; overscroll-behavior-y: contain; }
+html.scroll-inner.locked body { overflow: hidden; }
+
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend { margin: 0; padding: 0; border: 0; }
