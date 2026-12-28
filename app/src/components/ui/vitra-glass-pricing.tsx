@@ -199,7 +199,7 @@ function PlanCard({
     ry.set(0)
   }
   const price = plan.price + (urgent ? plan.urgentAdd : 0)
-  const meta = urgent ? `Срочно, за ${days(plan.urgentDays)}: +${rub.format(plan.urgentAdd)} ₽` : plan.term
+  const meta = urgent ? `Срочно, за ${days(plan.urgentDays)}: +${rub.format(plan.urgentAdd)}\u00a0₽` : plan.term
 
   return (
     <article

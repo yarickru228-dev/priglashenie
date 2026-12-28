@@ -68,7 +68,6 @@
   container-type: size; cursor: pointer;
 }
 .hx-book__frame:focus-visible { outline: 2px solid var(--dark); outline-offset: -4px; }
-div.hx-book__frame { cursor: auto; }   /* на телефоне это просто картинка: не листается и не нажимается */
 .hx-book__stage, .hx-book__slot { position: absolute; inset: 0; display: block; }
 .hx-book__slot { display: grid; place-items: center; perspective: 900px; }
 .hx-book__shadow {
@@ -93,6 +92,8 @@ div.hx-book__frame { cursor: auto; }   /* на телефоне это прос�
 /* ---------- письмо: бумага в линейку, рукописный текст ---------- */
 
 .hx-pad { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .42 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); position: relative; z-index: 4; width: min(100% - 2 * var(--gutter), 460px); margin: 32px auto 0; }
+/* на телефоне карточки с айфоном нет, письмо отодвинуто от кнопки */
+@media (max-width: 899px), (max-height: 499px) and (pointer: coarse) { .hx-pad { margin-top: 44px; } }
 .hx-pad__inner { display: flex; flex-direction: column; height: 310px; }
 .hx-sheet, .hx-sealed { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; }
 
