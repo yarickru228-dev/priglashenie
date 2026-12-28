@@ -127,7 +127,7 @@
 .vt-amount { font-family: var(--font-caps); font-size: clamp(2.25rem, 3.4vw, 2.75rem); line-height: 1.1; color: var(--vt-cream); text-shadow: none; }
 .vt-name { margin: 10px 0 0; font-family: var(--font-caps); font-weight: 400; font-size: 1.25rem; line-height: 1.3; color: var(--vt-cream); }
 .vt-meta { margin-top: 2px; min-height: 1.45em; overflow: clip; font-size: .875rem; color: rgba(246, 245, 242, .92); }
-.vt-meta span { display: block; animation: vt-rise .6s var(--vt-ease) both; }
+.vt-meta span { display: block; animation: vt-rise .6s var(--vt-ease) backwards; }
 .vt-meta.is-urgent { color: var(--vt-amber); }
 @keyframes vt-rise { from { transform: translateY(100%); opacity: 0; } }
 .vt-lead { margin-top: 10px; min-height: 2.9em; font-size: .9375rem; color: rgba(246, 245, 242, .86); text-wrap: pretty; }
@@ -159,15 +159,13 @@
   color: inherit; font-size: .9375rem; letter-spacing: .02em; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none; user-select: none; text-shadow: none;
 }
-.vt-cta[aria-disabled="true"] { cursor: default; }
-.vt-cta.is-busy { cursor: progress; }
 .vt-cta:focus { outline: 0; }
 .vt-cta:focus-visible .vt-cta__body { outline: 2px solid var(--vt-cream); outline-offset: 4px; }
 .vt-cta::before {
   content: ""; position: absolute; inset: 8px 14px -6px; border-radius: inherit; pointer-events: none; opacity: 0;
   background: radial-gradient(60% 100% at 50% 100%, rgba(255, 255, 255, .32), transparent 70%); transition: opacity .55s var(--vt-soft);
 }
-.vt-cta.is-on::before, .vt-cta.is-busy::before, .vt-cta.is-done::before { opacity: 1; }
+.vt-cta.is-on::before { opacity: 1; }
 .vt-cta__body {
   position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; transition: transform .2s ease-out;
   background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02) 60%), rgba(0, 0, 0, .48);
@@ -186,25 +184,12 @@
   color: var(--vt-ink); clip-path: inset(0 100% 0 0); transition: clip-path .55s var(--vt-soft);
   background: linear-gradient(180deg, #fff, #EFECE6 70%, #E3DED6); box-shadow: inset 0 -2px 6px rgba(0, 0, 0, .08), inset 0 1px 0 #fff;
 }
-.vt-cta.is-on .vt-face--on, .vt-cta.is-busy .vt-face--on, .vt-cta.is-done .vt-face--on { clip-path: inset(0 0 0 0); }
-.vt-cta.is-busy .vt-face--on, .vt-cta.is-done .vt-face--on { transition-duration: .4s; }
-.vt-label, .vt-chip { transition: opacity .4s var(--vt-soft); }
+.vt-cta.is-on .vt-face--on, .vt-cta:active .vt-face--on { clip-path: inset(0 0 0 0); }
 .vt-chip {
   position: absolute; top: 6px; right: 6px; bottom: 6px; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%;
   background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); color: var(--vt-cream);
 }
 .vt-face--on .vt-chip { background: var(--vt-ink); border-color: var(--vt-ink); }
-.vt-cta.is-busy .vt-label, .vt-cta.is-done .vt-label, .vt-cta.is-busy .vt-chip, .vt-cta.is-done .vt-chip { opacity: 0; }
-.vt-spin {
-  position: absolute; left: 50%; top: 50%; z-index: 5; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; opacity: 0;
-  border: 2px solid rgba(23, 18, 16, .15); border-top-color: var(--vt-ink); transition: opacity .3s var(--vt-ease);
-}
-.vt-cta.is-busy .vt-spin { opacity: 1; animation: vt-spin .7s linear infinite; }
-.vt-done {
-  position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--vt-ink);
-  opacity: 0; transition: opacity .45s var(--vt-soft);
-}
-.vt-cta.is-done .vt-done { opacity: 1; }
 
 @media (hover: hover) and (pointer: fine) {
   .vt-slot:hover .vt-rim { opacity: 1; }
@@ -253,6 +238,10 @@
 .vt-rows { margin: 0 0 24px; }
 .vt-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .14); font-size: .9375rem; }
 .vt-rows li:first-child { padding-top: 2px; border-top: 0; }
+/* список доплат без кнопки: строки расходятся по всей высоте соседней карточки, снизу столько же места, сколько сверху */
+.vt-card--list { padding-bottom: 16px; }
+.vt-card--list .vt-rows { display: grid; flex: 1; grid-auto-rows: 1fr; margin-bottom: 0; }
+.vt-card--list .vt-rows li { align-content: center; }
 .vt-rows b { font-family: var(--font-caps); font-weight: 400; font-size: 1.3125rem; white-space: nowrap; color: var(--vt-cream); }
 .vt-promo { display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 22px; align-items: start; margin-bottom: 24px; }
 .vt-promo .vt-sub { padding: 0; }
@@ -263,12 +252,12 @@
 /* ---------- появление: каждая часть поднимается со своей задержкой (--vt-d) ---------- */
 
 .vt:not(.is-in) .vt-up, .vt:not(.is-in) .vt-pop, .vt:not(.is-in) .vt-fade, .vt:not(.is-in) .vt-feat { opacity: 0; }
-.vt.is-in .vt-lift { animation: vt-lift 1.4s var(--vt-expo) var(--vt-d) both; }
-.vt.is-in .vt-fade { animation: vt-in 1.2s var(--vt-expo) var(--vt-d) both; }
-.vt.is-in .vt-up { animation: vt-up .9s var(--vt-expo) var(--vt-d) both; }
-.vt.is-in .vt-pop { animation: vt-pop .8s var(--vt-spring) var(--vt-d) both; }
-.vt.is-in .vt-feat { animation: vt-feat .8s var(--vt-expo) var(--vt-d) both; }
-.vt.is-in .vt-rule { animation: vt-draw 1.1s var(--vt-expo) var(--vt-d) both; }
+.vt.is-in .vt-lift { animation: vt-lift 1.4s var(--vt-expo) var(--vt-d) backwards; }
+.vt.is-in .vt-fade { animation: vt-in 1.2s var(--vt-expo) var(--vt-d) backwards; }
+.vt.is-in .vt-up { animation: vt-up .9s var(--vt-expo) var(--vt-d) backwards; }
+.vt.is-in .vt-pop { animation: vt-pop .8s var(--vt-spring) var(--vt-d) backwards; }
+.vt.is-in .vt-feat { animation: vt-feat .8s var(--vt-expo) var(--vt-d) backwards; }
+.vt.is-in .vt-rule { animation: vt-draw 1.1s var(--vt-expo) var(--vt-d) backwards; }
 @keyframes vt-lift { from { transform: translateY(70px) scale(.97); } }
 @keyframes vt-up { from { transform: translateY(16px); opacity: 0; } }
 @keyframes vt-pop { from { transform: scale(.6); opacity: 0; } }
@@ -298,15 +287,8 @@
   .vt-slot { scroll-snap-align: center; }
   .vt-slot.is-main { margin-block: 0; }
   .vt-slot.is-main::before { display: none; }
-  /* ряд прокручивается и обрезает всё за краем: длинная тень карточек давала ровную полосу под ними */
-  .vt-row .vt-card {
-    box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, .5), inset -1px -1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .06),
-      inset 0 18px 40px -18px rgba(255, 255, 255, .2), inset 0 -30px 60px -30px rgba(255, 255, 255, .1), 0 8px 18px -10px rgba(0, 0, 0, .65);
-  }
-  .vt-row .vt-slot.is-main .vt-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 30px rgba(255, 255, 255, .04), 0 8px 18px -10px rgba(0, 0, 0, .65); }
   .vt-slot.is-main .vt-head { padding-top: 46px; }
   .vt-lead { min-height: 0; }
-  .vt.is-in .vt-lift { animation-name: vt-in; }
   .vt-billing-row { margin-top: 20px; }
   .vt-extra { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
 }
@@ -316,6 +298,18 @@
   .vt-rows li { grid-template-columns: minmax(0, 1fr); }
   .vt-promo { grid-template-columns: minmax(0, 1fr); }
   .vt-promo__shot { justify-self: center; width: 150px; }
+}
+
+/* ---------- телефон и планшет: облегчённый блок ----------
+   Замер на ширине 360: крутящийся кант каждой карточки лежал отдельным слоем 830×830 и пересчитывался на каждом
+   кадре прокрутки. Здесь кант стоит, блик на метке и построчное появление выключены, тени простые:
+   карточка один раз рисуется и дальше только проявляется. */
+@media (max-width: 899px), (hover: none) and (pointer: coarse) {
+  .vt-rim i, .vt-slot.is-main .vt-rim i { animation: none; transform: rotate(38deg); }
+  .vt-slot.is-main .vt-tag::after { content: none; }
+  .vt .vt-card { box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(255, 255, 255, .14), 0 8px 18px -10px rgba(0, 0, 0, .65); }
+  .vt.is-in .vt-lift, .vt.is-in .vt-pop, .vt.is-in .vt-feat, .vt.is-in .vt-rule, .vt.is-in .vt-slot .vt-up { animation: none; }
+  .vt.is-in .vt-fade { animation-duration: .6s; animation-delay: 0s; }
 }
 
 @media (prefers-contrast: more) {

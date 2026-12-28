@@ -126,20 +126,24 @@
 
 html { overflow-anchor: none; }   /* высоту блока меняет скрипт и сам поправляет прокрутку */
 
+/* На телефоне две высоты: --stage-h (панель браузера видна) и --screen-h (панель спряталась, экран выше).
+   Фон кадра растянут на большую, иначе под ним белая полоса. Заголовок и бутылка лежат в меньшей:
+   они видны целиком в любом случае. Проигранный блок, обычная картинка, снова меньшей высоты. */
 .champagne {
   --stage-h: max(560px, 100vh);
+  --screen-h: var(--stage-h);
   --travel: 110vh;
   position: relative; background: var(--bg);
 }
 @supports (height: 100svh) {
-  .champagne { --stage-h: max(560px, 100svh); --travel: 110svh; }
+  .champagne { --stage-h: max(560px, 100svh); --screen-h: max(560px, 100lvh); --travel: 110svh; }
 }
-.js .champagne { height: calc(var(--stage-h) + var(--travel)); }
+.js .champagne { height: calc(var(--screen-h) + var(--travel)); }
 .js .champagne.is-static { height: auto; }
 
-.champagne__stage { position: relative; height: var(--stage-h); overflow: hidden; background: var(--bg); }
+.champagne__stage { position: relative; height: var(--screen-h); overflow: hidden; background: var(--bg); }
 .js .champagne__stage { position: sticky; top: 0; }
-.js .champagne.is-static .champagne__stage { position: relative; }
+.js .champagne.is-static .champagne__stage { position: relative; height: var(--stage-h); }
 /* Фон-акварель: пара под шатром справа, бутылка слева её не закрывает. На вертикальном экране своя картинка.
    Картинка заполняет весь экран, края не растворяются (просьба заказчика: переходов между фонами нет).
    Выбран вариант «акварель как есть». Для другой палитры меняются переменные: --bg-o (прозрачность),
@@ -179,7 +183,7 @@ html { overflow-anchor: none; }   /* высоту блока меняет скр
 
 /* Заголовок и кадр с бутылкой лежат в одной ячейке: заголовок позади, бутылка поверх */
 .champagne__in {
-  position: relative; height: 100%; padding-top: var(--header-h);
+  position: relative; height: var(--stage-h); padding-top: var(--header-h);
   display: grid; grid-template-areas: "stack";
 }
 .champagne__title {

@@ -1,6 +1,7 @@
 // Прямоугольная карточка с одним айфоном, как карточка книги в компоненте «Elias»:
-// макеты сменяют друг друга (старый уезжает влево, новый приезжает справа), телефон стоит
-// чуть боком и поворачивается за мышью (на касании от прокрутки). Нажатие листает, стрелка под карточкой ведёт к вариантам.
+// на компьютере макеты сменяют друг друга (старый уезжает влево, новый приезжает справа), телефон стоит
+// чуть боком и поворачивается за мышью, нажатие листает. На телефоне это неподвижная картинка одного макета:
+// так попросил заказчик. Стрелка под карточкой ведёт к вариантам.
 
 import * as React from "react"
 import { AnimatePresence, m, useMotionValue, useSpring, useTransform } from "motion/react"
@@ -24,6 +25,7 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
   const n = designs.length
   const fine = useMediaQuery("(hover: hover) and (pointer: fine)")
   const touch = useMediaQuery("(hover: none) and (pointer: coarse)")
+  const still = useMediaQuery("(max-width: 899px), (max-height: 499px) and (pointer: coarse)")
   const frameRef = React.useRef<HTMLButtonElement>(null)
   const [index, setIndex] = React.useState(0)
   // мышь и клавиатура отдельно: щелчок мышью не должен снимать паузу под курсором
@@ -46,17 +48,17 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
     setIndex((i) => wrap(i + 1, n))
   }, [n])
 
-  // листается по кругу; под мышью и в фокусе кадр стоит
+  // листается по кругу; под мышью и в фокусе кадр стоит, на телефоне не листается совсем
   React.useEffect(() => {
-    if (!started || reduced || !onScreen || held || n < 2) return
+    if (!started || reduced || still || !onScreen || held || n < 2) return
     const timer = window.setTimeout(next, CYCLE)
     return () => window.clearTimeout(timer)
-  }, [index, started, reduced, onScreen, held, n, next])
+  }, [index, started, reduced, still, onScreen, held, n, next])
 
-  // на касании карточка поворачивается от прокрутки: внизу экрана смотрит в одну сторону, наверху в другую
+  // на большом сенсорном экране карточка поворачивается от прокрутки: внизу смотрит в одну сторону, наверху в другую
   React.useEffect(() => {
     const el = frameRef.current
-    if (!touch || reduced || !el) return
+    if (!touch || still || reduced || !el) return
     let frame = 0
     const update = () => {
       frame = 0
@@ -75,21 +77,57 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
       window.removeEventListener("scroll", onScroll)
       window.cancelAnimationFrame(frame)
     }
-  }, [touch, reduced, n, pointerX, pointerY])
+  }, [touch, still, reduced, n, pointerX, pointerY])
 
   if (n === 0) return null
   const design = designs[index]
+  const opening = {
+    initial: reduced ? false : { clipPath: "inset(0% 0% 100% 0%)" },
+    animate: started ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined,
+    transition: reveal(reduced, DELAYS.phones, 1.05),
+  } as const
+  const stage = (
+    <span aria-hidden="true" className="hx-book__stage">
+      <span className="hx-book__shadow" />
+      <AnimatePresence initial={false}>
+        <m.span
+          key={design.num}
+          className="hx-book__slot"
+          initial={{ transform: "translateX(100%)" }}
+          animate={{ transform: "translateX(0%)" }}
+          exit={{ transform: "translateX(-100%)" }}
+          transition={reduced ? { duration: 0 } : { duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+        >
+          <m.span
+            className="hx-device"
+            style={{ rotateY, rotateX }}
+            initial={reduced || cycled ? false : { y: "18%", opacity: 0 }}
+            animate={started ? { y: "0%", opacity: 1 } : undefined}
+            transition={reveal(reduced, DELAYS.phones + 0.35, 1.1)}
+          >
+            <IPhoneFrame className="w-full">
+              <MaketScreen n={design.num} />
+            </IPhoneFrame>
+          </m.span>
+        </m.span>
+      </AnimatePresence>
+    </span>
+  )
 
   return (
     <figure className="hx-book pv">
+      {still ? (
+        <m.div key="still" className="hx-book__frame" role="img" aria-label={`Макет ${design.num} из ${n}, ${design.title}`} {...opening}>
+          {stage}
+        </m.div>
+      ) : (
       <m.button
+        key="turning"
         ref={frameRef}
         type="button"
         className="hx-book__frame"
         aria-label={`Макет ${design.num} из ${n}, ${design.title}. Показать следующий`}
-        initial={reduced ? false : { clipPath: "inset(0% 0% 100% 0%)" }}
-        animate={started ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
-        transition={reveal(reduced, DELAYS.phones, 1.05)}
+        {...opening}
         onClick={next}
         onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
         onPointerMove={(e) => {
@@ -107,32 +145,9 @@ export function HeroPhones({ designs, started, onScreen, reduced }: Props) {
         onFocus={(e) => setFocus(e.currentTarget.matches(":focus-visible"))}
         onBlur={() => setFocus(false)}
       >
-        <span aria-hidden="true" className="hx-book__stage">
-          <span className="hx-book__shadow" />
-          <AnimatePresence initial={false}>
-            <m.span
-              key={design.num}
-              className="hx-book__slot"
-              initial={{ transform: "translateX(100%)" }}
-              animate={{ transform: "translateX(0%)" }}
-              exit={{ transform: "translateX(-100%)" }}
-              transition={reduced ? { duration: 0 } : { duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-            >
-              <m.span
-                className="hx-device"
-                style={{ rotateY, rotateX }}
-                initial={reduced || cycled ? false : { y: "18%", opacity: 0 }}
-                animate={started ? { y: "0%", opacity: 1 } : undefined}
-                transition={reveal(reduced, DELAYS.phones + 0.35, 1.1)}
-              >
-                <IPhoneFrame className="w-full">
-                  <MaketScreen n={design.num} />
-                </IPhoneFrame>
-              </m.span>
-            </m.span>
-          </AnimatePresence>
-        </span>
+        {stage}
       </m.button>
+      )}
 
       <m.figcaption
         className="hx-book__caption"

@@ -68,6 +68,7 @@
   container-type: size; cursor: pointer;
 }
 .hx-book__frame:focus-visible { outline: 2px solid var(--dark); outline-offset: -4px; }
+div.hx-book__frame { cursor: auto; }   /* на телефоне это просто картинка: не листается и не нажимается */
 .hx-book__stage, .hx-book__slot { position: absolute; inset: 0; display: block; }
 .hx-book__slot { display: grid; place-items: center; perspective: 900px; }
 .hx-book__shadow {
@@ -112,9 +113,7 @@
     radial-gradient(130% 100% at 38% 26%, #FFFDF8 0, #FBF6EB 55%, #F2E9D7 100%);
   box-shadow: inset 0 0 0 1px rgba(150, 118, 76, .16), 0 1px 2px rgba(60, 40, 20, .14), 0 20px 36px -20px rgba(60, 40, 20, .46);
 }
-.hx-paper__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .hx-paper__label { margin: 0; font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: #8A6440; }
-.hx-paper__date { margin: 0; font-family: "Marck Script", cursive; font-size: 1.0625rem; color: #6D5B49; white-space: nowrap; }
 /* строчки: текст стоит на них, потому что высота строки равна шагу линовки */
 .hx-paper__body {
   flex: 1; min-height: 0; margin-top: 8px; line-height: var(--rule);
@@ -130,7 +129,6 @@
   clip-path: inset(-30% 100% -30% -4%); transition: clip-path .9s cubic-bezier(.45, 0, .25, 1);
 }
 .hx-paper__sign.is-written { clip-path: inset(-30% -4% -30% -4%); }
-.hx-paper__count { margin: auto 0 0; padding-top: 6px; font-size: .625rem; letter-spacing: .16em; text-transform: uppercase; color: #8A7763; }
 
 /* перо: кончик стоит там, где появляется следующая буква */
 .hx-pen { position: relative; }
@@ -188,7 +186,7 @@
 .hx-envelope__postmark {
   right: 7%; bottom: 9%; display: grid; place-items: center; align-content: center; width: 23cqw; aspect-ratio: 1;
   border: .5cqw solid #8F6140; border-radius: 50%; color: #8F6140;
-  font-size: 2.6cqw; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; opacity: .9;
+  font-size: 2.4cqw; letter-spacing: .06em; line-height: 1.5; text-transform: uppercase; opacity: .9;
 }
 .hx-envelope__postmark::before { content: ""; position: absolute; inset: 7%; border: .25cqw solid currentColor; border-radius: 50%; }
 .hx-envelope__postmark::after {

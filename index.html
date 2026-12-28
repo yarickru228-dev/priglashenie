@@ -22,9 +22,9 @@
   <link rel="preload" href="assets/fonts/greatvibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/couple-walk.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/fonts.css?v=6">
-  <link rel="stylesheet" href="assets/css/base.css?v=6">
-  <link rel="stylesheet" href="assets/css/landing.css?v=72">
-  <link rel="stylesheet" href="assets/app/variants.css?v=14">
+  <link rel="stylesheet" href="assets/css/base.css?v=7">
+  <link rel="stylesheet" href="assets/css/landing.css?v=73">
+  <link rel="stylesheet" href="assets/app/variants.css?v=15">
   <script src="assets/js/boot.js?v=3"></script>
 </head>
 <body>
@@ -471,14 +471,11 @@
                   <p class="extras__price">+ 200 ₽/шт.</p>
                 </div>
               </div>
-              <div class="tariff__foot">
-                <button class="btn btn--block" type="button" data-order-tariff="">Заказать</button>
-              </div>
             </article>
 
             <article class="tariff tariff--accent reveal">
               <span class="tariff__tag" aria-hidden="true">Акция</span>
-              <h3 class="tariff__name caps">Спеццена для макета №2</h3>
+              <h3 class="tariff__name caps">Спеццена для макета</h3>
               <p class="tariff__sub">Условия:</p>
               <ul class="tariff__list">
                 <li>Используем этот макет в качестве шаблона.</li>
@@ -634,7 +631,7 @@
                 <option value="basic">Тариф №1. Базовый, 3 500 ₽</option>
                 <option value="advanced">Тариф №2. Продвинутый, 5 500 ₽</option>
                 <option value="vip">Тариф №3. VIP: индивидуальный, 12 000 ₽</option>
-                <option value="special">Спеццена, макет №2, 2 500 ₽</option>
+                <option value="special">Спеццена для макета, 2 500 ₽</option>
               </select>
             </div>
             <fieldset class="field fieldset">
@@ -769,6 +766,16 @@
       <h2 class="modal__title" id="modal-request-title">Отправьте заявку</h2>
       <p class="modal__lead">Начните создавать приглашение своей мечты уже сегодня!</p>
       <form class="form js-form" data-form="request-popup" action="#" method="post" autocomplete="on">
+        <!-- Виден, когда окно открыто кнопкой «Заказать» в тарифах: что выбрано и срочность.
+             Название с ценой берётся из списка тарифов в форме заявки ниже по странице (assets/js/popup.js) -->
+        <div class="pick" data-pick hidden>
+          <p class="pick__label">Вы выбрали</p>
+          <p class="pick__name" data-pick-name></p>
+          <label class="check" data-for="basic advanced" hidden><input type="checkbox" name="extras" value="Срочность за 1 день (Базовый, Продвинутый), +1 000 ₽"><span>Срочно, за 1 день <small>+1 000 ₽</small></span></label>
+          <label class="check" data-for="vip" hidden><input type="checkbox" name="extras" value="Срочность за 3 дня (Индивидуальный), +3 000 ₽"><span>Срочно, за 3 дня <small>+3 000 ₽</small></span></label>
+        </div>
+        <input type="hidden" name="tariff" value="">
+        <input type="hidden" name="maket" value="">
         <div class="field">
           <label class="field__label" for="p-name">Ваше имя <span class="req" aria-hidden="true">*</span></label>
           <input class="input" id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err">
@@ -801,12 +808,12 @@
 
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/reveal.js" defer></script>
-  <script src="assets/js/popup.js" defer></script>
-  <script src="assets/js/forms.js" defer></script>
-  <script src="assets/js/landing.js?v=7" defer></script>
+  <script src="assets/js/popup.js?v=2" defer></script>
+  <script src="assets/js/forms.js?v=2" defer></script>
+  <script src="assets/js/landing.js?v=8" defer></script>
   <script src="assets/js/champagne.js?v=4" defer></script>
   <script src="assets/js/ring.js?v=4" defer></script>
   <script src="assets/js/bouquet.js?v=12" defer></script>
-  <script src="assets/app/variants.js?v=11" type="module"></script>
+  <script src="assets/app/variants.js?v=12" type="module"></script>
 </body>
 </html>

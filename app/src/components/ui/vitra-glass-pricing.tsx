@@ -2,7 +2,7 @@
  * Стеклянные карточки тарифов по «Vitra — Glass Pricing Section» (Code and Chill, codeandchill.store):
  * код компонента и картинку прислал заказчик. Переделано под этот сайт: тарифы и цены берутся из index.html,
  * вместо «в месяц / в год» переключатель «Срочный заказ», фото заменяет вечерняя картинка самого блока,
- * кнопки заполняют форму заявки. Стили вынесены в файл: политика безопасности сайта не разрешает <style>.
+ * кнопки открывают окно заявки. Стили вынесены в файл: политика безопасности сайта не разрешает <style>.
  * Из оригинала убрано то, что тормозило прокрутку и мешало спокойной кнопке: «водяное» искажение, размытие
  * backdrop-filter, блик и фотография за курсором.
  */
@@ -44,7 +44,7 @@ export type PromoData = {
 
 export type PricingData = { plans: PlanData[]; extras: ExtrasData | null; promo: PromoData | null }
 
-/** Что выбрано: обрабатывает assets/js/landing.js (заполняет форму заявки и прокручивает к ней). */
+/** Что выбрано: assets/js/landing.js открывает с этим окно заявки. */
 type Order = { tariff: string; maket?: number; urgentDays?: number }
 
 function sendOrder(detail: Order) {
@@ -95,44 +95,20 @@ function Price({ value, live }: { value: number; live: boolean }) {
   )
 }
 
-/* ───────────── кнопка: надпись и стрелка на месте, «выбираем», «выбрано» ───────────── */
-
-type Phase = "idle" | "busy" | "done"
+/* ───────────── кнопка: надпись и стрелка на месте, белая заливка слева направо ───────────── */
 
 function CtaButton({
   label,
   about,
-  doneLabel,
   selected = false,
-  reduce,
   onConfirm,
 }: {
   label: string
   /** О чём кнопка: дописывается для экранного диктора («Заказать: тариф Базовый»). */
   about: string
-  doneLabel: string
   selected?: boolean
-  reduce: boolean
   onConfirm: () => void
 }) {
-  const [phase, setPhase] = React.useState<Phase>("idle")
-  const confirm = React.useRef(onConfirm)
-  confirm.current = onConfirm
-
-  React.useEffect(() => {
-    if (phase === "idle") return
-    const timer = window.setTimeout(
-      () => {
-        if (phase === "busy") {
-          setPhase("done")
-          confirm.current()
-        } else setPhase("idle")
-      },
-      phase === "busy" ? (reduce ? 120 : 600) : 1800
-    )
-    return () => window.clearTimeout(timer)
-  }, [phase, reduce])
-
   // два одинаковых слоя: тёмный и белый. Белый открывается слева направо и перекрашивает кнопку, ничего не двигая
   const face = (
     <>
@@ -144,22 +120,10 @@ function CtaButton({
   )
 
   return (
-    <button
-      type="button"
-      className={`vt-cta${selected ? " is-on" : ""} is-${phase}`}
-      aria-busy={phase === "busy"}
-      aria-disabled={phase !== "idle"}
-      onClick={() => {
-        if (phase === "idle") setPhase("busy")
-      }}
-    >
+    <button type="button" className={selected ? "vt-cta is-on" : "vt-cta"} aria-haspopup="dialog" onClick={onConfirm}>
       <span className="vt-cta__body" aria-hidden="true">
         <span className="vt-face">{face}</span>
         <span className="vt-face vt-face--on">{face}</span>
-        <span className="vt-spin" />
-        <span className="vt-done">
-          <Check size={14} strokeWidth={2.4} /> {doneLabel}
-        </span>
       </span>
       <span className="vt-sr">
         {label}: {about}
@@ -245,9 +209,10 @@ function PlanCard({
       onPointerLeave={leave}
     >
       <div className="vt-lift" style={delay(0.1 + index * 0.12)}>
+        {/* перспектива только под мышь: на телефоне она заводила каждой карточке отдельный 3D-слой */}
         <m.div
           className="vt-card vt-fade"
-          style={{ rotateX: rx, rotateY: ry, transformPerspective: 1100, ...delay(0.1 + index * 0.12) }}
+          style={fine ? { rotateX: rx, rotateY: ry, transformPerspective: 1100, ...delay(0.1 + index * 0.12) } : delay(0.1 + index * 0.12)}
         >
           <Rim />
           <div className="vt-sheen" aria-hidden="true" />
@@ -280,14 +245,7 @@ function PlanCard({
           <p className="vt-sub">{plan.sub}</p>
           <Feats items={plan.features} from={0.75 + index * 0.1} />
 
-          <CtaButton
-            label="Заказать"
-            about={`тариф «${plan.name}»`}
-            doneLabel="Тариф выбран"
-            selected={selected}
-            reduce={reduce}
-            onConfirm={() => onSelect(plan)}
-          />
+          <CtaButton label="Заказать" about={`тариф «${plan.name}»`} selected={selected} onConfirm={() => onSelect(plan)} />
         </m.div>
       </div>
     </article>
@@ -419,7 +377,7 @@ export function VitraPricing({ data }: { data: PricingData }) {
 
         <div className="vt-extra">
           {data.extras ? (
-            <article className="vt-card vt-card--flat vt-up" style={delay(0.2)}>
+            <article className="vt-card vt-card--flat vt-card--list vt-up" style={delay(0.2)}>
               <Rim />
               <div className="vt-sheen" aria-hidden="true" />
               <h3 className="vt-title">{data.extras.name}</h3>
@@ -431,13 +389,6 @@ export function VitraPricing({ data }: { data: PricingData }) {
                   </li>
                 ))}
               </ul>
-              <CtaButton
-                label="Заказать"
-                about="дополнительные услуги"
-                doneLabel="Переходим к заявке"
-                reduce={reduce}
-                onConfirm={() => sendOrder({ tariff: "" })}
-              />
             </article>
           ) : null}
 
@@ -463,9 +414,11 @@ export function VitraPricing({ data }: { data: PricingData }) {
               <CtaButton
                 label="Заказать"
                 about={promo.name}
-                doneLabel="Переходим к заявке"
-                reduce={reduce}
-                onConfirm={() => sendOrder({ tariff: promo.code, maket: promo.maket })}
+                selected={selected === promo.code}
+                onConfirm={() => {
+                  setSelected(promo.code)
+                  sendOrder({ tariff: promo.code, maket: promo.maket })
+                }}
               />
             </article>
           ) : null}

@@ -16,8 +16,6 @@ type Stage = "typing" | "pressing" | "sealing"
 // секунды
 const TIMING = { arrive: 0.9, perCharacter: 0.055, pause: 0.3, beforeSeal: 1.4, press: 1.3, sealHold: 4.4 }
 
-const today = (month: "short" | "long") => new Date().toLocaleDateString("ru-RU", { day: "numeric", month })
-
 /** Перо вместо мигающей каретки. Обёртка пустая и строчная: внутри слова из-за неё строка не переносится. */
 function Pen() {
   return (
@@ -58,7 +56,7 @@ function InkStamp({ pressed }: { pressed: boolean }) {
 }
 
 /** Конверт с обратной стороны: лист опускается в карман, клапан закрывается, ставятся сургуч и отметка. */
-function Envelope({ date, reduced }: { date: string; reduced: boolean }) {
+function Envelope({ reduced }: { reduced: boolean }) {
   const timing = (delay: number, duration: number) => (reduced ? { duration: 0 } : { delay, duration, ease: EASE })
 
   return (
@@ -95,7 +93,6 @@ function Envelope({ date, reduced }: { date: string; reduced: boolean }) {
         transition={timing(2.75, 0.55)}
       >
         <span>Отправлено</span>
-        <span>{date}</span>
       </m.span>
     </span>
   )
@@ -181,10 +178,7 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
             >
               <span className="hx-sheet__under" />
               <div className="hx-paper">
-                <div className="hx-paper__head">
-                  <p className="hx-paper__label">{letter.eyebrow}</p>
-                  <p className="hx-paper__date">{today("long")}</p>
-                </div>
+                <p className="hx-paper__label">{letter.eyebrow}</p>
                 <div className="hx-paper__body">
                   <p className="hx-paper__greeting">{letter.greeting}</p>
                   <p className="hx-paper__text">
@@ -195,9 +189,6 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
                   </p>
                   <p className={finished ? "hx-paper__sign is-written" : "hx-paper__sign"}>{letter.sign}</p>
                 </div>
-                <p className="hx-paper__count">
-                  Письмо {index + 1} из {total}
-                </p>
                 <InkStamp pressed={stage === "pressing" || reduced} />
               </div>
             </m.div>
@@ -210,8 +201,8 @@ export function HeroLetter({ letter, started, onScreen, reduced }: Props) {
               exit={{ opacity: 0, x: "70%", rotate: 8 }}
               transition={reduced ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
             >
-              <p className="hx-sealed__label">Отправляем · {today("short")}</p>
-              <Envelope date={today("short")} reduced={reduced} />
+              <p className="hx-sealed__label">Отправляем</p>
+              <Envelope reduced={reduced} />
             </m.div>
           )}
         </AnimatePresence>

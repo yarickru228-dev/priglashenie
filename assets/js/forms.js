@@ -73,6 +73,7 @@
 
   function selectedText(select) {
     if (!select || !select.value) return "";
+    if (!select.options) return select.value.trim();   /* в окне заявки тариф и макет лежат скрытыми полями */
     return select.options[select.selectedIndex].text.trim();
   }
 

@@ -1,4 +1,4 @@
-/* Главная: шапка, бургер-меню, выбор макета и тарифа кнопками «Заказать». */
+/* Главная: шапка, бургер-меню, кнопки «Заказать» у макетов и тарифов. */
 (function () {
   "use strict";
 
@@ -37,28 +37,28 @@
     });
   }
 
-  /* «Заказать» в карточке макета и тарифа: выбираем значение в форме заявки и прокручиваем к ней.
-     urgentDays приходит от карточек тарифов: 1 или 3 отмечают нужную срочность, 0 снимает обе */
-  function order(maket, tariff, urgentDays) {
+  /* «Заказать» у тарифа открывает окно заявки прямо в блоке (popup.js), страница никуда не уезжает.
+     urgentDays приходит от карточек тарифов: 1 или 3, если включён «Срочный заказ» */
+  function popup(maket, tariff, urgentDays) {
+    document.dispatchEvent(new CustomEvent("popup:order", { detail: { maket: maket, tariff: tariff, urgentDays: urgentDays || 0 } }));
+  }
+  /* «Заказать» у макета: выбираем его в форме заявки и прокручиваем к ней */
+  function order(maket) {
     var mSel = document.getElementById("order-maket");
-    var tSel = document.getElementById("order-tariff");
     if (maket && mSel) mSel.value = maket;
-    if (tariff && tSel) tSel.value = tariff;
-    if (urgentDays !== undefined) {
-      Array.prototype.forEach.call(document.querySelectorAll('input[name="extras"][data-urgent]'), function (box) {
-        box.checked = Number(box.getAttribute("data-urgent")) === urgentDays;
-      });
-    }
     var target = document.getElementById("order");
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-order-maket], [data-order-tariff]");
-    if (btn) order(btn.getAttribute("data-order-maket"), btn.getAttribute("data-order-tariff"));
+    if (!btn) return;
+    var tariff = btn.getAttribute("data-order-tariff");
+    if (tariff) popup(btn.getAttribute("data-order-maket"), tariff);
+    else order(btn.getAttribute("data-order-maket"));
   });
-  /* стеклянные карточки тарифов (React) присылают выбор событием, после своей анимации */
+  /* стеклянные карточки тарифов (React) присылают выбор событием */
   document.addEventListener("order:pick", function (e) {
-    order(e.detail.maket ? String(e.detail.maket) : null, e.detail.tariff, e.detail.urgentDays);
+    popup(e.detail.maket, e.detail.tariff, e.detail.urgentDays);
   });
 
   /* «Вопросы»: открыт только один ответ. Выбранный выезжает, а открытый до него в это же время задвигается.
