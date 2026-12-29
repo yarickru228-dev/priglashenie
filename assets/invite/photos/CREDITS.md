@@ -13,8 +13,6 @@
 | m2-boat.webp | https://www.pexels.com/photo/39884330/ |
 | m3-venue.webp | https://www.pexels.com/photo/35130784/ |
 | m3-bouquet.webp | https://www.pexels.com/photo/595452/ |
-| m3-bouquet2.webp | https://www.pexels.com/photo/31046050/ |
-| m4-venue.webp | https://www.pexels.com/photo/30897179/ |
 | m4-1.webp | https://www.pexels.com/photo/25819568/ |
 | m4-2.webp | https://www.pexels.com/photo/25819576/ |
 | m4-3.webp | https://www.pexels.com/photo/25819577/ |
@@ -46,3 +44,5 @@
 | m9-3.webp | https://www.pexels.com/photo/8973511/ |
 | m9-4.webp | https://www.pexels.com/photo/8973503/ |
 | m9-tv.webp | https://www.pexels.com/photo/7688762/ |
+
+Источники фонов, предметов и видео перечислены в ../art/CREDITS.md.

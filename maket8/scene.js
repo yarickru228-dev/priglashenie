@@ -1,83 +1,141 @@
-// Макет 8: обложка переворачивается как страница, фотосессия листается прокруткой, цитата проступает по словам.
-import { $, $$, gate, start, fonts } from '../assets/invite/core.js'
+// Макет 8: обложка отгибается с уголка, как страница журнала; фотосессия перелистывается прокруткой,
+// цитата проступает по словам.
+import { $, $$, gate, onOpen, onceVisible, preview, start } from '../assets/invite/core.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
-const SplitText = window.SplitText
-gsap.registerPlugin(ScrollTrigger, SplitText)
+gsap.registerPlugin(ScrollTrigger)
 start()
 
-const root = document.documentElement
-const skip = root.classList.contains('skip-cover')
+/* ---------- перелистывание обложки ---------- */
+const cover = $('.cover')
+const mag = $('.mag')
+const peel = $('.peel')
+const flap = $('.peel__back')
+const fold = $('.peel__fold')
+let W = 0
+let H = 0
+let offsetX = 0
 
-const ready = fonts([['500 60px "Noto Serif Display"', 'Алиса и Марк']])
+// часть многоугольника по одну сторону прямой: (точка − M)·n <= 0
+function clipHalf(points, M, n, keepNegative) {
+  const side = (p) => ((p[0] - M[0]) * n[0] + (p[1] - M[1]) * n[1]) * (keepNegative ? 1 : -1)
+  const out = []
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i]
+    const b = points[(i + 1) % points.length]
+    const da = side(a)
+    const db = side(b)
+    if (da <= 0) out.push(a)
+    if ((da < 0 && db > 0) || (da > 0 && db < 0)) {
+      const t = da / (da - db)
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])
+    }
+  }
+  return out
+}
+const polygon = (points, dx = 0, dy = 0) => `polygon(${points.map((p) => `${(p[0] + dx).toFixed(1)}px ${(p[1] + dy).toFixed(1)}px`).join(',')})`
 
-// Буквы заголовка выезжают из-под линии, поэтому режем их только после загрузки шрифта.
-let names = null
-ready.then(() => {
-  names = SplitText.create('.hero__names', { type: 'words,chars', mask: 'chars' })
-  // Маска шире снизу, иначе срезается хвост «р».
-  names.masks.forEach((mask) => Object.assign(mask.style, { paddingBottom: '0.24em', marginBottom: '-0.24em' }))
-  if (!skip) gsap.set(names.chars, { yPercent: 135 })
-  if (introWanted) intro()
-})
-
-let introDone = false
-let introWanted = false
-function intro() {
-  introWanted = true
-  if (introDone || !names) return
-  introDone = true
-  gsap.timeline()
-    .fromTo('.hero__photo img', { scale: 1.18 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
-    .fromTo(names.chars, { yPercent: 135 }, { yPercent: 0, duration: 1, stagger: 0.05, ease: 'power4.out' }, 0.25)
-    .fromTo('.hero__deck', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0.8)
+// правый нижний угол K тянут в точку C; сгиб идёт по серединному перпендикуляру KC
+function curl(t) {
+  const K = [W, H]
+  const C = [W - 2.08 * W * t, H - Math.sin(Math.PI * Math.min(1, t)) * H * 0.24]
+  const dx = K[0] - C[0]
+  const dy = K[1] - C[1]
+  const len = Math.hypot(dx, dy)
+  if (len < 1) return
+  const n = [dx / len, dy / len]
+  const M = [(K[0] + C[0]) / 2, (K[1] + C[1]) / 2]
+  const page = [[0, 0], [W, 0], [W, H], [0, H]]
+  const kept = clipHalf(page, M, n, true)
+  const removed = clipHalf(page, M, n, false)
+  // отогнутая часть — отражение убранной через линию сгиба
+  const folded = removed.map((p) => {
+    const d = (p[0] - M[0]) * n[0] + (p[1] - M[1]) * n[1]
+    return [p[0] - 2 * d * n[0], p[1] - 2 * d * n[1]]
+  })
+  mag.style.clipPath = kept.length > 2 ? polygon(kept) : 'polygon(0 0, 0 0, 0 0)'
+  flap.style.clipPath = folded.length > 2 ? polygon(folded, W, H) : 'polygon(0 0, 0 0, 0 0)'
+  const angle = Math.atan2(n[0], -n[1])
+  const half = Number(fold.dataset.half)
+  fold.style.transform = `translate(${M[0] + W}px, ${M[1] + H}px) rotate(${angle}rad) translateX(${-half}px)`
 }
 
-gsap.fromTo('.cover__photo', { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power2.out' })
-gsap.from('.cover__lines li', { x: -28, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.3, ease: 'power3.out' })
-
-async function openCover() {
-  const tl = gsap.timeline()
-  tl.to('.cover__shade', { opacity: 1, duration: 0.9, ease: 'power1.in' }, 0)
-  tl.to('.cover', { rotateY: -104, transformPerspective: 1700, transformOrigin: '0% 50%', duration: 1.35, ease: 'power2.inOut' }, 0)
-  tl.add(intro, 0.55)
-  tl.to('.cover', { opacity: 0, duration: 0.25 }, 1.1)
-  await tl.then()
+function prepare() {
+  W = mag.offsetWidth
+  H = mag.offsetHeight
+  offsetX = mag.offsetLeft
+  peel.style.left = `${offsetX}px`
+  peel.style.width = `${W}px`
+  Object.assign(flap.style, { left: `${-W}px`, top: `${-H}px`, width: `${3 * W}px`, height: `${3 * H}px` })
+  const half = Math.hypot(W, H)
+  fold.dataset.half = String(half)
+  fold.style.width = `${half * 2}px`
 }
 
-gate({ cover: $('.cover'), button: $('.cover__open'), content: $('.invite'), open: openCover })
-if (skip) intro()
+function turn() {
+  prepare()
+  curl(0.001)
+  peel.style.visibility = 'visible'
+  const state = { t: 0.001 }
+  return gsap
+    .timeline()
+    .to(state, { t: 0.06, duration: 0.3, ease: 'power2.out', onUpdate: () => curl(state.t) })
+    .to(state, { t: 1, duration: 1.35, ease: 'power2.inOut', onUpdate: () => curl(state.t) })
+    .to(cover, { autoAlpha: 0, duration: 0.2 }, '>-0.15')
+    // имена начинают выезжать, пока страница ещё переворачивается
+    .call(() => names(), null, 1.05)
+}
+
+gate({ cover, button: $('.cover__open'), content: $('.invite'), open: turn })
+
+/* ---------- разворот с именами ---------- */
+gsap.set('.hero__head > *', { autoAlpha: 0, y: 30 })
+let named = false
+function names() {
+  if (named) return
+  named = true
+  gsap.to('.hero__head > *', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.14, ease: 'power3.out' })
+}
+onOpen(names)
+
+/* ---------- заголовки рубрик: строка выезжает из-под линейки ---------- */
+for (const title of $$('.headline')) {
+  gsap.set(title, { clipPath: 'inset(0 0 100% 0)', y: 24 })
+  onceVisible(title, () => gsap.to(title, { clipPath: 'inset(0 0 -20% 0)', y: 0, duration: 1.05, ease: 'power3.out', clearProps: 'clipPath,transform' }))
+}
 
 /* ---------- цитата проступает по словам ---------- */
-
-$$('[data-words]').forEach((el) => {
-  const words = el.textContent.trim().split(/\s+/)
-  el.textContent = ''
-  const spans = words.map((word, i) => {
-    const span = document.createElement('span')
-    span.textContent = word
-    el.append(span, i < words.length - 1 ? ' ' : '')
-    return span
-  })
-  gsap.fromTo(spans, { opacity: 0.16 }, { opacity: 1, stagger: 0.5, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'top 38%', scrub: true } })
-})
-
-/* ---------- фотосессия листается ---------- */
-
-{
-  const leaves = $$('.leaf')
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '.flip', start: 'top top', end: 'bottom bottom', scrub: 0.5 } })
-  gsap.set(leaves, { transformPerspective: 1500 })
-  leaves.slice(0, -1).forEach((leaf, i) => {
-    tl.to(leaf, { rotateY: -168, duration: 1, ease: 'power1.inOut' }, i)
-    tl.to(leaf, { zIndex: 1 + i, duration: 0.01 }, i + 0.5)
-  })
-  tl.to({}, { duration: 0.35 })
+const pull = $('[data-words]')
+const words = pull.textContent.trim().split(/\s+/)
+pull.textContent = ''
+for (const [i, word] of words.entries()) {
+  const span = document.createElement('span')
+  span.textContent = word
+  pull.append(span)
+  if (i < words.length - 1) pull.append(' ')
 }
 
-gsap.fromTo('.place__cover img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.place__cover', start: 'top bottom', end: 'bottom top', scrub: true } })
+if (!preview) {
+  gsap.fromTo('.pull span', { opacity: 0.14 }, { opacity: 1, stagger: 0.5, ease: 'none', scrollTrigger: { trigger: pull, start: 'top 80%', end: 'bottom 46%', scrub: true } })
 
-gsap.fromTo('.pick', { yPercent: 14 }, { yPercent: 0, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: '.picks', start: 'top 92%', end: 'top 45%', scrub: true } })
+  /* ---------- фотосессия ---------- */
+  const leaves = $$('.leaf')
+  const show = (leaf) => {
+    const turned = gsap.getProperty(leaf, 'rotationY') < -90
+    leaf.firstElementChild.style.visibility = turned ? 'hidden' : 'visible'
+    const back = leaf.querySelector('.leaf__back')
+    if (back) back.style.visibility = turned ? 'visible' : 'hidden'
+  }
+  const book = gsap.timeline({ scrollTrigger: { trigger: '.essay', start: 'top top', end: 'bottom bottom', scrub: 0.5 } })
+  leaves.slice(0, -1).forEach((leaf, i) => {
+    book
+      .to(leaf, { rotationY: -152, duration: 1, ease: 'power1.inOut', onUpdate: () => show(leaf) }, i)
+      .to(leaf, { autoAlpha: 0, duration: 0.18, ease: 'none' }, i + 0.82)
+  })
+  book.to({}, { duration: 0.35 })
 
-ready.then(() => ScrollTrigger.refresh())
+  gsap.fromTo('.hero__photo img', { scale: 1.02 }, { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+  gsap.fromTo('.place__cover img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.place__cover', start: 'top bottom', end: 'bottom top', scrub: true } })
+  gsap.fromTo('.date__big', { x: -30 }, { x: 0, ease: 'none', scrollTrigger: { trigger: '.date__big', start: 'top bottom', end: 'top 45%', scrub: true } })
+}

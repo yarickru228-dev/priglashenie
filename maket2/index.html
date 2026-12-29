@@ -5,188 +5,201 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#dce4ea">
+  <meta name="theme-color" content="#8e95b0">
   <title>Ольга и Никита. Приглашение на свадьбу (демо)</title>
-  <link rel="preload" href="../assets/invite/fonts/Forum-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/invite/photos/m2-sea.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css">
+  <link rel="preload" href="../assets/invite/fonts/Oranienbaum-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/invite/art/mist-tall.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
-    <img class="cover__sea" src="../assets/invite/photos/m2-sea.webp" alt="" width="1080" height="1918">
-    <canvas class="fill cover__pearls" aria-hidden="true"></canvas>
-    <div class="cover__text">
-      <p class="cover__names">Ольга<span>и</span>Никита</p>
-      <p class="cover__date" data-fill="dot">17.04.2027</p>
-    </div>
-    <div class="cover__bottom">
-      <button class="btn cover__open" type="button">Открыть приглашение</button>
-      <p class="cover__hint">Нити можно раздвигать пальцем</p>
+    <img class="cover__art" src="../assets/invite/art/mist-tall.webp" alt="" width="916" height="1636">
+    <div class="vellum">
+      <img class="vellum__blur" src="../assets/invite/art/mist-blur.webp" alt="" width="200" height="357">
+      <span class="vellum__grain" aria-hidden="true"></span>
+      <div class="vellum__text">
+        <p class="vellum__names">Ольга <i>и</i> Никита</p>
+        <p class="vellum__date" data-fill="long">17 апреля 2027</p>
+        <button class="btn cover__open" type="button">Открыть приглашение</button>
+      </div>
     </div>
   </div>
 
   <main class="invite">
     <header class="hero">
-      <img class="hero__sea" src="../assets/invite/photos/m2-sea.webp" alt="Туманное море и далёкие острова" width="1080" height="1918">
-      <div class="hero__top">
-        <p class="hero__pre">Мы женимся</p>
-        <h1 class="hero__names"><span>Ольга</span><em>и</em><span>Никита</span></h1>
-      </div>
+      <img class="hero__art" src="../assets/invite/art/mist-tall.webp" alt="Клод Моне, туман над рукавом Сены у Живерни" width="916" height="1636">
+      <h1 class="hero__names"><span>Ольга</span><i>и</i><span>Никита</span></h1>
       <p class="hero__date"><span data-fill="day">17</span> <span data-fill="month">апреля</span> <span data-fill="yyyy">2027</span></p>
     </header>
 
-    <section class="sec letter-sec" aria-labelledby="letter-title">
-      <div class="letter">
-        <div class="letter__flap letter__flap--top">
-          <h2 id="letter-title">Дорогие наши</h2>
-        </div>
-        <div class="letter__mid">
-          <p>Мы долго выбирали день и место и наконец всё решили. Приезжайте к нам на берег: будет тихая церемония у воды, ужин на веранде и много разговоров.</p>
-        </div>
-        <div class="letter__flap letter__flap--bottom">
-          <p class="letter__sign">Ваши Оля и Никита</p>
-        </div>
-      </div>
+    <section class="pad letter" aria-labelledby="letter-title">
+      <h2 class="title" id="letter-title">Дорогие наши</h2>
+      <p class="letter__text">Мы долго выбирали день и место и наконец всё решили. Приезжайте к нам на берег: будет тихая церемония у воды, ужин на веранде и много разговоров.</p>
+      <p class="letter__sign">Ваши Оля и Никита</p>
     </section>
 
-    <section class="sec story" aria-labelledby="story-title">
-      <h2 class="sec__title" id="story-title" data-reveal>Как всё было</h2>
-      <ol class="years">
-        <li data-reveal><p class="years__n">2022</p><p>Поехали одной компанией на Байкал. Палатку пришлось делить на двоих.</p></li>
-        <li data-reveal><p class="years__n">2024</p><p>Сняли квартиру с видом на реку и завели кота Боцмана.</p></li>
-        <li data-reveal><p class="years__n">2026</p><p>Никита сделал предложение на пустом пирсе в семь утра.</p></li>
+    <section class="pad story" aria-labelledby="story-title">
+      <h2 class="title" id="story-title">Как всё было</h2>
+      <ol class="works">
+        <li class="work">
+          <figure class="work__frame">
+            <img src="../assets/invite/photos/m2-sea.webp" alt="Туманное озеро и далёкий берег" loading="lazy" width="1080" height="1918">
+            <img class="work__haze" src="../assets/invite/art/m2-sea-blur.webp" alt="" aria-hidden="true">
+          </figure>
+          <div class="work__label">
+            <p class="work__year">2022</p>
+            <p>Поехали одной компанией на Байкал. Палатку пришлось делить на двоих.</p>
+          </div>
+        </li>
+        <li class="work work--right">
+          <figure class="work__frame work__frame--wide">
+            <img src="../assets/invite/art/waterloo.webp" alt="Клод Моне, мост Ватерлоо в пасмурную погоду" loading="lazy" width="1100" height="779">
+            <img class="work__haze" src="../assets/invite/art/waterloo-blur.webp" alt="" aria-hidden="true">
+          </figure>
+          <div class="work__label">
+            <p class="work__year">2024</p>
+            <p>Сняли квартиру с видом на реку и завели кота Боцмана.</p>
+            <p class="work__credit">Клод Моне. «Мост Ватерлоо, пасмурная погода», 1900. Чикагский институт искусств.</p>
+          </div>
+        </li>
+        <li class="work">
+          <figure class="work__frame">
+            <img src="../assets/invite/photos/m2-boat.webp" alt="Пустая лодка на тихой воде на рассвете" loading="lazy" width="1080" height="1620">
+            <img class="work__haze" src="../assets/invite/art/m2-boat-blur.webp" alt="" aria-hidden="true">
+          </figure>
+          <div class="work__label">
+            <p class="work__year">2026</p>
+            <p>Никита сделал предложение на пустом пирсе в семь утра.</p>
+          </div>
+        </li>
       </ol>
-      <figure class="frame" data-reveal>
-        <img src="../assets/invite/photos/m2-boat.webp" alt="Лодка на спокойной воде в тумане" loading="lazy" width="1080" height="1620">
-      </figure>
     </section>
 
-    <section class="sec when" aria-labelledby="when-title">
-      <h2 class="sec__title" id="when-title" data-reveal>Когда</h2>
-      <div class="cal" data-calendar data-reveal></div>
-      <p class="when__day" data-reveal><span data-fill="weekday">суббота</span>, начало в <span data-fill="time">16:00</span></p>
+    <section class="pad when" aria-labelledby="when-title">
+      <h2 class="title" id="when-title">Когда</h2>
+      <p class="when__day"><span data-fill="weekday">суббота</span>, начало в <span data-fill="time">16:00</span></p>
+      <div class="cal" data-calendar></div>
     </section>
 
-    <section class="sec until" aria-labelledby="until-title">
-      <h2 class="sec__title" id="until-title" data-reveal>Ждать осталось</h2>
-      <div class="count columns" data-countdown data-reveal>
-        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
-        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
-        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
-        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+    <section class="until" aria-labelledby="until-title">
+      <div class="until__window"><img class="until__art" src="../assets/invite/art/parliament.webp" alt="Клод Моне, здание парламента в Лондоне в тумане" loading="lazy" width="1200" height="1046"></div>
+      <div class="until__body">
+        <h2 id="until-title">Ждать осталось</h2>
+        <div class="count" data-countdown>
+          <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+          <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+          <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+          <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+        </div>
       </div>
+      <p class="until__credit">Клод Моне. «Здание парламента в Лондоне», 1900–1901. Чикагский институт искусств.</p>
     </section>
 
-    <section class="place" aria-labelledby="place-title">
-      <figure class="place__photo">
+    <section class="pad place" aria-labelledby="place-title">
+      <h2 class="title" id="place-title">Дом у воды «Маяк»</h2>
+      <figure class="work__frame place__frame">
         <img src="../assets/invite/photos/m2-venue.webp" alt="Веранда с панорамными окнами и накрытыми столами" loading="lazy" width="1080" height="1620">
       </figure>
-      <div class="sec place__body">
-        <h2 class="sec__title" id="place-title" data-reveal>Дом у воды «Маяк»</h2>
-        <p data-reveal>Подмосковье, деревня Заречье, Набережная улица, 2. Парковка у ворот, от станции ходит наш трансфер.</p>
-        <canvas class="map" role="img" aria-label="Схема проезда" data-reveal data-seed="21"></canvas>
-        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет площадку в Яндекс Картах.">Открыть в Яндекс Картах</button>
-      </div>
+      <p>Подмосковье, деревня Заречье, Набережная улица, 2. Парковка у ворот, от станции ходит наш трансфер.</p>
+      <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет площадку в Яндекс Картах.">Открыть в Яндекс Картах</button>
     </section>
 
-    <section class="sec plan" aria-labelledby="plan-title">
-      <h2 class="sec__title" id="plan-title" data-reveal>Как пройдёт день</h2>
-      <div class="tide">
-        <svg class="tide__line" aria-hidden="true"><path pathLength="1"/></svg>
-        <ol>
-          <li data-reveal><time>16:00</time><h3>Встречаемся</h3><p>Игристое на причале, пока все собираются.</p></li>
-          <li data-reveal><time>16:30</time><h3>Церемония</h3><p>У самой воды. Возьмите с собой накидку, с реки дует.</p></li>
-          <li data-reveal><time>17:30</time><h3>Прогулка на катере</h3><p>По желанию, на двадцать минут.</p></li>
-          <li data-reveal><time>18:30</time><h3>Ужин</h3><p>На веранде с панорамными окнами.</p></li>
-          <li data-reveal><time>22:30</time><h3>Фонари над рекой</h3><p>Провожаем день на пирсе.</p></li>
-        </ol>
-      </div>
+    <section class="pad plan" aria-labelledby="plan-title">
+      <h2 class="title" id="plan-title">Как пройдёт день</h2>
+      <ol class="day">
+        <li><time>16:00</time><div><h3>Встречаемся</h3><p>Игристое на причале, пока все собираются.</p></div></li>
+        <li><time>16:30</time><div><h3>Церемония</h3><p>У самой воды. Возьмите с собой накидку, с реки дует.</p></div></li>
+        <li><time>17:30</time><div><h3>Прогулка на катере</h3><p>По желанию, на двадцать минут.</p></div></li>
+        <li><time>18:30</time><div><h3>Ужин</h3><p>На веранде с панорамными окнами.</p></div></li>
+        <li><time>22:30</time><div><h3>Фонари над рекой</h3><p>Провожаем день на пирсе.</p></div></li>
+      </ol>
     </section>
 
-    <section class="sec dress" aria-labelledby="dress-title">
-      <h2 class="sec__title" id="dress-title" data-reveal>Дресс-код</h2>
-      <p class="lead" data-reveal>Оттенки воды и тумана: от жемчужного до графитового. Белый оставьте невесте.</p>
-      <ul class="drops" data-reveal aria-label="Цвета вечера">
-        <li class="drop drop--1"><span class="vh">жемчужный</span></li>
-        <li class="drop drop--2"><span class="vh">туманный голубой</span></li>
-        <li class="drop drop--3"><span class="vh">серо-голубой</span></li>
-        <li class="drop drop--4"><span class="vh">стальной синий</span></li>
-        <li class="drop drop--5"><span class="vh">графитовый</span></li>
+    <section class="pad dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Дресс-код</h2>
+      <p>Оттенки воды и тумана: от жемчужного до графитового. Белый оставьте невесте.</p>
+      <ul class="pigments">
+        <li class="pigment pigment--1">жемчужный</li>
+        <li class="pigment pigment--2">туманный голубой</li>
+        <li class="pigment pigment--3">серо-голубой</li>
+        <li class="pigment pigment--4">стальной синий</li>
+        <li class="pigment pigment--5">графитовый</li>
       </ul>
     </section>
 
-    <section class="sec wishes" aria-labelledby="wishes-title">
-      <h2 class="sec__title" id="wishes-title" data-reveal>Пожелания</h2>
+    <section class="pad wishes" aria-labelledby="wishes-title">
+      <h2 class="title" id="wishes-title">Пожелания</h2>
       <ul class="rules">
-        <li data-reveal>Цветы не нужны. Лучше подарите книгу с подписью, соберём из них нашу полку.</li>
-        <li data-reveal>С подарком проще всего помочь конвертом.</li>
-        <li data-reveal>Если останетесь ночевать, напишите Марине: в доме есть гостевые комнаты.</li>
+        <li>Цветы не нужны. Лучше подарите книгу с подписью, соберём из них нашу полку.</li>
+        <li>С подарком проще всего помочь конвертом.</li>
+        <li>Если останетесь ночевать, напишите Марине: в доме есть гостевые комнаты.</li>
       </ul>
     </section>
 
-    <section class="sec form-sec" aria-labelledby="rsvp-title">
-      <h2 class="sec__title" id="rsvp-title" data-reveal>Вы с нами?</h2>
-      <p class="lead" data-reveal>Напишите до <span data-fill="deadline">18 марта</span>, чтобы мы накрыли на всех.</p>
-      <div class="sheet" data-reveal>
-        <form class="rsvp" data-rsvp novalidate>
-          <div class="field">
-            <label for="name">Имя и фамилия</label>
-            <input id="name" name="name" autocomplete="name">
-          </div>
-          <fieldset>
-            <legend>Придёте?</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="going" value="yes"> Да, конечно</label>
-              <label class="choice"><input type="radio" name="going" value="plus"> Да, вдвоём</label>
-              <label class="choice"><input type="radio" name="going" value="no"> К сожалению, нет</label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Горячее</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="dish" value="fish"> Рыба</label>
-              <label class="choice"><input type="radio" name="dish" value="meat"> Мясо</label>
-              <label class="choice"><input type="radio" name="dish" value="veg"> Без мяса и рыбы</label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="note">Аллергии и пожелания</label>
-            <textarea id="note" name="note" rows="3"></textarea>
-          </div>
-          <p class="rsvp__error" role="alert"></p>
-          <button class="btn" type="submit">Отправить ответ</button>
-        </form>
-        <div class="rsvp__done" tabindex="-1" hidden>
-          <p class="rsvp__big">Спасибо!</p>
-          <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+    <section class="pad form-sec" aria-labelledby="rsvp-title">
+      <h2 class="title" id="rsvp-title">Вы с нами?</h2>
+      <p>Напишите до <span data-fill="deadline">18 марта</span>, чтобы мы накрыли на всех.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
         </div>
+        <fieldset>
+          <legend>Придёте?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"> Да, конечно</label>
+            <label class="choice"><input type="radio" name="going" value="plus"> Да, вдвоём</label>
+            <label class="choice"><input type="radio" name="going" value="no"> К сожалению, нет</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Горячее</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="dish" value="fish"> Рыба</label>
+            <label class="choice"><input type="radio" name="dish" value="meat"> Мясо</label>
+            <label class="choice"><input type="radio" name="dish" value="veg"> Без мяса и рыбы</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="note">Аллергии и пожелания</label>
+          <textarea id="note" name="note" rows="3"></textarea>
+        </div>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить ответ</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <p class="rsvp__big">Спасибо!</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
       </div>
     </section>
 
-    <section class="sec contacts" aria-labelledby="contacts-title">
-      <h2 class="sec__title" id="contacts-title" data-reveal>Вопросы по дороге и комнатам</h2>
-      <p class="lead" data-reveal>Марина, наш координатор.</p>
-      <div class="contacts__row" data-reveal>
+    <section class="pad contacts" aria-labelledby="contacts-title">
+      <h2 class="title title--small" id="contacts-title">Вопросы по дороге и комнатам</h2>
+      <p>Марина, наш координатор.</p>
+      <div class="contacts__row">
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон вашего координатора.">Позвонить</button>
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
       </div>
     </section>
 
-    <footer class="sec foot">
-      <p class="foot__sign" data-reveal>До встречи у воды</p>
-      <p class="foot__names" data-reveal>Ольга и Никита</p>
-      <div class="foot__links">
-        <a class="btn" href="../?maket=2#order">Хочу такое приглашение</a>
-        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+    <footer class="foot">
+      <div class="foot__window"><img class="foot__art" src="../assets/invite/art/mist.webp" alt="" loading="lazy" width="1300" height="1261"></div>
+      <div class="foot__body pad">
+        <p class="foot__sign">До встречи у воды</p>
+        <p class="foot__names">Ольга и Никита</p>
+        <div class="foot__links">
+          <a class="btn" href="../?maket=2#order">Хочу такое приглашение</a>
+          <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+        </div>
+        <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
       </div>
-      <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
     </footer>
   </main>
 </body>

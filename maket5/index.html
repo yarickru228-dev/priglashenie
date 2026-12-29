@@ -5,140 +5,173 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#bcd8ee">
+  <meta name="theme-color" content="#b9b0a2">
   <title>Варвара и Глеб. Приглашение на свадьбу (демо)</title>
-  <link rel="preload" href="../assets/invite/fonts/Caveat-n400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css">
+  <link rel="preload" href="../assets/invite/fonts/BonaNova-i400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/invite/art/kraft.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="../assets/invite/lib/three.min.js" defer></script>
-  <script src="scene.js" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
-    <canvas class="meadow cover__meadow" aria-hidden="true"></canvas>
-    <div class="cover__text">
-      <p class="cover__pre">Свадьба в поле</p>
-      <p class="cover__names">Варвара<span>и</span>Глеб</p>
-      <p class="cover__date" data-fill="long">5 июня 2027</p>
-    </div>
-    <div class="cover__bottom">
+    <div class="folder">
+      <div class="folder__label">
+        <span class="tape tape--a" aria-hidden="true"></span>
+        <span class="tape tape--b" aria-hidden="true"></span>
+        <p class="folder__kind">Свадьба в поле</p>
+        <p class="folder__names">Варвара<br>и&nbsp;Глеб</p>
+        <p class="folder__date" data-fill="long">5 июня 2027</p>
+      </div>
+      <img class="folder__sprig" src="../assets/invite/art/press-statice.webp" alt="" width="537" height="552">
       <button class="btn cover__open" type="button">Открыть приглашение</button>
-      <p class="cover__hint">Траву можно приминать пальцем</p>
+      <div class="folder__shade" aria-hidden="true"></div>
     </div>
   </div>
-  <div class="flash" aria-hidden="true"></div>
 
   <main class="invite">
     <header class="hero">
-      <div class="hero__text">
-        <h1 class="hero__names"><span>Варвара</span><em>и</em><span>Глеб</span></h1>
-        <p class="hero__date"><span data-fill="dayMonth">5 июня</span>, <span data-fill="weekday">суббота</span></p>
+      <div class="page hero__page">
+        <h1 class="hero__names">Варвара <i>и</i> Глеб</h1>
+        <figure class="specimens" aria-hidden="true">
+          <img class="sp sp--fern" src="../assets/invite/art/press-fern.webp" alt="">
+          <img class="sp sp--mustard" src="../assets/invite/art/press-mustard.webp" alt="">
+          <img class="sp sp--mallow" src="../assets/invite/art/press-mallow2.webp" alt="">
+          <img class="sp sp--daisy" src="../assets/invite/art/press-daisy.webp" alt="">
+          <img class="sp sp--pimpernel" src="../assets/invite/art/press-pimpernel2.webp" alt="">
+          <img class="sp sp--verbena" src="../assets/invite/art/press-verbena.webp" alt="">
+          <span class="tape tape--1"></span>
+          <span class="tape tape--2"></span>
+          <span class="tape tape--3"></span>
+        </figure>
+        <dl class="label hero__label">
+          <div><dt>Что</dt><dd>свадьба в поле</dd></div>
+          <div><dt>Когда</dt><dd><span data-fill="dayMonth">5 июня</span>, <span data-fill="weekday">суббота</span></dd></div>
+          <div><dt>Где</dt><dd>деревня Васильково</dd></div>
+        </dl>
       </div>
     </header>
 
     <section class="sec greet" aria-labelledby="greet-title">
-      <h2 class="greet__title" id="greet-title" data-reveal>Привет, родные!</h2>
-      <p data-reveal>Мы решили пожениться там, где пахнет скошенной травой и стрекочут кузнечики. Будет церемония в поле, ужин под открытым небом и костёр до ночи. Очень ждём вас!</p>
+      <img class="greet__sprig" src="../assets/invite/art/press-parsley.webp" alt="" loading="lazy" width="352" height="571">
+      <h2 class="hand" id="greet-title">Привет, родные!</h2>
+      <p>Мы решили пожениться там, где пахнет скошенной травой и стрекочут кузнечики. Будет церемония в поле, ужин под открытым небом и костёр до ночи. Очень ждём вас!</p>
     </section>
 
-    <section class="sec story" aria-labelledby="story-title">
-      <h2 class="sec__title" id="story-title" data-reveal>Гербарий нашей истории</h2>
-      <ol class="herbarium">
-        <li data-reveal>
-          <div class="pressed" data-pressed="cornflower" aria-hidden="true"></div>
-          <p class="herbarium__name">Василёк, 2021</p>
-          <p>Познакомились в походе на Алтае: Глеб два дня нёс её рюкзак.</p>
+    <section class="story" aria-labelledby="story-title">
+      <h2 class="title" id="story-title">Гербарий нашей истории</h2>
+      <ol class="sheets">
+        <li class="page leaf">
+          <figure class="leaf__plant" aria-hidden="true">
+            <img class="leaf__img" src="../assets/invite/art/press-pimpernel.webp" alt="" loading="lazy">
+            <span class="tape tape--s"></span>
+          </figure>
+          <div class="label leaf__label">
+            <p class="leaf__year">2021, Алтай</p>
+            <p>Познакомились в походе: Глеб два дня нёс её рюкзак.</p>
+          </div>
         </li>
-        <li data-reveal>
-          <div class="pressed" data-pressed="poppy" aria-hidden="true"></div>
-          <p class="herbarium__name">Мак, 2023</p>
-          <p>Переехали в Тулу и взяли щенка. Щенка зовут Бублик, он тоже придёт.</p>
+        <li class="page leaf leaf--flip">
+          <figure class="leaf__plant" aria-hidden="true">
+            <img class="leaf__img" src="../assets/invite/art/press-mallow3.webp" alt="" loading="lazy">
+            <span class="tape tape--s"></span>
+          </figure>
+          <div class="label leaf__label">
+            <p class="leaf__year">2023, Тула</p>
+            <p>Переехали и взяли щенка. Щенка зовут Бублик, он тоже придёт.</p>
+          </div>
         </li>
-        <li data-reveal>
-          <div class="pressed" data-pressed="daisy" aria-hidden="true"></div>
-          <p class="herbarium__name">Ромашка, 2026</p>
-          <p>Глеб сделал предложение на лугу у дедушкиного дома. Гадать на лепестках не пришлось.</p>
+        <li class="page leaf">
+          <figure class="leaf__plant" aria-hidden="true">
+            <img class="leaf__img" src="../assets/invite/art/press-umbel.webp" alt="" loading="lazy">
+            <span class="tape tape--s"></span>
+          </figure>
+          <div class="label leaf__label">
+            <p class="leaf__year">2026, луг у дедушки</p>
+            <p>Глеб сделал предложение на лугу у дедушкиного дома. Гадать на лепестках не пришлось.</p>
+          </div>
         </li>
       </ol>
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
-      <h2 class="sec__title" id="when-title" data-reveal>Когда</h2>
-      <div class="notebook" data-reveal>
+      <div class="page when__page">
+        <h2 class="title" id="when-title">Когда</h2>
         <div class="cal" data-calendar>
-          <template><svg class="scribble" viewBox="0 0 60 52" aria-hidden="true"><path d="M31 5C48 3 58 14 56 27C54 42 38 49 24 47C10 45 2 35 5 23C8 11 22 4 36 7"/></svg></template>
+          <template><img class="cal__flower" src="../assets/invite/art/press-verbena2.webp" alt=""></template>
         </div>
         <p class="when__day">Ждём всех к <span data-fill="time">14:00</span></p>
       </div>
     </section>
 
     <section class="sec until" aria-labelledby="until-title">
-      <h2 class="sec__title" id="until-title" data-reveal>До встречи в поле</h2>
-      <div class="count daisies" data-countdown data-reveal>
-        <div data-unit="days"><div class="daisy"><span data-num>0</span></div><span data-label>дней</span></div>
-        <div data-unit="hours"><div class="daisy"><span data-num>00</span></div><span data-label>часов</span></div>
-        <div data-unit="minutes"><div class="daisy"><span data-num>00</span></div><span data-label>минут</span></div>
-        <div data-unit="seconds"><div class="daisy"><span data-num>00</span></div><span data-label>секунд</span></div>
+      <h2 class="title" id="until-title">До встречи в поле</h2>
+      <div class="count bouquet" data-countdown>
+        <div data-unit="days"><img src="../assets/invite/art/press-daisy2.webp" alt="" loading="lazy"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><img src="../assets/invite/art/press-pansy.webp" alt="" loading="lazy"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><img src="../assets/invite/art/press-verbena.webp" alt="" loading="lazy"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><img src="../assets/invite/art/press-seedhead.webp" alt="" loading="lazy"><span data-num>00</span><span data-label>секунд</span></div>
       </div>
     </section>
 
-    <div class="band" aria-hidden="true">
-      <img src="../assets/invite/photos/m5-meadow.webp" alt="" loading="lazy" width="900" height="1200">
-    </div>
+    <figure class="band">
+      <img src="../assets/invite/photos/m5-meadow.webp" alt="Цветущий луг" loading="lazy" width="900" height="1200">
+    </figure>
 
     <section class="sec place" aria-labelledby="place-title">
-      <h2 class="sec__title" id="place-title" data-reveal>Усадьба «Васильки»</h2>
-      <figure class="place__photo" data-reveal>
+      <h2 class="title" id="place-title">Усадьба «Васильки»</h2>
+      <figure class="page mount">
         <img src="../assets/invite/photos/m5-venue.webp" alt="Каменный дом и длинный накрытый стол во дворе" loading="lazy" width="1080" height="1440">
+        <span class="tape tape--c1" aria-hidden="true"></span>
+        <span class="tape tape--c2" aria-hidden="true"></span>
       </figure>
-      <p data-reveal>Тульская область, деревня Васильково, дом 14. Из Тулы в 13:00 идёт наш автобус, машины ставим у пруда.</p>
-      <canvas class="map" role="img" aria-label="Схема проезда" data-reveal data-seed="5"></canvas>
+      <p>Тульская область, деревня Васильково, дом 14. Из Тулы в 13:00 идёт наш автобус, машины ставим у пруда.</p>
       <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет место в Яндекс Картах.">Открыть в Яндекс Картах</button>
     </section>
 
     <section class="sec plan" aria-labelledby="plan-title">
-      <h2 class="sec__title" id="plan-title" data-reveal>Куда и когда идти</h2>
-      <ol class="signs">
-        <li data-reveal><time>14:00</time><h3>Сбор гостей</h3><p>Квас, лимонад и пироги от бабушки.</p></li>
-        <li data-reveal><time>14:40</time><h3>Церемония в поле</h3><p>Идти пять минут по тропинке.</p></li>
-        <li data-reveal><time>15:30</time><h3>Прогулка и венки</h3><p>Плетём прямо на месте.</p></li>
-        <li data-reveal><time>17:00</time><h3>Ужин</h3><p>Длинный стол под открытым небом.</p></li>
-        <li data-reveal><time>20:00</time><h3>Игры и танцы</h3><p>Лапта, ручеёк и магнитофон.</p></li>
-        <li data-reveal><time>22:30</time><h3>Костёр</h3><p>Пледы и зефир выдадим.</p></li>
+      <h2 class="title" id="plan-title">Куда и когда идти</h2>
+      <ol class="path">
+        <li><time>14:00</time><div><h3>Сбор гостей</h3><p>Квас, лимонад и пироги от бабушки.</p></div></li>
+        <li><time>14:40</time><div><h3>Церемония в поле</h3><p>Идти пять минут по тропинке.</p></div></li>
+        <li><time>15:30</time><div><h3>Прогулка и венки</h3><p>Плетём прямо на месте.</p></div></li>
+        <li><time>17:00</time><div><h3>Ужин</h3><p>Длинный стол под открытым небом.</p></div></li>
+        <li><time>20:00</time><div><h3>Игры и танцы</h3><p>Лапта, ручеёк и магнитофон.</p></div></li>
+        <li><time>22:30</time><div><h3>Костёр</h3><p>Пледы и зефир выдадим.</p></div></li>
       </ol>
     </section>
 
     <section class="sec dress" aria-labelledby="dress-title">
-      <h2 class="sec__title" id="dress-title" data-reveal>Что надеть</h2>
-      <p data-reveal>Всё, что растёт на лугу: выбирайте любой цвет отсюда.</p>
-      <ul class="blooms" data-reveal>
-        <li class="bloom bloom--poppy"><i></i>мак</li>
-        <li class="bloom bloom--corn"><i></i>василёк</li>
-        <li class="bloom bloom--butter"><i></i>лютик</li>
-        <li class="bloom bloom--grass"><i></i>трава</li>
-        <li class="bloom bloom--daisy"><i></i>ромашка</li>
+      <h2 class="title" id="dress-title">Что надеть</h2>
+      <p>Всё, что растёт на лугу: выбирайте любой цвет отсюда.</p>
+      <ul class="page swatches">
+        <li class="swatch"><img src="../assets/invite/art/press-pimpernel3.webp" alt="" loading="lazy">мак</li>
+        <li class="swatch"><img src="../assets/invite/art/press-mallow.webp" alt="" loading="lazy">василёк</li>
+        <li class="swatch"><img src="../assets/invite/art/press-mustard.webp" alt="" loading="lazy">лютик</li>
+        <li class="swatch"><img src="../assets/invite/art/press-fern.webp" alt="" loading="lazy">трава</li>
+        <li class="swatch"><img src="../assets/invite/art/press-pansy.webp" alt="" loading="lazy">ромашка</li>
       </ul>
     </section>
 
     <section class="sec wishes" aria-labelledby="wishes-title">
-      <h2 class="sec__title" id="wishes-title" data-reveal>Наши просьбы</h2>
+      <h2 class="title" id="wishes-title">Наши просьбы</h2>
       <ul class="tags">
-        <li data-reveal>Вместо букета подарите саженец: посадим аллею у деда.</li>
-        <li data-reveal>Конверт тоже подойдёт.</li>
-        <li data-reveal>Каблуки оставьте дома, земля мягкая.</li>
-        <li data-reveal>Возьмите кофту: вечером в поле прохладно.</li>
+        <li>Вместо букета подарите саженец: посадим аллею у деда.</li>
+        <li>Конверт тоже подойдёт.</li>
+        <li>Каблуки оставьте дома, земля мягкая.</li>
+        <li>Возьмите кофту: вечером в поле прохладно.</li>
       </ul>
     </section>
 
     <section class="sec form-sec" aria-labelledby="rsvp-title">
-      <h2 class="sec__title" id="rsvp-title" data-reveal>Придёте?</h2>
-      <p data-reveal>Напишите до <span data-fill="deadline">6 мая</span>, чтобы на всех хватило пирогов.</p>
-      <div class="sheet" data-reveal>
+      <div class="page form-page">
+        <h2 class="title" id="rsvp-title">Придёте?</h2>
+        <p>Напишите до <span data-fill="deadline">6 мая</span>, чтобы на всех хватило пирогов.</p>
         <form class="rsvp" data-rsvp novalidate>
           <div class="field">
             <label for="name">Как вас зовут</label>
@@ -170,9 +203,9 @@
     </section>
 
     <section class="sec contacts" aria-labelledby="contacts-title">
-      <h2 class="sec__title" id="contacts-title" data-reveal>Вопросы?</h2>
-      <p data-reveal>Сестра невесты Ася поможет с автобусом и ночлегом.</p>
-      <div class="contacts__row" data-reveal>
+      <h2 class="title" id="contacts-title">Вопросы?</h2>
+      <p>Сестра невесты Ася поможет с автобусом и ночлегом.</p>
+      <div class="contacts__row">
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Аси.">Позвонить Асе</button>
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
       </div>
@@ -180,9 +213,9 @@
 
     <footer class="foot">
       <img class="foot__photo" src="../assets/invite/photos/m5-field.webp" alt="" loading="lazy" width="1080" height="1620">
-      <div class="foot__body sec">
-        <p class="foot__sign" data-reveal>До встречи в поле!</p>
-        <p class="foot__names" data-reveal>Варвара и Глеб</p>
+      <div class="page foot__page">
+        <p class="hand foot__sign">До встречи в поле!</p>
+        <p class="foot__names">Варвара и Глеб</p>
         <div class="foot__links">
           <a class="btn" href="../?maket=5#order">Хочу такое приглашение</a>
           <a href="../?to=variants#variants">Посмотреть другие макеты</a>

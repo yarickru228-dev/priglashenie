@@ -1,139 +1,270 @@
-/* Макет 3 «Танец цветов»: акварельный сад на плотной бумаге. */
+/* Макет 3 «Танец цветов»: гравюры Редуте, которые кружатся вокруг имён. */
 :root {
-  --paper: #fbf9f4;
-  --ink: #3b2237;
-  --accent: #a83b50;
-  --muted: #6d5868;
-  --line: rgba(59, 34, 55, 0.18);
-  --field: #fffefb;
-  --field-ink: #3b2237;
-  --btn-bg: #a83b50;
-  --btn-ink: #fffdfb;
-  --radius: 16px;
-  --font-display: "Yeseva One", serif;
-  --font-body: "Alice", Georgia, serif;
+  --paper: #fbf8f1;
+  --ink: #2e3b2b;
+  --muted: #5b6852;
+  --accent: #2f4a32;
+  --line: rgba(46, 59, 43, 0.22);
+  --field: rgba(255, 255, 255, 0.55);
+  --field-ink: #243022;
+  --btn-bg: #33492f;
+  --btn-ink: #fbf8f1;
+  --radius: 999px;
+  --font-display: "Great Vibes", cursive;
+  --font-body: "EB Garamond", Georgia, serif;
 }
-body { font-size: 17px; }
-.sec__title { text-align: center; color: var(--ink); font-size: calc(var(--u) * 9.6); line-height: 1.12; }
-.lead { text-align: center; max-width: 30ch; margin: 0 auto; }
+body { background: #e9e3d5; }
+.invite,
+.cover { background: var(--paper) url(../assets/invite/art/paper-cream.webp) center top / 520px; }
+.invite { font-size: 19px; line-height: 1.55; }
+.sec { padding: calc(var(--u) * 18) calc(var(--u) * 8); text-align: center; }
+.sec p { text-wrap: pretty; }
+.script {
+  font: 400 calc(var(--u) * 13.4) / 1.04 var(--font-display);
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: calc(var(--u) * 5);
+}
+.btn { font: 500 17px / 1 var(--font-body); letter-spacing: 0.01em; }
 
-canvas[data-paint] { width: 100%; height: 100%; }
-html.js canvas[data-paint] { clip-path: circle(0% at 50% 50%); transition: clip-path 1.6s var(--ease-out); }
-html.js canvas[data-paint].is-painted { clip-path: circle(80% at 50% 50%); }
+/* ---------- цветы ---------- */
+.fl {
+  --ox: 0.5;
+  --ar: 1.3;
+  --r: 0deg;
+  position: absolute;
+  left: calc(var(--x) - var(--ox) * var(--w));
+  top: calc(var(--y) - var(--ar) * var(--w));
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  transform-origin: calc(var(--ox) * 100%) 100%;
+  transform: rotate(var(--r));
+  pointer-events: none;
+}
+.c-rose, .h-rose { --ox: 0.46; --ar: 1.14; }
+.c-banksia, .h-banksia { --ox: 0.42; --ar: 1.312; }
+.c-iris, .h-iris { --ox: 0.57; --ar: 1.723; }
+.c-anemone, .h-anemone { --ox: 0.38; --ar: 1.392; }
+.c-hibiscus, .h-hibiscus { --ox: 0.42; --ar: 1.48; }
+.c-forget, .h-forget { --ox: 0.4; --ar: 1.488; }
 
-/* У заглавных в Marck Script большой правый отступ, прижимаем. */
-.cap { font-weight: 400; margin-right: -0.1em; }
-.cap--s { margin-right: -0.05em; }
+/* на обложке букет плотный и заходит за края */
+.c-rose     { --x: 1%;   --y: -3%;  --w: calc(var(--u) * 72); --r: 146deg; }
+.c-banksia  { --x: 99%;  --y: -4%;  --w: calc(var(--u) * 58); --r: -150deg; }
+.c-forget   { --x: -15%; --y: 63%;  --w: calc(var(--u) * 34); --r: 62deg; }
+.c-hibiscus { --x: 118%; --y: 64%;  --w: calc(var(--u) * 42); --r: -64deg; }
+.c-iris     { --x: 9%;   --y: 107%; --w: calc(var(--u) * 45); --r: 19deg; }
+.c-anemone  { --x: 90%;  --y: 107%; --w: calc(var(--u) * 66); --r: -22deg; }
+
+/* на первом экране цветы расступаются к краям */
+.h-rose     { --x: -9%;  --y: -5%;  --w: calc(var(--u) * 62); --r: 137deg; }
+.h-banksia  { --x: 108%; --y: -1%;  --w: calc(var(--u) * 48); --r: -131deg; }
+.h-forget   { --x: -16%; --y: 80%;  --w: calc(var(--u) * 30); --r: 72deg; }
+.h-hibiscus { --x: 118%; --y: 82%;  --w: calc(var(--u) * 34); --r: -54deg; }
+.h-iris     { --x: 4%;   --y: 108%; --w: calc(var(--u) * 39); --r: 9deg; }
+.h-anemone  { --x: 95%;  --y: 107%; --w: calc(var(--u) * 58); --r: -13deg; }
 
 /* ---------- обложка ---------- */
-.cover { background: var(--paper); }
-.cover__petals { pointer-events: none; }
+.cover__stage {
+  /* на низких и широких экранах цветы мельче, чтобы не лезли на имена */
+  --u: min(1vw, 4.8px, var(--svh) * 0.44);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 480px);
+  transform: translateX(-50%);
+  overflow: hidden;
+}
 .cover__text {
   position: absolute;
-  inset: 0 0 calc(var(--svh) * 8);
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-52%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  color: var(--ink);
+}
+.cover__names { font: 400 min(23vw, 104px, 11.4vh) / 0.86 var(--font-display); }
+.cover__names span { display: block; }
+.cover__names i { display: block; font-style: normal; font-size: 0.5em; line-height: 1.2; }
+.cover__date { margin: 3vh 0 4vh; font: italic 400 20px / 1.2 var(--font-body); }
+
+/* ---------- первый экран ---------- */
+.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 560px; overflow: hidden; }
+.hero__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-54%);
+  padding: 0 calc(var(--u) * 8);
+  text-align: center;
+}
+.hero__names { font: 400 calc(var(--u) * 20) / 0.92 var(--font-display); }
+.hero__names span { display: block; }
+.hero__names i { display: block; font-style: normal; font-size: 0.48em; line-height: 1.25; }
+.hero__pre { margin-top: calc(var(--u) * 5); font: italic 400 19px / 1.3 var(--font-body); color: var(--muted); }
+.hero__date { margin-top: calc(var(--u) * 3); font: 500 calc(var(--u) * 6.6) / 1.2 var(--font-body); }
+
+/* ---------- приветствие ---------- */
+.greet { padding-top: calc(var(--u) * 8); }
+.greet__sprig { width: calc(var(--u) * 26); margin: 0 auto calc(var(--u) * 2); transform: rotate(14deg); }
+.greet p { max-width: 31ch; margin: 0 auto; }
+
+/* ---------- три сезона ---------- */
+.story { padding: calc(var(--u) * 6) 0 calc(var(--u) * 10); overflow: hidden; }
+.story > .script { padding: 0 calc(var(--u) * 8); }
+.seasons { display: grid; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 6); }
+.season { position: relative; min-height: calc(var(--u) * 74); display: flex; align-items: center; }
+.season__fl { position: absolute; width: calc(var(--u) * 52); max-width: none; transform-origin: 40% 100%; }
+.season__fl--blossom { left: calc(var(--u) * -6); bottom: 0; }
+.season__fl--gladiolus { right: calc(var(--u) * -3); bottom: calc(var(--u) * -4); width: calc(var(--u) * 46); }
+.season__fl--hibiscus { left: calc(var(--u) * -6); bottom: 0; }
+.season__text { margin-left: 46%; padding-right: calc(var(--u) * 7); font-size: 18px; line-height: 1.45; }
+.season--flip .season__text { margin-left: 0; margin-right: 44%; padding: 0 0 0 calc(var(--u) * 8); text-align: right; }
+.season__when { font: 400 calc(var(--u) * 10.4) / 1.2 var(--font-display); margin-bottom: 4px; }
+
+/* ---------- календарь ---------- */
+.when__day { margin-top: calc(var(--u) * -3); margin-bottom: calc(var(--u) * 9); font-style: italic; }
+.cal__month { font: 500 calc(var(--u) * 6) / 1.2 var(--font-body); margin-bottom: calc(var(--u) * 5); }
+.cal__wd { font-size: 16px; color: var(--ink); text-transform: none; letter-spacing: 0; font-style: italic; }
+.cal__day { font-size: 18px; }
+.cal__day.is-weekend { color: #9a5a5f; }
+.cal__day.is-wedding { color: var(--ink); font-weight: 700; font-size: 21px; }
+.cal__bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 165%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  filter: saturate(1.5) drop-shadow(0 3px 5px rgba(60, 40, 30, 0.18));
+}
+
+/* ---------- отсчёт: венок кружится вместе с прокруткой ---------- */
+.until { padding: calc(var(--u) * 12) 0 calc(var(--u) * 16); text-align: center; overflow: hidden; }
+.waltz { position: relative; width: calc(var(--u) * 92); margin: calc(var(--u) * 2) auto 0; aspect-ratio: 1; }
+.waltz__ring { position: absolute; inset: 0; }
+.waltz__b {
+  position: absolute;
+  width: calc(var(--u) * 26);
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  margin: calc(var(--u) * -13) 0 0 calc(var(--u) * -13);
+  height: calc(var(--u) * 26);
+  object-fit: contain;
+  --a: 0deg;
+  --d: calc(var(--u) * 34);
+  transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(calc(var(--a) * -0.7));
+}
+.waltz__b--1 { --a: 0deg; }
+.waltz__b--2 { --a: 60deg; }
+.waltz__b--3 { --a: 120deg; }
+.waltz__b--4 { --a: 180deg; }
+.waltz__b--5 { --a: 240deg; }
+.waltz__b--6 { --a: 300deg; }
+.waltz__days {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
 }
-.cover__pre { font-size: 15px; color: var(--muted); }
-.cover__names { display: grid; justify-items: center; margin: 4px 0 8px; font: 400 calc(var(--u) * 19) / 1.02 "Marck Script", cursive; }
-.cover__names span { display: block; padding: 0 0.1em; }
-.cover__and { font-size: 0.42em; color: var(--accent); }
-.cover__date { font: 400 calc(var(--u) * 4.8) / 1.2 "Yeseva One", serif; }
-.cover__bottom { position: absolute; left: 0; right: 0; bottom: calc(calc(var(--svh) * 13) + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; }
-
-/* ---------- первый экран ---------- */
-.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 580px; overflow: hidden; display: grid; place-items: center; text-align: center; }
-.hero__garden, .hero__petals { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__petals { pointer-events: none; }
-.hero__text { position: relative; z-index: 1; padding: 0 20px; }
-.hero__pre { font-size: 16px; color: var(--muted); }
-.hero__names { display: grid; justify-items: center; margin: 8px 0 14px; font: 400 calc(var(--u) * 22) / 1 "Marck Script", cursive; }
-.hero__names span { display: block; padding: 0 0.1em; }
-.hero__and { font-size: 0.4em; color: var(--accent); }
-.hero__date { font: 400 calc(var(--u) * 7.6) / 1.2 var(--font-display); }
-.hero__date small { display: block; font-size: 0.55em; color: var(--muted); }
-html.js .hero__pre, html.js .hero__names span, html.js .hero__date { opacity: 0; }
-
-/* ---------- приветствие ---------- */
-.greet { text-align: center; padding-top: calc(var(--u) * 12); }
-.sprig { width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin: 0 auto calc(var(--u) * 4); }
-
-/* ---------- сезоны ---------- */
-.story { padding-top: 0; }
-.seasons { display: grid; gap: calc(var(--u) * 11); }
-.seasons li { display: grid; grid-template-columns: calc(var(--u) * 27) 1fr; column-gap: calc(var(--u) * 5); align-items: center; }
-.seasons li:nth-child(even) { grid-template-columns: 1fr calc(var(--u) * 27); text-align: right; }
-.seasons__flower { grid-row: span 2; width: calc(var(--u) * 27); height: calc(var(--u) * 27); }
-.seasons li:nth-child(even) .seasons__flower { grid-column: 2; grid-row: 1 / span 2; }
-.seasons li:nth-child(even) p { grid-column: 1; }
-.seasons__when { font: 400 calc(var(--u) * 7.6) / 1.1 "Marck Script", cursive; color: var(--accent); align-self: end; }
-.seasons li p:last-child { align-self: start; font-size: 16px; }
-
-/* ---------- календарь ---------- */
-.when { padding-top: calc(var(--u) * 8); }
-.garland { height: calc(var(--u) * 22); margin: 0 calc(var(--u) * -3) calc(var(--u) * 2); }
-.cal__month { font: 400 calc(var(--u) * 9) / 1 "Marck Script", cursive; color: var(--accent); margin-bottom: calc(var(--u) * 6); }
-.cal__day { font-size: 16px; }
-.cal__day.is-weekend { color: #a83b50; }
-.cal__day.is-wedding { font: 400 20px/1 var(--font-display); }
-.day-ring { position: absolute; left: -26%; top: -24%; width: 152%; height: 148%; max-width: none; opacity: 0; transition: opacity 0.8s; }
-.day-ring.is-painted { opacity: 1; }
-.when__day { margin-top: calc(var(--u) * 7); text-align: center; color: var(--muted); }
-
-/* ---------- отсчёт ---------- */
-.until { padding-top: 0; }
-.blots > div { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.blots canvas { position: absolute; inset: -14%; width: 128%; height: 128%; max-width: none; }
-.blots [data-num] { position: relative; font: 400 calc(var(--u) * 9) / 1.05 var(--font-display); }
-.blots [data-label] { position: relative; font-size: 12px; }
-
-/* ---------- место ---------- */
-.place { text-align: center; }
-.place__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-.place .lead { margin-top: calc(var(--u) * 5); }
-.place .map {
-  --map-bg: #f4eee2; --map-block: #ebe2d0; --map-road: #fffdf8; --map-main: #fff; --map-water: #b7cdea; --map-park: #cddfc4; --map-pin: #a83b50; --map-dot: #fff;
-  margin: calc(var(--u) * 7) 0;
+.waltz__days [data-num] { font: 400 calc(var(--u) * 24) / 0.9 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+.waltz__days [data-label] { font: italic 400 20px / 1.2 var(--font-body); color: var(--muted); }
+.waltz__rest {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--u) * 6);
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(var(--u) * 7);
+  white-space: nowrap;
 }
+.waltz__rest [data-num] { font: 500 calc(var(--u) * 8) / 1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+.waltz__rest [data-num],
+.waltz__rest [data-label] { display: block; }
+.waltz__rest > div { min-width: calc(var(--u) * 19); }
+.waltz__rest [data-label] { font: italic 400 16px / 1.4 var(--font-body); color: var(--muted); }
+.until .waltz { margin-bottom: calc(var(--u) * 18); }
 
-/* ---------- программа ---------- */
-.plan__box { position: relative; }
-.day__vine { position: absolute; left: 0; top: 0; width: 56px; height: 100%; }
-.day { display: grid; gap: calc(var(--u) * 9); }
-.day li { padding-left: 72px; }
-.day time { display: block; font: 400 calc(var(--u) * 7.2) / 1.2 var(--font-display); color: var(--accent); }
-.day h3 { font-size: 18px; font-weight: 400; margin: 2px 0; }
-.day p { font-size: 15px; color: var(--muted); }
+/* ---------- оттиски фотографий ---------- */
+.plate { padding: 9px; border: 1px solid var(--line); background: #fffdf8; box-shadow: 0 24px 40px -18px rgba(46, 59, 43, 0.35); margin: 0 auto calc(var(--u) * 8); }
+.plate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.plate--small { width: 82%; margin: calc(var(--u) * 11) auto 0; transform: rotate(-1.6deg); }
+.place .btn { margin-top: calc(var(--u) * 7); }
 
-/* ---------- дресс-код ---------- */
-.paints { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 2) calc(var(--u) * 4); margin-top: calc(var(--u) * 8); }
-.paints li { width: calc(var(--u) * 24); text-align: center; font: 400 calc(var(--u) * 5.6) / 1.1 "Marck Script", cursive; }
-.paints canvas { aspect-ratio: 1; height: auto; }
+/* ---------- бальная карточка ---------- */
+.plan { padding-left: calc(var(--u) * 5); padding-right: calc(var(--u) * 5); }
+.card {
+  position: relative;
+  padding: calc(var(--u) * 16) calc(var(--u) * 6) calc(var(--u) * 9);
+  background: #fffdf7;
+  border: 1px solid rgba(46, 59, 43, 0.4);
+  outline: 1px solid rgba(46, 59, 43, 0.4);
+  outline-offset: -6px;
+  box-shadow: 0 30px 46px -22px rgba(46, 59, 43, 0.4);
+  text-align: left;
+}
+.card__bloom {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * -22);
+  width: calc(var(--u) * 27);
+  transform: translateX(-42%) rotate(8deg);
+}
+.card .script { margin-bottom: calc(var(--u) * 7); }
+.day li { padding: calc(var(--u) * 2.6) 0; }
+.day__row { display: flex; align-items: baseline; gap: 8px; }
+.day__row h3 { font: 500 20px / 1.3 var(--font-body); }
+.day__row span { flex: 1; min-width: 18px; border-bottom: 2px dotted rgba(46, 59, 43, 0.35); transform: translateY(-4px); }
+.day__row time { font: italic 500 20px / 1.3 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+.day p { font-size: 16px; line-height: 1.4; color: var(--muted); }
 
-/* ---------- просьбы ---------- */
-.asks { display: grid; gap: calc(var(--u) * 5); }
-.asks li { padding: calc(var(--u) * 5) calc(var(--u) * 6); text-align: center; border-radius: 40px 28px 44px 30px / 30px 44px 28px 40px; background: #fff; box-shadow: 0 16px 30px rgba(59, 34, 55, 0.07); }
-.asks li:nth-child(2) { border-radius: 30px 46px 28px 42px / 44px 30px 40px 28px; }
-.wishes__photo { width: 74%; margin: calc(var(--u) * 10) auto 0; }
-.wishes__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+/* ---------- цвета сада ---------- */
+.dress p { max-width: 30ch; margin: 0 auto; }
+.blooms { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--u) * 5) calc(var(--u) * 2); margin-top: calc(var(--u) * 9); }
+.bloom { grid-column: span 2; display: grid; justify-items: center; align-content: end; gap: 6px; font: italic 400 18px / 1.2 var(--font-body); }
+.bloom img { width: 100%; height: calc(var(--u) * 27); object-fit: contain; filter: drop-shadow(0 8px 8px rgba(60, 50, 30, 0.16)); }
+.bloom:nth-child(4) { grid-column: 2 / span 2; }
+.bloom:nth-child(5) { grid-column: 4 / span 2; }
+.bloom--peony img { filter: saturate(1.9) hue-rotate(-6deg) drop-shadow(0 8px 8px rgba(60, 50, 30, 0.16)); }
+.bloom--mustard img { filter: saturate(2.2) hue-rotate(-12deg) brightness(0.93) drop-shadow(0 8px 8px rgba(60, 50, 30, 0.16)); }
 
-/* ---------- анкета ---------- */
-.sheet { margin-top: calc(var(--u) * 9); padding: calc(var(--u) * 8) calc(var(--u) * 6); background: #fff; border-radius: 28px; box-shadow: 0 24px 50px rgba(59, 34, 55, 0.09); }
-.sheet .btn { width: 100%; }
-.rsvp__done { text-align: center; }
-.rsvp__big { font: 400 calc(var(--u) * 14) / 1.2 "Marck Script", cursive; color: var(--accent); }
-
-/* ---------- контакты и подвал ---------- */
-.contacts { text-align: center; }
-.contacts .sec__title { font-size: calc(var(--u) * 8); }
+/* ---------- просьбы и анкета ---------- */
+.asks { display: grid; gap: calc(var(--u) * 6); }
+.asks li { max-width: 30ch; margin: 0 auto; }
+.asks li + li { border-top: 1px solid var(--line); padding-top: calc(var(--u) * 6); width: 100%; }
+.form-sec > p { margin-bottom: calc(var(--u) * 8); }
+.rsvp { text-align: left; }
+.field input,
+.field textarea { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-family: var(--font-body); font-size: 19px; }
+.field input:focus-visible { outline: 0; border-bottom: 2px solid var(--accent); }
+.field input[aria-invalid="true"] { border-bottom: 2px solid #a0282e; }
+.choices--two { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.rsvp legend,
+.field > label { font: italic 400 19px / 1.3 var(--font-body); }
+.rsvp .btn { width: 100%; }
+.rsvp__big { font: 400 calc(var(--u) * 16) / 1.2 var(--font-display); }
 .contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
-.contacts__row .btn { color: var(--ink); }
-.foot { padding-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 15 + env(safe-area-inset-bottom, 0px)); }
-.foot__paint { height: calc(var(--u) * 24); margin-bottom: calc(var(--u) * 5); }
-.foot__sign { font: 400 calc(var(--u) * 12) / 1.1 "Marck Script", cursive; color: var(--accent); }
-.foot__names { margin-top: 8px; font-family: var(--font-display); }
+
+/* ---------- подвал: сад снизу ---------- */
+.foot { position: relative; overflow: hidden; }
+.foot__garden { position: relative; height: calc(var(--u) * 96); }
+.g { position: absolute; bottom: 0; max-width: none; transform-origin: 50% 100%; }
+.g--1 { left: calc(var(--u) * -8); width: calc(var(--u) * 40); transform: rotate(-14deg); }
+.g--2 { left: calc(var(--u) * 12); width: calc(var(--u) * 46); transform: rotate(-6deg); }
+.g--4 { left: calc(var(--u) * 38); width: calc(var(--u) * 42); transform: rotate(4deg); }
+.g--3 { right: calc(var(--u) * 2); width: calc(var(--u) * 52); transform: rotate(10deg); }
+.g--5 { right: calc(var(--u) * -14); width: calc(var(--u) * 48); transform: rotate(18deg); }
+.foot__body { padding-top: calc(var(--u) * 9); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); }
+.foot__sign { margin-bottom: 6px; }
+.foot__names { font-style: italic; }

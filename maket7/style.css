@@ -1,144 +1,247 @@
-/* Макет 7 «Завораживающие блёстки»: ночь, золото, живые искры. */
+/* Макет 7 «Завораживающие блёстки»: чёрный бархат, вихрь настоящих золотых блёсток, сусальное золото. */
 :root {
-  --paper: #07080c;
-  --ink: #ece4d3;
-  --accent: #e3c27e;
-  --muted: #a59d8d;
-  --line: rgba(227, 194, 126, 0.24);
-  --field: rgba(255, 255, 255, 0.04);
-  --field-ink: #f4ecdb;
-  --btn-bg: #e3c27e;
-  --btn-ink: #1a1408;
-  --radius: 4px;
-  --font-display: "Prata", serif;
-  --font-body: "Onest", system-ui, sans-serif;
-  --gold: #e8cc8d;
+  --paper: #0a0908;
+  --ink: #e8dcc2;
+  --muted: #a89a7c;
+  --accent: #d6ad5a;
+  --line: rgba(214, 173, 90, 0.32);
+  --field: rgba(232, 220, 194, 0.04);
+  --field-ink: #f3e9d4;
+  --btn-bg: #d6ad5a;
+  --btn-ink: #1a1307;
+  --radius: 2px;
+  --font-display: "Vetrino", "Tenor Sans", serif;
+  --font-body: "Tenor Sans", system-ui, sans-serif;
 }
 html { color-scheme: dark; }
-body { font-weight: 300; }
-.invite { background: var(--paper); }
-.sec { text-align: center; }
-.sec__title { color: var(--gold); font-size: calc(var(--u) * 8.4); line-height: 1.18; }
-.sec p { max-width: 32ch; margin-left: auto; margin-right: auto; }
-.btn { border-radius: 2px; font-weight: 500; }
-.btn--line { color: var(--gold); }
+body { font-size: 17px; line-height: 1.6; }
+.invite { background: #0a0908; }
+.btn { font: 400 16px / 1 var(--font-body); letter-spacing: 0.01em; }
 
-/* ---------- обложка ---------- */
-.cover { background: #07080c; }
-.glitter { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover__text { position: absolute; left: 0; right: 0; bottom: calc(calc(var(--svh) * 19) + env(safe-area-inset-bottom, 0px)); text-align: center; pointer-events: none; }
-.cover__names { font: 400 calc(var(--u) * 10.5) / 1.3 "Great Vibes", cursive; color: var(--gold); }
-.cover__names span { font-size: 0.65em; }
-.cover__date { margin-top: 4px; font-size: 13px; letter-spacing: 0.24em; color: var(--muted); }
-.cover__open { position: absolute; left: 50%; bottom: calc(calc(var(--svh) * 7) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); white-space: nowrap; }
-.cover__open:active { transform: translateX(-50%) scale(0.97); }
-.no-gl .cover { background: url(../assets/invite/photos/m7-night.webp) center / cover; }
+/* буквы из сусального золота: настоящая фактура внутри контура букв */
+.foil {
+  background: #d8b056 url(../assets/invite/art/goldleaf.webp) center / 520px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: saturate(0.82) brightness(1.12);
+}
+.title {
+  font: 400 calc(var(--u) * 9.4) / 1.12 var(--font-display);
+  color: #e5c57f;
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: calc(var(--u) * 7);
+}
+.lead { max-width: 32ch; margin: 0 auto calc(var(--u) * 8); text-align: center; color: var(--muted); }
 
-/* ---------- первый экран ---------- */
-.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 600px; overflow: hidden; text-align: center; }
-.hero__night { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 8, 12, 0.6), rgba(7, 8, 12, 0.45) 36%, rgba(7, 8, 12, 0) 56%, rgba(7, 8, 12, 0) 72%, #07080c); pointer-events: none; }
-.hero .glitter { z-index: 1; pointer-events: none; }
-.hero__text { position: relative; z-index: 2; padding-top: calc(calc(var(--svh) * 9) + env(safe-area-inset-top, 0px)); }
-.hero__pre { font-size: 14px; letter-spacing: 0.04em; color: #e8e1d2; }
-.hero__names { display: flex; flex-direction: column; margin-top: 10px; font: 400 calc(var(--u) * 17) / 1.1 "Great Vibes", cursive; color: var(--gold); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
-.hero__names em { font-style: normal; font-size: 0.55em; line-height: 0.9; }
-.hero__date { margin-top: 14px; font: 400 18px/1 var(--font-display); letter-spacing: 0.18em; color: #f4ecdb; }
-html.js .hero__text > *, html.js .hero__names > * { opacity: 0; }
-html.js .hero__text > .hero__names { opacity: 1; }
+/* ---------- обложка: бархатный занавес ---------- */
+.cover { background: transparent; }
+.drape {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 50.6%;
+  background: #0d0c0d url(../assets/invite/art/velvet.webp) center / cover;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+.drape--l { left: 0; transform-origin: 0 50%; }
+.drape--r { right: 0; transform-origin: 100% 50%; background-position: 72% center; }
+.cover__glint {
+  position: absolute;
+  inset: 0;
+  background: url(../assets/invite/art/glint.webp) center / auto 100% no-repeat;
+  translate: 0 13%;
+  animation: glint 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes glint { to { transform: translate3d(-12px, -8px, 0) scale(1.06); } }
+.cover__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(70% 40% at 50% 50%, rgba(5, 4, 4, 0.72), rgba(5, 4, 4, 0));
+}
+.cover__names { font: 400 min(15vw, 66px, 9vh) / 1.06 var(--font-display); }
+.cover__names i { display: block; font-style: normal; font-size: 0.5em; line-height: 1.5; }
+.cover__date { letter-spacing: 0.08em; color: #d9c79f; }
+.cover__open { margin-top: 3vh; background: transparent; color: #f0d9a2; border: 1px solid rgba(214, 173, 90, 0.8); }
 
-/* ---------- созвездие ---------- */
-.sky { position: relative; margin-top: calc(var(--u) * 6); }
-.sky__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sky__lines path { fill: none; stroke: var(--gold); stroke-width: 1; opacity: 0.7; }
-html.js .sky__lines path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.sky__lines circle { fill: var(--gold); opacity: 0.75; }
-.sky ol { display: grid; gap: calc(var(--u) * 16); }
-.star { position: relative; width: 70%; padding-left: 30px; text-align: left; }
-.star--right { justify-self: end; padding: 0 30px 0 0; text-align: right; }
-.star i { position: absolute; z-index: 1; left: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff8e4 0 25%, var(--gold) 45%, rgba(232, 204, 141, 0) 72%); box-shadow: 0 0 14px 4px rgba(232, 204, 141, 0.28); }
-.star--right i { left: auto; right: 0; }
-.star__year { font: 400 calc(var(--u) * 8) / 1.1 var(--font-display); color: var(--gold); margin-bottom: 4px; }
-.sec .star p { margin-left: 0; margin-right: 0; font-size: 15px; }
+/* ---------- первый экран: вихрь ---------- */
+.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 620px; overflow: hidden; }
+.vortex {
+  position: absolute;
+  left: 50%;
+  top: 37%;
+  width: 138%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 42%, transparent 92%);
+  mask-image: radial-gradient(closest-side, #000 42%, transparent 92%);
+}
+.vortex__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.24) brightness(0.88);
+  animation: swirl 70s linear infinite;
+}
+@keyframes swirl {
+  from { transform: rotate(0deg) scale(1.3); }
+  to { transform: rotate(360deg) scale(1.3); }
+}
+.hero__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: calc(var(--u) * 20) calc(var(--u) * 6) calc(var(--u) * 12 + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  background: linear-gradient(rgba(10, 9, 8, 0), rgba(10, 9, 8, 0.82) 30%, #0a0908 92%);
+}
+.hero__pre { color: #d9c79f; }
+.hero__names { font: 400 calc(var(--u) * 15.4) / 1.04 var(--font-display); margin: calc(var(--u) * 4) 0; }
+.hero__names span { display: block; }
+.hero__names i { display: block; font-style: normal; font-size: 0.46em; line-height: 1.5; }
+.hero__date { font-size: calc(var(--u) * 5.2); letter-spacing: 0.16em; color: var(--ink); }
+
+/* ---------- ночное небо и приветствие ---------- */
+.night { position: relative; }
+.night__sky { width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent); }
+.night__text { position: relative; margin-top: calc(var(--u) * -18); padding: 0 calc(var(--u) * 8) calc(var(--u) * 14); text-align: center; }
+.night__text p { max-width: 30ch; margin: 0 auto; }
+
+/* ---------- созвездие: главы сменяются по прокрутке ---------- */
+.chapters { height: calc(var(--svh) * 340); }
+.chapters__stage { position: sticky; top: 0; height: calc(var(--svh) * 100); overflow: hidden; }
+.chapters__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+.chapters .title { position: absolute; z-index: 1; left: 6%; right: 6%; top: 11%; }
+.chapters__list { position: absolute; inset: 0; }
+.chapters__list li {
+  position: absolute;
+  left: calc(var(--u) * 8);
+  right: calc(var(--u) * 8);
+  top: 34%;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.chapters__list li.is-on { opacity: 1; transform: none; }
+.chapters__list li.is-past { transform: translate3d(0, -40px, 0); }
+.chapters__year { font: 400 calc(var(--u) * 30) / 1 var(--font-display); }
+.chapters__list p:last-child { max-width: 24ch; margin: calc(var(--u) * 5) auto 0; font-size: 19px; }
+.chapters__dots { position: absolute; left: 0; right: 0; bottom: 9%; display: flex; justify-content: center; gap: 18px; }
+.chapters__dots i { width: 8px; height: 8px; rotate: 45deg; background: rgba(214, 173, 90, 0.28); transition: background-color 0.4s, scale 0.4s var(--ease-out); }
+.chapters__dots i.is-on { background: #e9c775; scale: 1.35; }
+html.preview .chapters { height: auto; }
+html.preview .chapters__stage { position: relative; height: auto; padding: 80px 0; }
+html.preview .chapters .title, html.preview .chapters__list { position: static; }
+html.preview .chapters__list li { position: static; opacity: 1; transform: none; margin-top: 40px; }
 
 /* ---------- дата ---------- */
-.cal__month { font: 400 calc(var(--u) * 6.6) / 1 var(--font-display); color: var(--gold); margin-bottom: calc(var(--u) * 6); }
-.cal__day { font-size: 15px; }
-.cal__day.is-weekend { color: #c9b07c; }
-.cal__day.is-wedding { color: #191207; font-weight: 700; }
-.spark { position: absolute; left: -22%; top: -22%; width: 144%; height: 144%; max-width: none; fill: var(--gold); animation: spark 3.2s var(--ease-in-out) infinite; }
-.cal__day.is-wedding::before { content: ""; position: absolute; inset: 16%; border-radius: 50%; background: var(--gold); }
-@keyframes spark { 0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.55; } 50% { transform: scale(1.08) rotate(12deg); opacity: 0.95; } }
-.when__day { margin-top: calc(var(--u) * 7); color: var(--muted); }
+.cal__month { font: 400 calc(var(--u) * 7) / 1.3 var(--font-display); color: var(--ink); margin-bottom: calc(var(--u) * 5); }
+.cal__wd { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: 14px; }
+.cal__day { font-size: 16px; color: var(--ink); }
+.cal__day.is-weekend { color: #cda35c; }
+.cal__day.is-wedding { color: #1a1204; font-weight: 700; }
+.cal__gold {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: url(../assets/invite/art/gold-disc.webp) center / cover;
+  box-shadow: inset 0 1px 2px rgba(255, 243, 200, 0.7), inset 0 -2px 4px rgba(90, 58, 4, 0.55);
+}
+.when__day { margin-top: calc(var(--u) * 7); text-align: center; color: var(--muted); }
 
-/* ---------- кольца отсчёта ---------- */
-.until { padding-top: 0; }
-.rings { gap: 8px; }
-.ring { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke: rgba(227, 194, 126, 0.18); stroke-width: 1.5; }
-.ring .ring__arc { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s var(--ease-out); }
-.ring [data-num] { font: 400 calc(var(--u) * 6.4) / 1 var(--font-display); color: #f4ecdb; }
-.rings [data-label] { margin-top: 8px; color: var(--muted); font-size: 12px; }
+/* ---------- отсчёт: золотые монеты ---------- */
+.coins { grid-template-columns: repeat(2, 1fr); gap: calc(var(--u) * 8) calc(var(--u) * 4); justify-items: center; }
+.coins > div { display: grid; justify-items: center; gap: 10px; }
+.coin {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 35);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url(../assets/invite/art/gold-disc.webp) center / cover;
+  box-shadow: inset 0 0 0 5px rgba(120, 82, 12, 0.35), inset 0 2px 3px rgba(255, 244, 206, 0.8), 0 14px 24px -12px rgba(0, 0, 0, 0.9);
+  color: #1d1404;
+}
+.coin [data-num] { font: 400 calc(var(--u) * 12) / 1 var(--font-display); }
+.coins [data-label] { color: var(--muted); font-size: 14px; }
 
 /* ---------- место ---------- */
-.place__photo { position: relative; margin: 0 auto calc(var(--u) * 8); width: 86%; padding: 9px; border: 1px solid var(--line); border-radius: 200px 200px 2px 2px; }
-.place__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 190px 190px 0 0; }
-.place .map {
-  --map-bg: #111319; --map-block: #191c25; --map-road: #2a2e3a; --map-main: #5b5137; --map-water: #1c2a45; --map-park: #16231c; --map-pin: #e3c27e; --map-dot: #07080c;
-  margin: calc(var(--u) * 7) 0;
-  border: 1px solid var(--line);
+.place { text-align: center; }
+.frame { margin: 0 calc(var(--u) * 2) calc(var(--u) * 8); padding: 9px; border: 1px solid var(--accent); outline: 1px solid rgba(214, 173, 90, 0.4); outline-offset: 6px; }
+.frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.place p { max-width: 30ch; margin: 0 auto calc(var(--u) * 7); }
+
+/* ---------- программа: золотая нить ---------- */
+.path { position: relative; padding-left: calc(var(--u) * 10); }
+.path__thread {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: url(../assets/invite/art/goldleaf.webp) center / 200px;
+  transform-origin: 50% 0;
 }
+.path li { position: relative; padding-bottom: calc(var(--u) * 9); }
+.path li:last-child { padding-bottom: 0; }
+.path li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * -10 + 1px);
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  background: url(../assets/invite/art/gold-disc.webp) center / cover;
+}
+.path time { font: 400 calc(var(--u) * 8.6) / 1.1 var(--font-display); color: #e5c57f; }
+.path h3 { font: 400 19px / 1.4 var(--font-body); margin-top: 4px; }
+.path p { color: var(--muted); }
 
-/* ---------- программа ---------- */
-.path { position: relative; text-align: left; margin-top: calc(var(--u) * 4); }
-.path::before { content: ""; position: absolute; left: 76px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent); opacity: 0.6; }
-.path li { position: relative; display: grid; grid-template-columns: 58px 1fr; column-gap: 40px; padding: 14px 0; }
-.path li::after { content: ""; position: absolute; left: 72px; top: 23px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--paper), 0 0 12px 3px rgba(227, 194, 126, 0.5); }
-.path time { font: 400 18px/1.5 var(--font-display); color: var(--gold); }
-.sec .path p { margin: 0; font-size: 14px; color: var(--muted); }
-.path b { display: block; font-weight: 500; font-size: 17px; color: var(--ink); margin-bottom: 2px; }
-
-/* ---------- дресс-код ---------- */
-.metals { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 8); }
-.metal { display: grid; justify-items: center; gap: 8px; width: calc(var(--u) * 14.4); font-size: 12px; color: var(--muted); }
-.metal::before { content: ""; width: calc(var(--u) * 13); height: calc(var(--u) * 13); border-radius: 50%; background: var(--m); box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.3), inset 0 -8px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line); }
-.metal--night { --m: conic-gradient(from 30deg, #121a33, #2f416f, #121a33, #25345c, #121a33); }
-.metal--plum { --m: conic-gradient(from 30deg, #361a35, #6b3466, #361a35, #572a53, #361a35); }
-.metal--emerald { --m: conic-gradient(from 30deg, #0d3a30, #1f7460, #0d3a30, #175a4a, #0d3a30); }
-.metal--champagne { --m: conic-gradient(from 30deg, #cdbb97, #f6ecd4, #cdbb97, #e8dbbd, #cdbb97); }
-.metal--gold { --m: conic-gradient(from 30deg, #9a7632, #f3d68f, #9a7632, #d8b368, #9a7632); }
+/* ---------- бархат ---------- */
+.velvets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.velvets li { display: grid; gap: 8px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.velvets img { width: 100%; aspect-ratio: 200 / 322; object-fit: cover; border-radius: 999px 999px 2px 2px; box-shadow: inset 0 0 0 1px rgba(214, 173, 90, 0.4); }
 
 /* ---------- пожелания ---------- */
-.cards { display: grid; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 4); }
-.cards li { position: relative; padding: calc(var(--u) * 7) calc(var(--u) * 6); border: 1px solid var(--line); background: rgba(227, 194, 126, 0.04); }
-.cards li::before { content: ""; position: absolute; left: 50%; top: -11px; width: 22px; height: 22px; margin-left: -11px; background: var(--gold); clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); }
+.notes { display: grid; gap: calc(var(--u) * 4); }
+.notes li { padding: calc(var(--u) * 6); border: 1px solid var(--line); text-align: center; text-wrap: balance; }
 
 /* ---------- анкета ---------- */
-.rsvp { margin-top: calc(var(--u) * 8); }
-.sheet .btn, .rsvp .btn { width: 100%; }
-.rsvp__done { margin-top: calc(var(--u) * 8); }
-.rsvp__big { font: 400 calc(var(--u) * 14) / 1.3 "Great Vibes", cursive; color: var(--gold); }
-.field input:focus { border-color: var(--gold); }
+.form-box { padding: calc(var(--u) * 10) calc(var(--u) * 6); border: 1px solid var(--line); background: #100e0c url(../assets/invite/art/velvet.webp) center / cover; box-shadow: inset 0 0 0 400px rgba(10, 9, 8, 0.82); }
+.field input { border-color: var(--line); border-width: 0 0 1px; border-radius: 0; padding: 8px 2px; background: transparent; }
+.field input:focus-visible { outline: 0; border-bottom: 2px solid var(--accent); }
+.field input[aria-invalid="true"] { border-bottom: 2px solid #e0767c; }
+.rsvp__error { color: #f08a90; }
+.rsvp .btn { width: 100%; }
+.rsvp__big { font: 400 calc(var(--u) * 11) / 1.2 var(--font-display); text-align: center; color: #e5c57f; }
+.rsvp__done { text-align: center; }
 
-.contacts { padding-top: 0; }
-.contacts__row { display: flex; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
-.contacts__row .btn { min-width: 140px; }
-
-.foot {
-  padding-top: calc(var(--u) * 20);
-  padding-bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom, 0px));
-  background:
-    radial-gradient(1px 1px at 12% 20%, #fff 50%, transparent 60%),
-    radial-gradient(1.5px 1.5px at 78% 12%, #f8e7bd 50%, transparent 60%),
-    radial-gradient(1px 1px at 34% 8%, #fff 50%, transparent 60%),
-    radial-gradient(1px 1px at 62% 34%, #fff 50%, transparent 60%),
-    radial-gradient(1.5px 1.5px at 22% 46%, #f8e7bd 50%, transparent 60%),
-    radial-gradient(1px 1px at 90% 44%, #fff 50%, transparent 60%),
-    radial-gradient(1px 1px at 8% 70%, #fff 50%, transparent 60%),
-    radial-gradient(1px 1px at 70% 76%, #fff 50%, transparent 60%),
-    linear-gradient(180deg, #07080c, #111627);
-}
-.foot__sign { font: 400 calc(var(--u) * 12) / 1.3 "Great Vibes", cursive; color: var(--gold); text-wrap: balance; }
-.foot__names { margin-top: 6px; font-family: var(--font-display); }
-.foot .foot__note { color: var(--muted); }
+/* ---------- кулисы и конец ---------- */
+.contacts { text-align: center; }
+.contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.foot { padding-top: calc(var(--u) * 24); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); background: url(../assets/invite/video/gold-swirl.webp) center top / cover; box-shadow: inset 0 0 0 1000px rgba(10, 9, 8, 0.66); }
+.foot__sign { font-size: calc(var(--u) * 5); color: var(--ink); }
+.foot__names { font: 400 calc(var(--u) * 12) / 1.25 var(--font-display); margin-top: calc(var(--u) * 4); }

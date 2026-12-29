@@ -1,277 +1,318 @@
-/* Макет 1 «Нежность розового»: атлас, жемчуг, гравированная монограмма. */
+/* Макет 1 «Нежность розового»: атлас, рваная бумага, шёлковая лента, сургуч и гравированный картуш. */
 :root {
-  --paper: #fbefee;
-  --blush: #f4d8d7;
-  --wine: #5b2733;
-  --ink: #4a1f29;
-  --accent: #9b4657;
-  --gold: #966a3f;
-  --pearl: #fffaf8;
-  --muted: #84565e;
-  --line: rgba(91, 39, 51, 0.18);
-  --field: #fff;
-  --field-ink: #3d1a22;
-  --btn-bg: #8f3d4f;
-  --btn-ink: #fff8f7;
-  --font-display: "Noto Serif Display", serif;
-  --font-body: "Onest", system-ui, sans-serif;
+  --paper: #f8f2ec;
+  --ink: #4e2029;
+  --wine: #6f2b37;
+  --rose: #a65c67;
+  --muted: #76535a;
+  --accent: #8d3b4b;
+  --line: rgba(111, 43, 55, 0.22);
+  --field: transparent;
+  --field-ink: #3d171f;
+  --btn-bg: #6f2b37;
+  --btn-ink: #fdf6f3;
+  --font-display: "Prata", serif;
+  --font-body: "Alice", serif;
 }
-body { background: #ecd0cf; }
-.invite { background: var(--paper); }
+body { background: #e2bab6; }
+.invite { font-size: 17px; display: flow-root; }
 
-.sec__title {
-  font-stretch: 72%;
-  font-style: italic;
-  font-weight: 200;
-  font-size: calc(var(--u) * 14);
-  line-height: 0.98;
-  color: var(--wine);
+/* Атлас под листами стоит на месте, пока листы едут по нему */
+.satin,
+.cover__satin { background: #e2bab6 url(../assets/invite/art/satin-crumple.webp) center / cover; }
+.satin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: calc(var(--svh) * 100);
+  margin-bottom: -100vh;
+  margin-bottom: calc(var(--svh) * -100);
+}
+
+/* ---------- лист с настоящей рваной кромкой ---------- */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin: 0 calc(var(--u) * 3.6);
+  padding: calc(var(--u) * 11) calc(var(--u) * 7) calc(var(--u) * 10);
+  background: #f8f2ec url(../assets/invite/art/paper-ivory.webp);
+  background-size: 360px;
+  box-shadow: 0 14px 34px rgba(92, 34, 44, 0.16);
   text-align: center;
 }
-.lead { text-align: center; max-width: 32ch; margin: 0 auto; }
-
-/* ---------- обложка ---------- */
-.cover { background: transparent; display: grid; place-items: center; }
-.cover__drape { position: absolute; inset: 0; display: flex; }
-.cover__drape i {
-  flex: 1;
-  background: repeating-linear-gradient(90deg, #eec6c7 0, #e2aeb3 22px, #f7dedc 40px, #eec6c7 62px);
-  transition: transform 1.8s var(--ease-in-out);
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: #f8f2ec url(../assets/invite/art/paper-ivory.webp);
+  background-size: 360px;
+  pointer-events: none;
 }
-.cover.gl .cover__drape { display: none; }
-.cover.is-open .cover__drape i:first-child { transform: translateX(-101%); }
-.cover.is-open .cover__drape i:last-child { transform: translateX(101%); }
-.cover__card { position: relative; z-index: 1; width: min(78vw, 330px); display: grid; justify-items: center; text-align: center; }
-.cover__names {
-  margin: 14px 0 22px;
-  padding: 2px 22px 6px;
-  border-radius: 999px;
-  background: rgba(255, 250, 248, 0.92);
-  font: 400 34px/1.3 "Great Vibes", cursive;
+.sheet::before {
+  bottom: calc(100% - 1px);
+  -webkit-mask: url(../assets/invite/art/torn-top.webp) 0 0 / 100% 100% no-repeat;
+  mask: url(../assets/invite/art/torn-top.webp) 0 0 / 100% 100% no-repeat;
+}
+.sheet::after {
+  top: calc(100% - 1px);
+  -webkit-mask: url(../assets/invite/art/torn-bottom.webp) 0 0 / 100% 100% no-repeat;
+  mask: url(../assets/invite/art/torn-bottom.webp) 0 0 / 100% 100% no-repeat;
+}
+.sheet + .sheet { margin-top: calc(var(--u) * 16); }
+.sheet p { text-wrap: pretty; }
+
+.title {
+  font: 400 calc(var(--u) * 10.2) / 1.1 var(--font-display);
   color: var(--wine);
+  text-wrap: balance;
+  margin-bottom: calc(var(--u) * 5);
 }
-.cover__open { box-shadow: 0 10px 28px rgba(91, 39, 51, 0.28); }
-
-.mono { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 30px rgba(91, 39, 51, 0.25)); }
-.mono__disk { fill: var(--pearl); }
-.mono__ring { fill: none; stroke: var(--gold); stroke-width: 1.2; }
-.mono__pearls { fill: none; stroke: #d9b9ae; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.01 8.4; }
-.mono text { font-family: "Great Vibes", cursive; fill: var(--wine); }
-.mono__a { font-size: 92px; }
-.mono__m { font-size: 86px; fill: var(--accent) !important; }
-.mono__swirl { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; }
-html.js .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-html.js .mono text { opacity: 0; }
-
-/* ---------- первый экран ---------- */
-.hero {
-  min-height: 100vh;
-  min-height: calc(var(--svh) * 100);
-  padding: calc(var(--u) * 14) calc(var(--u) * 6) calc(var(--u) * 8);
-  text-align: center;
-  background:
-    radial-gradient(120% 60% at 50% 0%, #fdf6f4 0%, transparent 70%),
-    linear-gradient(180deg, var(--paper), #f7dfde 100%);
+.title--satin {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  margin-inline: auto;
+  padding: 12px 26px 14px;
+  background: #f8f2ec url(../assets/invite/art/paper-ivory.webp);
+  background-size: 360px;
+  box-shadow: 0 10px 22px rgba(92, 34, 44, 0.18);
+  transform: rotate(-1.2deg);
 }
-.hero__pre { font-size: 14px; color: var(--muted); }
-.hero__names {
+
+/* ---------- обложка: карточка, перевязанная лентой ---------- */
+.cover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: calc(var(--u) * 4);
-  font: 400 calc(var(--u) * 23) / 0.98 "Great Vibes", cursive;
-  color: var(--wine);
-}
-.hero__name { display: block; padding: 0 0.08em; }
-.hero__name:first-child { transform: translateX(-12%); }
-.hero__name:last-child { transform: translateX(12%); }
-.hero__amp { font-size: calc(var(--u) * 9); line-height: 1; color: var(--gold); }
-.arch { position: relative; width: calc(var(--u) * 70); aspect-ratio: 5 / 7; margin: calc(var(--u) * 6) auto 0; }
-.arch img {
-  position: absolute;
-  inset: 6.6% 9% 0;
-  width: 82%;
-  height: 93.4%;
-  object-fit: cover;
-  border-radius: 999px 999px 0 0;
-}
-.hero .arch { overflow: hidden; }
-.arch__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-.arch__frame path { fill: none; stroke: var(--gold); stroke-width: 1.2; }
-.hero__date {
-  display: flex;
   justify-content: center;
+  gap: clamp(22px, 5vh, 40px);
+  padding: 24px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.cover__satin { position: absolute; inset: 0; }
+.parcel { position: relative; width: min(76vw, 320px, 46vh); }
+.parcel__card {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  margin-top: calc(var(--u) * 7);
-  font: 300 calc(var(--u) * 8) / 1 var(--font-display);
-  font-stretch: 75%;
+  padding: 9% 8% 0;
+  text-align: center;
   color: var(--wine);
-  font-variant-numeric: lining-nums;
+  background: #f8f2ec url(../assets/invite/art/paper-ivory.webp);
+  background-size: 360px;
+  box-shadow: 0 34px 60px rgba(92, 30, 40, 0.3), 0 6px 14px rgba(92, 30, 40, 0.18);
 }
-.hero__date i, .pearl-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #ecd2d2 55%, #bd8b93);
+.parcel__seal { width: 25%; margin-bottom: 8%; filter: drop-shadow(0 3px 3px rgba(72, 34, 20, 0.3)); }
+.parcel__pre { font-size: 13px; color: var(--muted); }
+.parcel__names {
+  display: grid;
+  justify-items: center;
+  margin-top: 6%;
+  font: 400 min(11vw, 47px, 6vh) / 1.12 var(--font-display);
 }
-html.js .hero__pre,
-html.js .hero__amp,
-html.js .hero__date { opacity: 0; }
-html.js .hero__name { clip-path: inset(-20% 105% -30% -10%); }
-html.js .hero .arch { clip-path: inset(100% 0 0 0); }
+.parcel__names i { font: 400 0.5em / 1.3 var(--font-body); color: var(--rose); font-style: normal; }
+.parcel__date { margin-top: 6%; font-size: 15px; letter-spacing: 0.12em; }
+.parcel__wrap { position: absolute; inset: 0; pointer-events: none; }
+.ribbon { position: absolute; top: 78%; width: 55%; height: 9.5%; filter: drop-shadow(0 5px 5px rgba(92, 30, 40, 0.28)); }
+.ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../assets/invite/art/ribbon.webp) center / 100% 100%;
+}
+.ribbon--l { left: -5%; }
+.ribbon--r { right: -5%; }
+.ribbon--r::before { transform: scaleX(-1); }
+.parcel__bow {
+  position: absolute;
+  top: 72%;
+  left: 27%;
+  width: 46%;
+  filter: drop-shadow(0 10px 10px rgba(92, 30, 40, 0.3));
+}
+.cover__open { position: relative; z-index: 2; box-shadow: 0 12px 26px rgba(92, 30, 40, 0.3); }
+
+/* ---------- первый экран: картуш с инициалами ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: calc(var(--svh) * 100);
+  padding: calc(var(--u) * 10) 0;
+}
+.hero__card { width: 100%; padding-top: calc(var(--u) * 9); padding-bottom: calc(var(--u) * 9); }
+.hero__pre { font-size: 14px; color: var(--muted); }
+.crest {
+  position: relative;
+  width: min(68%, calc(var(--svh) * 38));
+  aspect-ratio: 660 / 882;
+  margin: calc(var(--u) * 4) auto calc(var(--u) * 3);
+  color: var(--wine);
+}
+.crest__frame {
+  position: absolute;
+  inset: 0;
+  background: #7e3342;
+  -webkit-mask: url(../assets/invite/art/cartouche.webp) center / contain no-repeat;
+  mask: url(../assets/invite/art/cartouche.webp) center / contain no-repeat;
+}
+.crest__a,
+.crest__m {
+  position: absolute;
+  font: 400 calc(var(--u) * 19) / 1.05 var(--font-display);
+}
+.crest__a { left: 28%; top: 24%; }
+.crest__m { right: 25%; top: 39%; color: var(--rose); }
+.hero__names { font: 400 calc(var(--u) * 10.8) / 1.18 var(--font-display); color: var(--wine); text-wrap: balance; }
+.hero__names i { font: 400 0.55em / 1 var(--font-body); color: var(--rose); }
+.hero__date { margin-top: calc(var(--u) * 3); }
 
 /* ---------- приветствие ---------- */
-.greet { padding-top: calc(var(--u) * 24); text-align: center; }
-.greet .sec__title { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; font-size: calc(var(--u) * 14); }
+.greet p { max-width: 30ch; margin: 0 auto; }
 
-/* ---------- история ---------- */
-.thread { position: relative; margin-top: calc(var(--u) * 4); padding: calc(var(--u) * 6) 0; }
-.thread__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.thread__line circle { transition: opacity 0.4s; }
-.moment { position: relative; width: 74%; padding: calc(var(--u) * 6) 0; }
-.moment--right { margin-left: auto; text-align: right; }
-.moment__when { font: 400 calc(var(--u) * 7.4) / 1.1 "Great Vibes", cursive; color: var(--gold); }
-.moment h3 { margin: 4px 0 6px; font: 300 calc(var(--u) * 7) / 1.05 var(--font-display); font-stretch: 75%; color: var(--wine); }
-.moment p:last-child { text-wrap: pretty; }
+/* ---------- история: записки ложатся одна на другую ---------- */
+.story { position: relative; z-index: 1; padding: calc(var(--u) * 22) 0 calc(var(--u) * 8); }
+.story .title { text-align: center; }
+.stack { margin-top: calc(var(--u) * 4); }
+.note {
+  position: sticky;
+  top: calc(var(--svh) * 16);
+  margin-bottom: calc(var(--svh) * 16);
+}
+.note:nth-child(2) { top: calc(var(--svh) * 16 + 18px); }
+.note:nth-child(3) { top: calc(var(--svh) * 16 + 36px); margin-bottom: 0; }
+.note__face {
+  min-height: calc(var(--u) * 62);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 calc(var(--u) * 9);
+  transform: rotate(-1.4deg);
+}
+.note:nth-child(2) .note__face { transform: rotate(1.6deg); }
+.note:nth-child(3) .note__face { transform: rotate(-0.5deg); }
+.note__when { font: 400 calc(var(--u) * 8) / 1.1 var(--font-display); color: var(--rose); }
+.note h3 { margin: 6px 0 8px; font: 400 21px / 1.25 var(--font-body); color: var(--wine); }
+.note p:last-child { max-width: 26ch; margin: 0 auto; font-size: 16px; }
+.story + .sheet { margin-top: calc(var(--u) * 14); }
 
-/* ---------- календарь ---------- */
-.when { background: var(--blush); }
-.when__day { text-align: center; margin-top: calc(var(--u) * -3); margin-bottom: calc(var(--u) * 7); }
-.cal {
-  padding: calc(var(--u) * 7) calc(var(--u) * 5) calc(var(--u) * 5);
-  background: var(--pearl);
-  border-radius: 200px 200px 24px 24px;
-  outline: 1px solid rgba(168, 125, 79, 0.5);
-  outline-offset: 8px;
+/* ---------- когда: календарь с сургучной печатью ---------- */
+.when__day { margin-top: calc(var(--u) * -3); margin-bottom: calc(var(--u) * 7); }
+.cal__month { font: 400 calc(var(--u) * 7.4) / 1 var(--font-display); color: var(--wine); margin-bottom: calc(var(--u) * 4); }
+.cal__day { font-size: 16px; }
+.cal__day.is-weekend { color: var(--rose); }
+.cal__day.is-wedding { color: #fff6ee; }
+.cal__day.is-wedding > span { font-size: 19px; text-shadow: 0 1px 2px rgba(36, 16, 8, 0.95), 0 2px 6px rgba(36, 16, 8, 0.75); }
+.cal__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  max-width: none;
+  margin: -75% 0 0 -75%;
+  filter: sepia(0.2) saturate(1.15) brightness(0.74) drop-shadow(0 2px 2px rgba(60, 25, 10, 0.3));
 }
-.cal__month { font: italic 300 calc(var(--u) * 7.6) / 1 var(--font-display); font-stretch: 75%; color: var(--wine); margin-bottom: calc(var(--u) * 5); padding-top: calc(var(--u) * 5); }
-.cal__day { font-size: 15px; }
-.cal__day.is-wedding { color: var(--wine); font-weight: 600; }
-.heart { position: absolute; inset: -14% -18%; width: 136%; height: 128%; overflow: visible; }
-.heart path { fill: rgba(228, 164, 170, 0.35); stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-in-out) 0.5s, fill-opacity 0.6s 1.6s; fill-opacity: 0; }
-.cal.is-in .heart path { stroke-dashoffset: 0; fill-opacity: 1; }
+.count { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: calc(var(--u) * 10); }
+.count__lead { grid-column: 1 / -1; margin-bottom: calc(var(--u) * 4); font-size: 15px; color: var(--muted); }
+.count [data-num] { font: 400 calc(var(--u) * 10) / 1.1 var(--font-display); color: var(--wine); }
+.count [data-label] { font-size: 13px; color: var(--muted); }
 
-/* ---------- отсчёт ---------- */
-.until {
-  padding: calc(var(--u) * 18) calc(var(--u) * 5);
-  text-align: center;
-  color: var(--pearl);
-  background: radial-gradient(90% 70% at 50% 0%, #7b3b49, var(--wine) 70%);
+/* ---------- фото на всю ширину и отпечаток ---------- */
+.interlude {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--svh) * 82);
+  margin: calc(var(--u) * 16) 0;
+  overflow: hidden;
 }
-.until h2 { font: 400 calc(var(--u) * 14) / 1 "Great Vibes", cursive; margin-bottom: calc(var(--u) * 8); }
-.pearls { gap: calc(var(--u) * 2.4); }
-.pearls > div { display: grid; justify-items: center; gap: 10px; }
-.pearls [data-num] {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff 0 9%, #fdf0f0 24%, #efd6d8 52%, #dcb8bd 76%, #bd929b 100%);
-  box-shadow: inset -6px -8px 14px rgba(110, 45, 60, 0.28), 0 14px 22px rgba(0, 0, 0, 0.3);
-  font: 300 calc(var(--u) * 8.4) / 1 var(--font-display);
-  font-stretch: 72%;
-  color: var(--wine);
+.interlude img { width: 100%; height: 100%; object-fit: cover; scale: 1.16; }
+.interlude--hand img { object-position: 50% 62%; }
+.interlude + .sheet { margin-top: 0; }
+.sheet + .interlude { margin-top: calc(var(--u) * 18); }
+.print {
+  padding: 9px 9px 34px;
+  margin: 0 calc(var(--u) * 1) calc(var(--u) * 8);
+  background: #fffdfb;
+  box-shadow: 0 16px 30px rgba(92, 30, 40, 0.18), 0 2px 5px rgba(92, 30, 40, 0.12);
+  transform: rotate(-1.6deg);
 }
-.pearls [data-label] { font-size: 12px; color: #f3d9da; }
-
-/* ---------- место ---------- */
-.place { text-align: center; }
-.arch--wide { width: 100%; aspect-ratio: auto; height: calc(var(--u) * 96); margin: 0 auto calc(var(--u) * 8); }
-.arch--wide img { inset: 0; width: 100%; height: 100%; border-radius: 999px 999px 22px 22px; }
-.place__name { font: italic 300 calc(var(--u) * 8.6) / 1.05 var(--font-display); font-stretch: 72%; color: var(--wine); margin-bottom: 8px; text-wrap: balance; }
-.place .map {
-  --map-bg: #f6e3e2; --map-block: #efd0d0; --map-road: #fffaf8; --map-main: #fff; --map-water: #c9d6e2; --map-park: #d7e0cc; --map-pin: #9b4657; --map-dot: #fffaf8;
-  margin: calc(var(--u) * 7) 0;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-}
+.print__window { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.print__window img { width: 100%; height: 100%; object-fit: cover; scale: 1.14; }
+.place__name { font: 400 calc(var(--u) * 7.8) / 1.18 var(--font-display); color: var(--wine); margin-bottom: 8px; text-wrap: balance; }
+.place .btn { margin-top: calc(var(--u) * 6); }
 
 /* ---------- программа ---------- */
-.plan { background: var(--pearl); }
-.times { position: relative; }
-.times::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: calc(var(--u) * 20 - 3.5px);
-  width: 7px;
-  background: radial-gradient(circle closest-side, #fff 10%, #e2bfc2 55%, #bf919a 88%, transparent 100%) 0 0 / 7px 14px repeat-y;
+.times { text-align: left; }
+.times li {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 19) 1fr;
+  column-gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 4.4) 0;
 }
-.times li { display: grid; grid-template-columns: calc(var(--u) * 20) 1fr; column-gap: calc(var(--u) * 7); padding: calc(var(--u) * 4) 0; }
-.times time { font: 300 calc(var(--u) * 7.8) / 1 var(--font-display); font-stretch: 72%; color: var(--accent); text-align: right; padding-right: calc(var(--u) * 3); font-variant-numeric: lining-nums tabular-nums; }
-.times h3 { font-size: 17px; font-weight: 600; color: var(--wine); line-height: 1.3; }
-.times p { font-size: 14px; color: var(--muted); }
+.times li + li { border-top: 1px solid var(--line); }
+.times time { font: 400 calc(var(--u) * 6.6) / 1.25 var(--font-display); color: var(--wine); font-variant-numeric: tabular-nums; }
+.times h3 { font: 400 19px / 1.3 var(--font-body); color: var(--wine); }
+.times p { font-size: 15px; line-height: 1.45; color: var(--muted); }
 
-/* ---------- дресс-код ---------- */
-.dress { text-align: center; }
-.silks { display: flex; justify-content: center; margin: calc(var(--u) * 8) 0; }
-.silk {
-  width: calc(var(--u) * 17);
-  aspect-ratio: 1;
-  margin-left: calc(var(--u) * -2.2);
-  border-radius: 50%;
-  border: 2px solid var(--paper);
-  box-shadow: 0 10px 18px rgba(91, 39, 51, 0.18);
+/* ---------- дресс-код: веер из лоскутов ---------- */
+.dress p { max-width: 30ch; margin: 0 auto; }
+.swatches { position: relative; height: calc(var(--u) * 48); margin: calc(var(--u) * 12) 0 calc(var(--u) * 11); }
+.swatch {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--u) * 15);
+  height: calc(var(--u) * 38);
+  margin-left: calc(var(--u) * -7.5);
+  transform-origin: 50% 170%;
+  background: url(../assets/invite/art/satin-crumple.webp) center / 340px;
+  box-shadow: 0 6px 14px rgba(92, 30, 40, 0.22);
 }
-.silk:first-child { margin-left: 0; }
-.silk--1 { background: linear-gradient(140deg, #fbe4e4 0%, #efc1c4 34%, #fff0ef 48%, #e9b3b8 66%, #f6d5d6 100%); }
-.silk--2 { background: linear-gradient(140deg, #efc2c8 0%, #d8919b 34%, #f4d1d5 48%, #c97c88 66%, #e3a9b1 100%); }
-.silk--3 { background: linear-gradient(140deg, #c67c89 0%, #9b4657 34%, #cf8f9a 48%, #84374a 66%, #ab5868 100%); }
-.silk--4 { background: linear-gradient(140deg, #fbf4ec 0%, #eadccb 34%, #fffaf3 48%, #e2d0bc 66%, #f4eadd 100%); }
-.silk--5 { background: linear-gradient(140deg, #e2d1bd 0%, #c6ac91 34%, #ecdfcd 48%, #b99d81 66%, #d5c0a8 100%); }
-.dress__photo { width: calc(var(--u) * 56); margin: 0 auto; }
-.dress__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px; }
+.swatch--1 { filter: brightness(1.07) saturate(0.9); background-position: 20% 30%; }
+.swatch--2 { filter: saturate(1.55) brightness(0.93); background-position: 60% 10%; }
+.swatch--3 { filter: hue-rotate(-22deg) saturate(3.2) brightness(0.55); background-position: 40% 60%; }
+.swatch--4 { filter: sepia(0.55) saturate(0.55) brightness(1.16); background-position: 80% 45%; }
+.swatch--5 { filter: sepia(0.85) saturate(0.6) brightness(0.93); background-position: 10% 80%; }
+.dress__names { font-size: 14px; color: var(--muted); }
 
 /* ---------- пожелания ---------- */
-.wishes { background: var(--blush); }
-.notes { display: grid; gap: calc(var(--u) * 7); margin-top: calc(var(--u) * 4); }
-.notes li {
-  position: relative;
-  padding: calc(var(--u) * 7) calc(var(--u) * 6) calc(var(--u) * 5);
-  border: 1px solid rgba(168, 125, 79, 0.45);
-  border-radius: 24px;
-  background: var(--pearl);
-  text-align: center;
-  text-wrap: balance;
-}
-.notes li::before {
+.wishes p { max-width: 28ch; margin: 0 auto; font-size: 18px; }
+.wishes p + p::before {
   content: "";
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #ecd2d2 55%, #b9868f);
-  box-shadow: 0 3px 6px rgba(91, 39, 51, 0.25);
+  display: block;
+  width: 34px;
+  height: 45px;
+  margin: calc(var(--u) * 6) auto calc(var(--u) * 5);
+  background: url(../assets/invite/art/bow.webp) center / contain no-repeat;
 }
 
 /* ---------- анкета и контакты ---------- */
-.card {
-  margin-top: calc(var(--u) * 8);
-  padding: calc(var(--u) * 8) calc(var(--u) * 6);
-  background: var(--pearl);
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  box-shadow: 0 24px 50px rgba(91, 39, 51, 0.1);
+.form-sec__lead { margin-top: calc(var(--u) * -2); margin-bottom: calc(var(--u) * 8); }
+.field input {
+  min-height: 46px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
 }
-.card .btn { width: 100%; }
-.rsvp__done { text-align: center; }
-.rsvp__big { font: 400 calc(var(--u) * 13) / 1.2 "Great Vibes", cursive; color: var(--wine); }
-.contacts { text-align: center; }
+.field input:focus-visible { outline: 0; border-bottom: 2px solid var(--wine); }
+.field input[aria-invalid="true"] { border-bottom: 2px solid #a0282e; }
+.rsvp .btn { width: 100%; }
+.choices--two { grid-template-columns: 1fr 1fr; }
+.rsvp__done { padding: calc(var(--u) * 6) 0; }
+.rsvp__big { font: 400 calc(var(--u) * 12.4) / 1.2 var(--font-display); color: var(--wine); }
 .contacts__row { display: flex; justify-content: center; gap: 12px; margin-top: calc(var(--u) * 7); }
-.contacts__row .btn { min-width: 140px; color: var(--wine); }
+.contacts__row .btn { min-width: 132px; color: var(--wine); }
 
 /* ---------- подвал ---------- */
-.foot { background: linear-gradient(180deg, var(--blush), #eec9c8); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); }
-.foot__sign { font: 400 calc(var(--u) * 20) / 1 "Great Vibes", cursive; color: var(--wine); }
-.foot .foot__note { color: #6e3e47; }
-.foot__names { margin-top: 10px; font: italic 300 calc(var(--u) * 6.4) / 1.2 var(--font-display); font-stretch: 75%; }
+.foot { padding-bottom: calc(var(--u) * 13 + env(safe-area-inset-bottom, 0px)); margin-bottom: calc(var(--u) * 10); }
+.foot__sign { font: 400 calc(var(--u) * 14.5) / 1.14 var(--font-display); color: var(--wine); }
+.foot__names { margin-top: 8px; font-size: 19px; color: var(--rose); }
 
 @media (min-width: 640px) {
-  body { background: radial-gradient(60% 70% at 15% 20%, #f7dfde, transparent), radial-gradient(60% 70% at 85% 80%, #dfb4b8, transparent), #ecd0cf; background-attachment: fixed; }
+  body { background: #d8aca9 url(../assets/invite/art/satin-crumple.webp) center / cover fixed; }
 }

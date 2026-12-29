@@ -1,134 +1,123 @@
-// Макет 6: кожаный альбом перелистывается, листки календаря отрываются, плёнка едет за прокруткой.
-import { $, $$, date, rng, gate, start, fonts } from '../assets/invite/core.js'
+// Макет 6: переплёт открывается, с первого снимка поднимается калька, листы альбома ложатся стопкой,
+// плёнка едет за прокруткой, с календаря отрываются листки, открытка переворачивается.
+import { $, $$, date, gate, onOpen, onceVisible, preview, start } from '../assets/invite/core.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
 gsap.registerPlugin(ScrollTrigger)
-
-/* ---------- отрывной календарь: листки за несколько дней до свадьбы ---------- */
-
-const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-const WEEK = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота']
-const pad = $('.tear__pad')
-for (let back = 0; back <= 4; back++) {
-  const d = new Date(date)
-  d.setDate(d.getDate() - back)
-  const sheet = document.createElement('div')
-  sheet.className = back === 0 ? 'sheet-day is-wedding' : 'sheet-day'
-  const month = document.createElement('span')
-  month.textContent = MONTHS[d.getMonth()]
-  const num = document.createElement('b')
-  num.textContent = String(d.getDate())
-  const day = document.createElement('em')
-  day.textContent = back === 0 ? 'наша свадьба' : WEEK[d.getDay()]
-  sheet.append(month, num, day)
-  // Листок дня свадьбы кладётся первым и остаётся внизу.
-  pad.append(sheet)
-}
 start()
 
-/* ---------- кожа: зерно и складки рисуются кодом ---------- */
+/* ---------- обложка и калька ---------- */
+const cover = $('.cover')
+const wipeFrom = { clipPath: 'inset(-30% 100% -40% 0)' }
+const wipeTo = { clipPath: 'inset(-30% 0% -40% 0)' }
+gsap.set('.hero__names', wipeFrom)
+gsap.set('.hero__date', { autoAlpha: 0 })
 
-{
-  const canvas = $('.leather__grain')
-  const draw = () => {
-    const rect = canvas.getBoundingClientRect()
-    if (!rect.width) return
-    const k = Math.min(1.5, devicePixelRatio || 1)
-    canvas.width = Math.round(rect.width * k)
-    canvas.height = Math.round(rect.height * k)
-    const g = canvas.getContext('2d')
-    g.setTransform(k, 0, 0, k, 0, 0)
-    const W = rect.width
-    const H = rect.height
-    const R = rng(77)
-    g.fillStyle = '#5a2317'
-    g.fillRect(0, 0, W, H)
-    for (let i = 0; i < W * H * 0.05; i++) {
-      const x = R() * W
-      const y = R() * H
-      const r = 0.6 + R() * 2.2
-      g.fillStyle = R() > 0.5 ? `rgba(150, 70, 45, ${0.05 + R() * 0.12})` : `rgba(20, 4, 0, ${0.06 + R() * 0.16})`
-      g.beginPath()
-      g.ellipse(x, y, r, r * (0.5 + R() * 0.5), R() * 3, 0, Math.PI * 2)
-      g.fill()
-    }
-    g.lineCap = 'round'
-    for (let i = 0; i < 90; i++) {
-      let x = R() * W
-      let y = R() * H
-      let a = R() * Math.PI * 2
-      g.strokeStyle = `rgba(15, 3, 0, ${0.1 + R() * 0.16})`
-      g.lineWidth = 0.6 + R()
-      g.beginPath()
-      g.moveTo(x, y)
-      for (let k2 = 0; k2 < 6; k2++) {
-        a += (R() - 0.5) * 1.3
-        x += Math.cos(a) * 7
-        y += Math.sin(a) * 7
-        g.lineTo(x, y)
-      }
-      g.stroke()
-    }
-    const light = g.createRadialGradient(W * 0.3, H * 0.2, 10, W * 0.45, H * 0.45, H * 0.8)
-    light.addColorStop(0, 'rgba(255, 190, 150, 0.22)')
-    light.addColorStop(1, 'rgba(0, 0, 0, 0.35)')
-    g.fillStyle = light
-    g.fillRect(0, 0, W, H)
+let unveiled = false
+function unveil() {
+  if (unveiled) return
+  unveiled = true
+  gsap
+    .timeline()
+    .to('.hero .tissue', { rotationX: 104, duration: 1.3, ease: 'power2.inOut' }, 0.2)
+    .to('.hero .tissue', { autoAlpha: 0, duration: 0.25 }, 1.25)
+    .to('.hero__names', { ...wipeTo, duration: 1.3, ease: 'power1.inOut', clearProps: 'clipPath' }, 0.7)
+    .to('.hero__date', { autoAlpha: 1, duration: 0.8 }, 1.6)
+}
+
+function openAlbum() {
+  return gsap
+    .timeline()
+    .to('.album', { rotationY: -104, duration: 1.35, ease: 'power2.inOut' }, 0)
+    .to('.album__shade', { opacity: 0.5, duration: 1.1, ease: 'power1.in' }, 0.2)
+    .to(cover, { autoAlpha: 0, duration: 0.22 }, 1.15)
+    .call(unveil, null, 0.75)
+}
+
+gate({ cover, button: $('.cover__open'), content: $('.invite'), open: openAlbum })
+onOpen(unveil)
+
+/* ---------- заголовки мелом пишутся слева направо ---------- */
+for (const title of $$('.title, .hand')) {
+  gsap.set(title, wipeFrom)
+  onceVisible(title, () => gsap.to(title, { ...wipeTo, duration: 1.2, ease: 'power1.inOut', clearProps: 'clipPath' }))
+}
+
+/* ---------- отрывной календарь: три листка улетают, остаётся день свадьбы ---------- */
+const stack = $('.tear__stack')
+const monthName = new Intl.DateTimeFormat('ru-RU', { month: 'long' })
+const weekdayName = new Intl.DateTimeFormat('ru-RU', { weekday: 'long' })
+const leaves = [3, 2, 1, 0].map((back, i) => {
+  const day = new Date(date)
+  day.setDate(day.getDate() - back)
+  const leaf = document.createElement('div')
+  leaf.className = 'tear__leaf'
+  leaf.style.zIndex = String(4 - i)
+  const month = document.createElement('span')
+  const name = monthName.format(day)
+  month.textContent = name.charAt(0).toUpperCase() + name.slice(1)
+  const number = document.createElement('b')
+  number.textContent = String(day.getDate())
+  const weekday = document.createElement('span')
+  weekday.textContent = weekdayName.format(day)
+  leaf.append(month, number, weekday)
+  stack.append(leaf)
+  return leaf
+})
+onceVisible(
+  stack,
+  () => {
+    leaves.slice(0, -1).forEach((leaf, i) => {
+      const side = i % 2 ? -1 : 1
+      gsap
+        .timeline({ delay: 0.3 + i * 0.55 })
+        .to(leaf, { rotationX: 22, rotation: side * 5, y: 10, duration: 0.3, ease: 'power1.out', transformPerspective: 600 })
+        .to(leaf, { y: 170, x: side * 110, rotation: side * 30, duration: 0.8, ease: 'power2.in' })
+        .to(leaf, { autoAlpha: 0, duration: 0.5, ease: 'power1.in' }, '<0.15')
+    })
+  },
+  '0px 0px -38% 0px',
+)
+
+/* ---------- листы альбома, открытка, плёнка ---------- */
+const pages = $$('.page6')
+const card = $('.postcard__inner')
+const front = $('.postcard__front')
+const back = $('.postcard__back')
+
+if (!preview) {
+  const stickyTop = (i) => (parseFloat(getComputedStyle(pages[i]).top) || 0)
+  const step = () => pages[0].offsetHeight + (parseFloat(getComputedStyle(pages[0]).marginBottom) || 0)
+  pages.forEach((page, i) => {
+    if (!pages[i + 1]) return
+    const shade = document.createElement('i')
+    shade.className = 'page6__shade'
+    page.append(shade)
+    // позиции считаем от списка: сами листы прилипают, и по ним ScrollTrigger ошибается при пересчёте
+    const range = () => ({
+      trigger: '.pages',
+      start: () => `top+=${(i + 1) * step()} bottom`,
+      end: () => `top+=${(i + 1) * step()} ${stickyTop(i + 1)}px`,
+      scrub: true,
+      invalidateOnRefresh: true,
+    })
+    gsap.to(page, { scale: 0.92, ease: 'none', scrollTrigger: range() })
+    gsap.to(shade, { opacity: 0.62, ease: 'none', scrollTrigger: range() })
+  })
+
+  gsap.fromTo('.strip__run', { xPercent: 0 }, { xPercent: -46, ease: 'none', scrollTrigger: { trigger: '.strip', start: 'top bottom', end: 'bottom top', scrub: 0.5 } })
+
+  const flip = () => {
+    const turned = gsap.getProperty(card, 'rotationY') > 90
+    front.style.visibility = turned ? 'hidden' : 'visible'
+    back.style.visibility = turned ? 'visible' : 'hidden'
   }
-  new ResizeObserver(draw).observe(canvas)
-}
-
-/* ---------- открытие альбома ---------- */
-
-let introDone = false
-function intro() {
-  if (introDone) return
-  introDone = true
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .fromTo('.hero__pre', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8 }, 0.1)
-    .fromTo('.hero__polaroid', { opacity: 0, y: 90, rotate: 9, scale: 1.1 }, { opacity: 1, y: 0, rotate: -3.5, scale: 1, duration: 1.3, ease: 'back.out(1.25)' }, 0.15)
-    .fromTo('.hero__names', { opacity: 1, clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', duration: 1.4, ease: 'power1.inOut' }, 0.8)
-}
-
-async function openCover() {
-  const tl = gsap.timeline()
-  tl.to('.cover__open', { opacity: 0, y: 14, duration: 0.3 }, 0)
-  tl.to('.album', { rotateX: 0, xPercent: 16, duration: 1.1, ease: 'power2.inOut' }, 0)
-  tl.to('.album__front', { rotateY: -162, duration: 1.25, ease: 'power2.inOut' }, 0.15)
-  tl.to('.album__leaf--1', { rotateY: -158, duration: 0.95, ease: 'power2.inOut' }, 1.15)
-  tl.to('.album__leaf--2', { rotateY: -154, duration: 0.95, ease: 'power2.inOut' }, 1.65)
-  tl.to('.album', { scale: 2.6, xPercent: 0, yPercent: 8, duration: 1.1, ease: 'power3.in' }, 2.55)
-  tl.add(intro, 3.35)
-  tl.to('.cover', { opacity: 0, duration: 0.5 }, 3.3)
-  await tl.then()
-}
-
-gate({ cover: $('.cover'), button: $('.cover__open'), content: $('.invite'), open: openCover })
-if (document.documentElement.classList.contains('skip-cover')) intro()
-
-/* ---------- плёнка едет вбок по мере прокрутки ---------- */
-
-{
-  const strip = $('.reel__strip')
-  gsap.fromTo(strip, { x: () => innerWidth * 0.06 }, {
-    x: () => -(strip.scrollWidth - $('.reel').clientWidth),
-    ease: 'none',
-    scrollTrigger: { trigger: '.reel', start: 'top 85%', end: 'bottom 10%', scrub: 0.6, invalidateOnRefresh: true },
+  back.style.visibility = 'hidden'
+  gsap.to(card, {
+    rotationY: 180,
+    ease: 'power1.inOut',
+    onUpdate: flip,
+    scrollTrigger: { trigger: '.postcard', start: 'center 66%', end: 'center 30%', scrub: 0.6 },
   })
 }
-
-/* ---------- листки отрываются ---------- */
-
-{
-  const sheets = $$('.sheet-day')
-  // Последним в DOM лежит самый ранний день, он сверху и отрывается первым.
-  const torn = sheets.slice(1).reverse()
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '.tear', start: 'top 72%', end: 'top 12%', scrub: 0.5 } })
-  const R = rng(4)
-  torn.forEach((sheet) => {
-    tl.to(sheet, { rotate: 14 + R() * 26, rotateX: 35, y: 190 + R() * 90, x: (R() - 0.5) * 120, opacity: 0, duration: 1, ease: 'power2.in' })
-  })
-}
-
-fonts([['400 40px "Bad Script"', 'Елена и Павел']]).then(() => ScrollTrigger.refresh())

@@ -1,149 +1,88 @@
-// Макет 5: луг на обложке, пролёт сквозь траву и гербарий из нарисованных цветов.
-import { $, $$, gate, start, fonts, rng } from '../assets/invite/core.js'
-import { meadow } from './meadow.js'
+// Макет 5: крафтовая папка откидывается вверх, растения ложатся на лист и прихватываются полосками.
+import { $, $$, preview, gate, onOpen, onceVisible, rng, start } from '../assets/invite/core.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
 gsap.registerPlugin(ScrollTrigger)
 start()
 
-const root = document.documentElement
-const skip = root.classList.contains('skip-cover')
-const canvas = $('.cover__meadow')
-const hero = $('.hero')
-const HERO_POSE = { x: 0, y: 2.55, z: 5.4, ty: 2.35, tz: -4 }
+const cover = $('.cover')
+const folder = $('.folder')
 
-const field = meadow(canvas)
-if (!field) root.classList.add('no-gl')
-if (field && !skip) field.run()
+function lift() {
+  return gsap
+    .timeline()
+    .to('.folder__label', { y: -8, duration: 0.25, ease: 'power2.out' }, 0)
+    .to(folder, { rotationX: 98, duration: 1.2, ease: 'power2.inOut' }, 0.15)
+    .to('.folder__shade', { opacity: 0.16, duration: 0.6, ease: 'power1.in' }, 0.8)
+    .to(cover, { autoAlpha: 0, duration: 0.2 }, 1.2)
+    // растения начинают ложиться, пока папка ещё поднимается
+    .call(() => intro(), null, 0.55)
+}
 
-function toHero() {
-  if (!field) return
-  hero.prepend(canvas)
-  canvas.classList.remove('cover__meadow')
-  Object.assign(field.pose, HERO_POSE, { y: 1.5, ty: 1.2 })
-  field.scatter = 0
-  gsap.to(field.pose, { ...HERO_POSE, duration: 2.6, ease: 'power3.out' })
-  gsap.fromTo(field.pose, { y: HERO_POSE.y }, {
-    y: HERO_POSE.y + 1.1,
-    immediateRender: false,
-    ease: 'none',
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+gate({ cover, button: $('.cover__open'), content: $('.invite'), open: lift })
+
+// Засушенное растение опускается на лист: сперва крупнее и с тенью подальше, потом прижимается.
+function press(el, delay = 0) {
+  return gsap.fromTo(
+    el,
+    { autoAlpha: 0, scale: 1.16, y: -26, rotation: `+=${el.dataset.turn || 7}` },
+    { autoAlpha: 1, scale: 1, y: 0, rotation: `-=${el.dataset.turn || 7}`, duration: 1.1, delay, ease: 'power3.out' },
+  )
+}
+function stick(el, delay = 0) {
+  return gsap.fromTo(el, { autoAlpha: 0, scaleX: 0.2 }, { autoAlpha: 0.95, scaleX: 1, duration: 0.35, delay, ease: 'power2.out' })
+}
+
+/* ---------- первый экран: растения ложатся по одному ---------- */
+const heroPlants = $$('.hero .sp')
+const heroTape = $$('.hero .tape')
+const rand = rng(7)
+heroPlants.forEach((el) => { el.dataset.turn = String(Math.round((rand() - 0.5) * 24)) })
+gsap.set([...heroPlants, ...heroTape], { autoAlpha: 0 })
+gsap.set('.hero__names, .hero__label', { autoAlpha: 0 })
+let introduced = false
+function intro() {
+  if (introduced) return
+  introduced = true
+  gsap.to('.hero__names', { autoAlpha: 1, duration: 0.9, ease: 'power2.out' })
+  heroPlants.forEach((el, i) => press(el, 0.1 + i * 0.12))
+  heroTape.forEach((el, i) => stick(el, 1.05 + i * 0.1))
+  gsap.fromTo('.hero__label', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, delay: 0.9, ease: 'power3.out' })
+}
+onOpen(intro)
+
+/* ---------- гербарий: растение, полоска, потом запись ---------- */
+for (const leaf of $$('.leaf')) {
+  const plant = $('.leaf__img', leaf)
+  const tape = $('.tape', leaf)
+  const label = $('.leaf__label', leaf)
+  gsap.set([plant, tape], { autoAlpha: 0 })
+  gsap.set(label, { clipPath: 'inset(0 100% 0 0)' })
+  onceVisible(leaf, () => {
+    press(plant)
+    stick(tape, 0.85)
+    gsap.to(label, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, delay: 0.7, ease: 'power1.inOut', clearProps: 'clipPath' })
+  }, '0px 0px -28% 0px')
+}
+
+/* ---------- записи от руки проявляются слева направо ---------- */
+for (const title of $$('.title, .hand')) {
+  gsap.set(title, { clipPath: 'inset(-10% 100% -20% 0)' })
+  onceVisible(title, () => gsap.to(title, { clipPath: 'inset(-10% 0% -20% 0)', duration: 1.3, ease: 'power1.inOut', clearProps: 'clipPath' }))
+}
+
+gsap.set('.swatch img', { autoAlpha: 0 })
+onceVisible($('.swatches'), () => $$('.swatch img').forEach((el, i) => press(el, i * 0.12)))
+
+if (!preview) {
+  gsap.fromTo('.band img', { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } })
+  for (const el of $$('.bouquet img')) {
+    gsap.fromTo(el, { rotation: -35 }, { rotation: 35, ease: 'none', scrollTrigger: { trigger: '.bouquet', start: 'top bottom', end: 'bottom top', scrub: 0.8 } })
+  }
+  gsap.fromTo('.greet__sprig', { rotation: 24 }, { rotation: 52, ease: 'none', scrollTrigger: { trigger: '.greet', start: 'top bottom', end: 'bottom top', scrub: 0.8 } })
+  /* растения на первом листе чуть расходятся при прокрутке */
+  heroPlants.forEach((el, i) => {
+    gsap.to(el, { yPercent: -6 - (i % 3) * 5, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
   })
 }
-
-let introDone = false
-function intro() {
-  if (introDone) return
-  introDone = true
-  gsap.fromTo('.hero__names > *', { opacity: 0, y: 26, rotate: -3 }, { opacity: 1, y: 0, rotate: 0, duration: 1.1, stagger: 0.18, ease: 'back.out(1.5)', delay: 0.3 })
-  gsap.fromTo('.hero__date', { opacity: 0 }, { opacity: 1, duration: 1, delay: 1.1 })
-}
-
-async function openCover() {
-  const tl = gsap.timeline()
-  tl.to(['.cover__text', '.cover__bottom'], { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' }, 0)
-  if (field) {
-    tl.to(field.pose, { y: 1.0, z: 0.3, ty: 0.9, tz: -7, duration: 2.0, ease: 'power2.in' }, 0.1)
-    tl.to(field, { scatter: 1, duration: 1.8, ease: 'power1.in' }, 0.2)
-  }
-  tl.to('.flash', { opacity: 1, duration: 0.55, ease: 'power1.in' }, 1.55)
-  await tl.then()
-  toHero()
-  intro()
-  gsap.to('.flash', { opacity: 0, duration: 0.9, ease: 'power1.out', onComplete: () => $('.flash').remove() })
-}
-
-gate({ cover: $('.cover'), button: $('.cover__open'), content: $('.invite'), open: openCover })
-if (skip) {
-  toHero()
-  if (field) field.run()
-  intro()
-}
-
-/* ---------- засушенные цветы ---------- */
-
-const NS = 'http://www.w3.org/2000/svg'
-const make = (parent, tag, attrs) => {
-  const el = document.createElementNS(NS, tag)
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
-  parent.append(el)
-  return el
-}
-
-function petals(svg, R, cx, cy, count, len, wid, fill, opacity = 0.9, phase = 0) {
-  for (let i = 0; i < count; i++) {
-    const angle = phase + (i / count) * 360 + (R() - 0.5) * 12
-    const l = len * (0.85 + R() * 0.3)
-    make(svg, 'path', {
-      d: `M0 0 C ${l * 0.3} ${-wid}, ${l * 0.9} ${-wid * 0.9}, ${l} 0 C ${l * 0.9} ${wid * 0.9}, ${l * 0.3} ${wid}, 0 0 Z`,
-      fill,
-      'fill-opacity': opacity,
-      transform: `translate(${cx} ${cy}) rotate(${angle})`,
-    })
-  }
-}
-
-function leaf(svg, x, y, angle, len) {
-  make(svg, 'path', { d: `M0 0 C ${len * 0.3} ${-len * 0.22}, ${len * 0.8} ${-len * 0.16}, ${len} 0 C ${len * 0.75} ${len * 0.14}, ${len * 0.3} ${len * 0.18}, 0 0 Z`, fill: '#7d8c4e', 'fill-opacity': 0.85, transform: `translate(${x} ${y}) rotate(${angle})` })
-  make(svg, 'path', { d: `M0 0 L ${len * 0.9} 0`, stroke: '#5c6a35', 'stroke-width': 0.6, transform: `translate(${x} ${y}) rotate(${angle})` })
-}
-
-$$('[data-pressed]').forEach((box, index) => {
-  const type = box.dataset.pressed
-  const R = rng(31 + index * 7)
-  const svg = make(box, 'svg', { viewBox: '0 0 160 170', preserveAspectRatio: 'xMidYMid meet' })
-  make(svg, 'path', { d: 'M86 168 C 80 130, 70 108, 80 62', fill: 'none', stroke: '#6c7a40', 'stroke-width': 2.4, 'stroke-linecap': 'round' })
-  make(svg, 'path', { d: 'M82 122 C 70 104, 56 100, 46 80', fill: 'none', stroke: '#6c7a40', 'stroke-width': 1.6, 'stroke-linecap': 'round' })
-  leaf(svg, 82, 138, -28, 46)
-  leaf(svg, 78, 118, 200, 40)
-  leaf(svg, 76, 98, -52, 30)
-  const head = (x, y, scale) => {
-    if (type === 'cornflower') {
-      petals(svg, R, x, y, 15, 34 * scale, 5 * scale, '#4563c4')
-      petals(svg, R, x, y, 11, 23 * scale, 4 * scale, '#2f3f97', 0.9, 14)
-      petals(svg, R, x, y, 9, 11 * scale, 3 * scale, '#6a4aa8')
-    } else if (type === 'poppy') {
-      petals(svg, R, x, y, 4, 40 * scale, 30 * scale, '#c5372a', 0.82, 30)
-      petals(svg, R, x, y, 3, 28 * scale, 20 * scale, '#a52a1f', 0.75, 80)
-      make(svg, 'circle', { cx: x, cy: y, r: 9 * scale, fill: '#27150f' })
-      for (let i = 0; i < 18; i++) make(svg, 'circle', { cx: x + Math.cos(i) * 12 * scale, cy: y + Math.sin(i) * 12 * scale, r: 1.3 * scale, fill: '#2d1a12' })
-    } else {
-      petals(svg, R, x, y, 20, 36 * scale, 5.5 * scale, '#f4f0e2', 1)
-      petals(svg, R, x, y, 14, 30 * scale, 4 * scale, '#fffdf4', 1, 9)
-      make(svg, 'circle', { cx: x, cy: y, r: 10 * scale, fill: '#e0a21d' })
-      for (let i = 0; i < 26; i++) make(svg, 'circle', { cx: x + (R() - 0.5) * 14 * scale, cy: y + (R() - 0.5) * 14 * scale, r: 1.1, fill: '#a86f0b' })
-    }
-  }
-  head(80, 56, 1)
-  head(46, 78, 0.55)
-})
-
-/* ---------- ромашки с цифрами ---------- */
-
-$$('.daisy').forEach((box, index) => {
-  const svg = make(box, 'svg', { viewBox: '-50 -50 100 100', 'aria-hidden': 'true' })
-  box.prepend(svg)
-  const R = rng(3 + index)
-  petals(svg, R, 0, 0, 17, 48, 8, '#ffffff', 1)
-  make(svg, 'circle', { cx: 0, cy: 0, r: 28, fill: '#f6c02f' })
-  make(svg, 'circle', { cx: 0, cy: 0, r: 28, fill: 'none', stroke: '#d99a10', 'stroke-width': 2, 'stroke-dasharray': '1.5 3' })
-})
-
-let turn = 0
-$('.daisies').addEventListener('tick', (e) => {
-  if (e.detail.unit !== 'seconds') return
-  turn += 12
-  const svg = e.target.querySelector('svg')
-  if (svg) gsap.to(svg, { rotate: turn, duration: 0.7, ease: 'back.out(2)', transformOrigin: '50% 50%' })
-})
-
-/* ---------- фото луга плывёт ---------- */
-
-gsap.fromTo('.band img', { yPercent: -24 }, {
-  yPercent: 0,
-  ease: 'none',
-  scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true },
-})
-
-fonts([['700 60px "Caveat"', 'ВарвараиГлеб']]).then(() => ScrollTrigger.refresh())
