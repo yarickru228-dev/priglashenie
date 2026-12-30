@@ -5,156 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#b9b0a2">
+  <meta name="theme-color" content="#e8dcc0">
   <title>Варвара и Глеб. Приглашение на свадьбу (демо)</title>
   <link rel="preload" href="../assets/invite/fonts/BonaNova-i400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/invite/art/kraft.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m5-field-bg.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m5-grass-tall.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=5" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
-    <div class="folder">
-      <div class="folder__label">
-        <span class="tape tape--a" aria-hidden="true"></span>
-        <span class="tape tape--b" aria-hidden="true"></span>
-        <p class="folder__kind">Свадьба в поле</p>
-        <p class="folder__names">Варвара<br>и&nbsp;Глеб</p>
-        <p class="folder__date" data-fill="long">5 июня 2027</p>
+    <div class="cover__stage">
+      <img class="cover__far" src="../assets/invite/art/m5-field-bg.webp" alt="">
+      <div class="cover__mid" aria-hidden="true">
+        <img class="g g--l" src="../assets/invite/art/m5-grass-tall.webp" alt="">
+        <img class="g g--r" src="../assets/invite/art/m5-grass-tall.webp" alt="">
+        <img class="g g--low" src="../assets/invite/art/m5-grass-dense.webp" alt="">
       </div>
-      <img class="folder__sprig" src="../assets/invite/art/press-statice.webp" alt="" width="537" height="552">
-      <button class="btn cover__open" type="button">Открыть приглашение</button>
-      <div class="folder__shade" aria-hidden="true"></div>
+      <div class="cover__text">
+        <p class="cover__names">Варвара<br>и&nbsp;Глеб</p>
+        <p class="cover__date">Свадьба в поле, <span data-fill="dayMonth">5 июня</span></p>
+      </div>
+      <div class="cover__near" aria-hidden="true">
+        <img class="n n--grass-l" src="../assets/invite/art/m5-grass-dense.webp" alt="">
+        <img class="n n--grass-r" src="../assets/invite/art/m5-grass-dense.webp" alt="">
+        <img class="n n--poppy" src="../assets/invite/art/m5-poppy.webp" alt="">
+        <img class="n n--poppy2" src="../assets/invite/art/m5-poppy2.webp" alt="">
+        <img class="n n--corn" src="../assets/invite/art/m5-cornflower.webp" alt="">
+        <img class="n n--corn2" src="../assets/invite/art/m5-cornflower.webp" alt="">
+        <img class="n n--butter" src="../assets/invite/art/m5-buttercup.webp" alt="">
+        <img class="n n--daisy" src="../assets/invite/art/m5-daisy.webp" alt="">
+        <!-- трава перед цветами: головки растут из луга, а не висят поверх него -->
+        <img class="n n--front-l" src="../assets/invite/art/m5-grass-dense.webp" alt="">
+        <img class="n n--front-r" src="../assets/invite/art/m5-grass-dense.webp" alt="">
+      </div>
+      <button class="btn cover__open" type="button">Выйти в поле</button>
     </div>
   </div>
 
   <main class="invite">
     <header class="hero">
-      <div class="page hero__page">
+      <img class="hero__bg" src="../assets/invite/art/m5-meadow-bg.webp" alt="">
+      <div class="hero__text">
         <h1 class="hero__names">Варвара <i>и</i> Глеб</h1>
-        <figure class="specimens" aria-hidden="true">
-          <img class="sp sp--fern" src="../assets/invite/art/press-fern.webp" alt="">
-          <img class="sp sp--mustard" src="../assets/invite/art/press-mustard.webp" alt="">
-          <img class="sp sp--mallow" src="../assets/invite/art/press-mallow2.webp" alt="">
-          <img class="sp sp--daisy" src="../assets/invite/art/press-daisy.webp" alt="">
-          <img class="sp sp--pimpernel" src="../assets/invite/art/press-pimpernel2.webp" alt="">
-          <img class="sp sp--verbena" src="../assets/invite/art/press-verbena.webp" alt="">
-          <span class="tape tape--1"></span>
-          <span class="tape tape--2"></span>
-          <span class="tape tape--3"></span>
-        </figure>
-        <dl class="label hero__label">
-          <div><dt>Что</dt><dd>свадьба в поле</dd></div>
-          <div><dt>Когда</dt><dd><span data-fill="dayMonth">5 июня</span>, <span data-fill="weekday">суббота</span></dd></div>
-          <div><dt>Где</dt><dd>деревня Васильково</dd></div>
-        </dl>
+        <p class="hero__date"><span data-fill="long">5 июня 2027</span></p>
+        <p class="hero__place">Свадьба в поле, деревня Васильково</p>
       </div>
+      <img class="hero__grass hero__grass--l" src="../assets/invite/art/m5-grass-tall.webp" alt="">
+      <img class="hero__grass hero__grass--r" src="../assets/invite/art/m5-grass-tall.webp" alt="">
+      <span class="fly fly--hero" aria-hidden="true">
+        <img class="fly__l" src="../assets/invite/art/m5-fly-left.webp" alt="">
+        <img class="fly__r" src="../assets/invite/art/m5-fly-right.webp" alt="">
+        <img class="fly__b" src="../assets/invite/art/m5-fly-body.webp" alt="">
+      </span>
     </header>
 
     <section class="sec greet" aria-labelledby="greet-title">
-      <img class="greet__sprig" src="../assets/invite/art/press-parsley.webp" alt="" loading="lazy" width="352" height="571">
       <h2 class="hand" id="greet-title">Привет, родные!</h2>
       <p>Мы решили пожениться там, где пахнет скошенной травой и стрекочут кузнечики. Будет церемония в поле, ужин под открытым небом и костёр до ночи. Очень ждём вас!</p>
     </section>
 
-    <section class="story" aria-labelledby="story-title">
+    <section class="sec story" aria-labelledby="story-title">
       <h2 class="title" id="story-title">Гербарий нашей истории</h2>
-      <ol class="sheets">
-        <li class="page leaf">
-          <figure class="leaf__plant" aria-hidden="true">
-            <img class="leaf__img" src="../assets/invite/art/press-pimpernel.webp" alt="" loading="lazy">
-            <span class="tape tape--s"></span>
-          </figure>
-          <div class="label leaf__label">
-            <p class="leaf__year">2021, Алтай</p>
-            <p>Познакомились в походе: Глеб два дня нёс её рюкзак.</p>
-          </div>
-        </li>
-        <li class="page leaf leaf--flip">
-          <figure class="leaf__plant" aria-hidden="true">
-            <img class="leaf__img" src="../assets/invite/art/press-mallow3.webp" alt="" loading="lazy">
-            <span class="tape tape--s"></span>
-          </figure>
-          <div class="label leaf__label">
-            <p class="leaf__year">2023, Тула</p>
-            <p>Переехали и взяли щенка. Щенка зовут Бублик, он тоже придёт.</p>
-          </div>
-        </li>
-        <li class="page leaf">
-          <figure class="leaf__plant" aria-hidden="true">
-            <img class="leaf__img" src="../assets/invite/art/press-umbel.webp" alt="" loading="lazy">
-            <span class="tape tape--s"></span>
-          </figure>
-          <div class="label leaf__label">
-            <p class="leaf__year">2026, луг у дедушки</p>
-            <p>Глеб сделал предложение на лугу у дедушкиного дома. Гадать на лепестках не пришлось.</p>
-          </div>
-        </li>
-      </ol>
+      <figure class="print print--altai">
+        <div class="print__window"><img src="../assets/invite/art/m5-altai.webp" alt="Тропа в горах Алтая, по ней идёт человек с рюкзаком" loading="lazy" width="720" height="1078"></div>
+        <figcaption><b>2021, Алтай.</b> Познакомились в походе: Глеб два дня нёс её рюкзак.</figcaption>
+        <span class="tape tape--a" aria-hidden="true"></span>
+        <span class="tape tape--b" aria-hidden="true"></span>
+      </figure>
+      <figure class="print print--puppy">
+        <div class="print__window"><img src="../assets/invite/art/m5-puppy.webp" alt="Рыжий щенок сидит в высокой траве" loading="lazy" width="640" height="960"></div>
+        <figcaption><b>2023, Тула.</b> Переехали и взяли щенка. Щенка зовут Бублик, он тоже придёт.</figcaption>
+        <span class="tape tape--a" aria-hidden="true"></span>
+        <span class="tape tape--b" aria-hidden="true"></span>
+        <span class="fly fly--puppy" aria-hidden="true">
+          <img class="fly__l" src="../assets/invite/art/m5-fly-left.webp" alt="">
+          <img class="fly__r" src="../assets/invite/art/m5-fly-right.webp" alt="">
+          <img class="fly__b" src="../assets/invite/art/m5-fly-body.webp" alt="">
+        </span>
+      </figure>
+    </section>
+
+    <section class="fortune" aria-labelledby="fortune-title">
+      <div class="fortune__stage">
+        <h2 class="title" id="fortune-title">Гадаем на ромашке</h2>
+        <button class="daisy" type="button" aria-label="Оторвать лепесток">
+          <span class="daisy__flower"></span>
+          <span class="daisy__ring" aria-hidden="true">
+            <img class="daisy__band" src="../assets/img/ring-band.webp" alt="" width="359" height="370">
+            <img class="daisy__gem" src="../assets/img/ring-gem.webp" alt="" width="182" height="106">
+          </span>
+        </button>
+        <p class="fortune__word" aria-live="polite">Любит, не любит…</p>
+        <p class="fortune__end">В 2026-м Глеб сделал предложение на лугу у&nbsp;дедушкиного дома. Гадать не&nbsp;пришлось.</p>
+        <p class="fortune__hint">Листайте дальше или касайтесь цветка</p>
+      </div>
+      <div class="fortune__track" aria-hidden="true"></div>
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
-      <div class="page when__page">
-        <h2 class="title" id="when-title">Когда</h2>
-        <div class="cal" data-calendar>
-          <template><img class="cal__flower" src="../assets/invite/art/press-verbena2.webp" alt=""></template>
-        </div>
-        <p class="when__day">Ждём всех к <span data-fill="time">14:00</span></p>
+      <h2 class="title" id="when-title">Отметьте в календаре</h2>
+      <div class="cal" data-calendar>
+        <template><img class="cal__flower" src="../assets/invite/art/m5-cornflower.webp" alt=""></template>
       </div>
-    </section>
-
-    <section class="sec until" aria-labelledby="until-title">
-      <h2 class="title" id="until-title">До встречи в поле</h2>
-      <div class="count bouquet" data-countdown>
-        <div data-unit="days"><img src="../assets/invite/art/press-daisy2.webp" alt="" loading="lazy"><span data-num>0</span><span data-label>дней</span></div>
-        <div data-unit="hours"><img src="../assets/invite/art/press-pansy.webp" alt="" loading="lazy"><span data-num>00</span><span data-label>часов</span></div>
-        <div data-unit="minutes"><img src="../assets/invite/art/press-verbena.webp" alt="" loading="lazy"><span data-num>00</span><span data-label>минут</span></div>
-        <div data-unit="seconds"><img src="../assets/invite/art/press-seedhead.webp" alt="" loading="lazy"><span data-num>00</span><span data-label>секунд</span></div>
-      </div>
+      <p class="when__day">Ждём всех к <span data-fill="time">14:00</span></p>
     </section>
 
     <figure class="band">
-      <img src="../assets/invite/photos/m5-meadow.webp" alt="Цветущий луг" loading="lazy" width="900" height="1200">
+      <img src="../assets/invite/photos/m5-field.webp" alt="Васильки в поле" loading="lazy" width="1080" height="1620">
+      <figcaption class="band__text">
+        <h2 class="band__title">До свадьбы</h2>
+        <div class="count" data-countdown>
+          <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+          <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+          <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+          <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+        </div>
+        <p>Васильки растут прямо за&nbsp;домом, их и вплетём в венки.</p>
+      </figcaption>
     </figure>
 
     <section class="sec place" aria-labelledby="place-title">
       <h2 class="title" id="place-title">Усадьба «Васильки»</h2>
-      <figure class="page mount">
-        <img src="../assets/invite/photos/m5-venue.webp" alt="Каменный дом и длинный накрытый стол во дворе" loading="lazy" width="1080" height="1440">
-        <span class="tape tape--c1" aria-hidden="true"></span>
-        <span class="tape tape--c2" aria-hidden="true"></span>
+      <figure class="print print--place">
+        <div class="print__window"><img src="../assets/invite/photos/m5-venue.webp" alt="Каменный дом и длинный накрытый стол во дворе" loading="lazy" width="1080" height="1440"></div>
+        <figcaption>Здесь накроем один длинный стол на всех.</figcaption>
+        <span class="tape tape--a" aria-hidden="true"></span>
+        <span class="tape tape--b" aria-hidden="true"></span>
       </figure>
       <p>Тульская область, деревня Васильково, дом 14. Из Тулы в 13:00 идёт наш автобус, машины ставим у пруда.</p>
       <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет место в Яндекс Картах.">Открыть в Яндекс Картах</button>
     </section>
 
     <section class="sec plan" aria-labelledby="plan-title">
-      <h2 class="title" id="plan-title">Куда и когда идти</h2>
-      <ol class="path">
-        <li><time>14:00</time><div><h3>Сбор гостей</h3><p>Квас, лимонад и пироги от бабушки.</p></div></li>
-        <li><time>14:40</time><div><h3>Церемония в поле</h3><p>Идти пять минут по тропинке.</p></div></li>
-        <li><time>15:30</time><div><h3>Прогулка и венки</h3><p>Плетём прямо на месте.</p></div></li>
-        <li><time>17:00</time><div><h3>Ужин</h3><p>Длинный стол под открытым небом.</p></div></li>
-        <li><time>20:00</time><div><h3>Игры и танцы</h3><p>Лапта, ручеёк и магнитофон.</p></div></li>
-        <li><time>22:30</time><div><h3>Костёр</h3><p>Пледы и зефир выдадим.</p></div></li>
+      <h2 class="title" id="plan-title">Симфония одного дня</h2>
+      <p>Программа записана нотами. Темп подсказывает, где спешить не надо.</p>
+      <ol class="score">
+        <li class="bar" data-notes="2,3,4,4" data-values="q,q,q,q">
+          <p class="bar__tempo">Модерато</p>
+          <div class="staff" aria-hidden="true"><img class="clef" src="../assets/invite/art/gclef.svg" alt=""></div>
+          <p class="bar__what"><time>14:00</time> Сбор гостей</p>
+          <p class="bar__more">Квас, лимонад и пироги от бабушки.</p>
+        </li>
+        <li class="bar" data-notes="6,4,5" data-values="h,h,h">
+          <p class="bar__tempo">Адажио</p>
+          <div class="staff" aria-hidden="true"><img class="clef" src="../assets/invite/art/gclef.svg" alt=""></div>
+          <p class="bar__what"><time>14:40</time> Церемония в поле</p>
+          <p class="bar__more">Идти пять минут по тропинке.</p>
+        </li>
+        <li class="bar" data-notes="1,3,2,4,3" data-values="q,q,q,q,q">
+          <p class="bar__tempo">Анданте</p>
+          <div class="staff" aria-hidden="true"><img class="clef" src="../assets/invite/art/gclef.svg" alt=""></div>
+          <p class="bar__what"><time>15:30</time> Прогулка и венки</p>
+          <p class="bar__more">Плетём прямо на месте.</p>
+        </li>
+        <li class="bar" data-notes="4,5,6,5,7,6" data-values="e,e,e,e,e,e">
+          <p class="bar__tempo">Аллегро</p>
+          <div class="staff" aria-hidden="true"><img class="clef" src="../assets/invite/art/gclef.svg" alt=""></div>
+          <p class="bar__what"><time>17:00</time> Ужин</p>
+          <p class="bar__more">Длинный стол под открытым небом.</p>
+        </li>
+        <li class="bar" data-notes="2,4,6,8,7,5,3,6" data-values="e,e,e,e,e,e,e,e">
+          <p class="bar__tempo">Виваче</p>
+          <div class="staff" aria-hidden="true"><img class="clef" src="../assets/invite/art/gclef.svg" alt=""></div>
+          <p class="bar__what"><time>20:00</time> Игры и танцы</p>
+          <p class="bar__more">Лапта, ручеёк и магнитофон.</p>
+        </li>
+        <li class="bar bar--last" data-notes="3,1,0" data-values="h,h,f">
+          <p class="bar__tempo">Ларго</p>
+          <div class="staff" aria-hidden="true"><img class="clef" src="../assets/invite/art/gclef.svg" alt=""></div>
+          <p class="bar__what"><time>22:30</time> Костёр</p>
+          <p class="bar__more">Пледы и зефир выдадим.</p>
+        </li>
       </ol>
     </section>
 
     <section class="sec dress" aria-labelledby="dress-title">
       <h2 class="title" id="dress-title">Что надеть</h2>
       <p>Всё, что растёт на лугу: выбирайте любой цвет отсюда.</p>
-      <ul class="page swatches">
-        <li class="swatch"><img src="../assets/invite/art/press-pimpernel3.webp" alt="" loading="lazy">мак</li>
-        <li class="swatch"><img src="../assets/invite/art/press-mallow.webp" alt="" loading="lazy">василёк</li>
-        <li class="swatch"><img src="../assets/invite/art/press-mustard.webp" alt="" loading="lazy">лютик</li>
+      <ul class="swatches">
+        <li class="swatch"><img src="../assets/invite/art/m5-poppy.webp" alt="" loading="lazy">мак</li>
+        <li class="swatch"><img src="../assets/invite/art/m5-cornflower.webp" alt="" loading="lazy">василёк</li>
+        <li class="swatch"><img src="../assets/invite/art/m5-buttercup.webp" alt="" loading="lazy">лютик</li>
         <li class="swatch"><img src="../assets/invite/art/press-fern.webp" alt="" loading="lazy">трава</li>
-        <li class="swatch"><img src="../assets/invite/art/press-pansy.webp" alt="" loading="lazy">ромашка</li>
+        <li class="swatch"><img src="../assets/invite/art/m5-daisy.webp" alt="" loading="lazy">ромашка</li>
       </ul>
     </section>
 
@@ -168,37 +208,43 @@
       </ul>
     </section>
 
+    <section class="wish" aria-labelledby="wish-title">
+      <h2 class="title" id="wish-title">Загадайте нам желание</h2>
+      <p class="wish__lead">А потом подуйте на одуванчик.</p>
+      <canvas class="dandelion" aria-hidden="true"></canvas>
+      <button class="btn wish__blow" type="button">Подуть</button>
+      <p class="wish__done" aria-live="polite">Желание улетело к нам. Теперь скажите, придёте ли вы.</p>
+    </section>
+
     <section class="sec form-sec" aria-labelledby="rsvp-title">
-      <div class="page form-page">
-        <h2 class="title" id="rsvp-title">Придёте?</h2>
-        <p>Напишите до <span data-fill="deadline">6 мая</span>, чтобы на всех хватило пирогов.</p>
-        <form class="rsvp" data-rsvp novalidate>
-          <div class="field">
-            <label for="name">Как вас зовут</label>
-            <input id="name" name="name" autocomplete="name">
-          </div>
-          <fieldset>
-            <legend>Ваш ответ</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="going" value="yes"> Ура, приду!</label>
-              <label class="choice"><input type="radio" name="going" value="plus"> Придём вдвоём</label>
-              <label class="choice"><input type="radio" name="going" value="no"> Не получится</label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Поедете на автобусе из Тулы?</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="bus" value="yes"> Да, займите место</label>
-              <label class="choice"><input type="radio" name="bus" value="no"> Нет, приеду сам</label>
-            </div>
-          </fieldset>
-          <p class="rsvp__error" role="alert"></p>
-          <button class="btn" type="submit">Отправить ответ</button>
-        </form>
-        <div class="rsvp__done" tabindex="-1" hidden>
-          <p class="rsvp__big">Спасибо!</p>
-          <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      <h2 class="title" id="rsvp-title">Придёте?</h2>
+      <p>Напишите до <span data-fill="deadline">6 мая</span>, чтобы на всех хватило пирогов.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Как вас зовут</label>
+          <input id="name" name="name" autocomplete="name">
         </div>
+        <fieldset>
+          <legend>Ваш ответ</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"> Ура, приду!</label>
+            <label class="choice"><input type="radio" name="going" value="plus"> Придём вдвоём</label>
+            <label class="choice"><input type="radio" name="going" value="no"> Не получится</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Поедете на автобусе из Тулы?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="bus" value="yes"> Да, займите место</label>
+            <label class="choice"><input type="radio" name="bus" value="no"> Нет, приеду сам</label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить ответ</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <p class="rsvp__big">Спасибо!</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
       </div>
     </section>
 
@@ -212,10 +258,15 @@
     </section>
 
     <footer class="foot">
-      <img class="foot__photo" src="../assets/invite/photos/m5-field.webp" alt="" loading="lazy" width="1080" height="1620">
-      <div class="page foot__page">
-        <p class="hand foot__sign">До встречи в поле!</p>
-        <p class="foot__names">Варвара и Глеб</p>
+      <div class="foot__field">
+        <img class="foot__photo" src="../assets/invite/art/m5-field-bg.webp" alt="" loading="lazy">
+        <div class="foot__text">
+          <p class="hand foot__sign">До встречи в поле!</p>
+          <p class="foot__names">Варвара и Глеб</p>
+        </div>
+        <img class="foot__grass" src="../assets/invite/art/m5-grass-tall.webp" alt="" loading="lazy">
+      </div>
+      <div class="sec foot__body">
         <div class="foot__links">
           <a class="btn" href="../?maket=5#order">Хочу такое приглашение</a>
           <a href="../?to=variants#variants">Посмотреть другие макеты</a>

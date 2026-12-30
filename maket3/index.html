@@ -5,87 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f6f1e6">
+  <meta name="theme-color" content="#fbf8f1">
   <title>Софья и Илья. Приглашение на свадьбу (демо)</title>
   <link rel="preload" href="../assets/invite/fonts/GreatVibes-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/invite/art/redoute-rose.webp" as="image">
-  <link rel="preload" href="../assets/invite/art/redoute-anemone.webp" as="image">
+  <link rel="preload" href="../assets/invite/fonts/EBGaramond-i400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/invite/art/m3-peony-white.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m3-centifolia.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m3-peony-pink.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=3" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
     <div class="cover__stage">
-      <img class="fl c-rose" data-f="rose" src="../assets/invite/art/redoute-rose.webp" alt="" width="719" height="820">
-      <img class="fl c-banksia" data-f="banksia" src="../assets/invite/art/redoute-banksia.webp" alt="" width="625" height="820">
-      <img class="fl c-forget" data-f="forget" src="../assets/invite/art/redoute-forget.webp" alt="" width="551" height="820">
-      <img class="fl c-hibiscus" data-f="hibiscus" src="../assets/invite/art/redoute-hibiscus.webp" alt="" width="554" height="820">
-      <img class="fl c-iris" data-f="iris" src="../assets/invite/art/redoute-iris.webp" alt="" width="476" height="820">
-      <img class="fl c-anemone" data-f="anemone" src="../assets/invite/art/redoute-anemone.webp" alt="" width="589" height="820">
+      <div class="cover__bg" aria-hidden="true"></div>
+      <div class="wreath" aria-hidden="true"></div>
       <div class="cover__text">
         <p class="cover__names"><span>Софья</span><i>и</i><span>Илья</span></p>
         <p class="cover__date" data-fill="long">1 мая 2027</p>
-        <button class="btn cover__open" type="button">Открыть приглашение</button>
       </div>
+      <button class="btn cover__open" type="button">Открыть приглашение</button>
     </div>
   </div>
+  <canvas class="petals" aria-hidden="true"></canvas>
 
   <main class="invite">
     <header class="hero">
-      <img class="fl h-rose" data-f="rose" src="../assets/invite/art/redoute-rose.webp" alt="" width="719" height="820">
-      <img class="fl h-banksia" data-f="banksia" src="../assets/invite/art/redoute-banksia.webp" alt="" width="625" height="820">
-      <img class="fl h-forget" data-f="forget" src="../assets/invite/art/redoute-forget.webp" alt="" width="551" height="820">
-      <img class="fl h-hibiscus" data-f="hibiscus" src="../assets/invite/art/redoute-hibiscus.webp" alt="" width="554" height="820">
-      <img class="fl h-iris" data-f="iris" src="../assets/invite/art/redoute-iris.webp" alt="" width="476" height="820">
-      <img class="fl h-anemone" data-f="anemone" src="../assets/invite/art/redoute-anemone.webp" alt="" width="589" height="820">
+      <div class="arch" aria-hidden="true"></div>
       <div class="hero__text">
         <h1 class="hero__names"><span>Софья</span> <i>и</i> <span>Илья</span></h1>
         <p class="hero__pre">приглашают вас на свадьбу</p>
         <p class="hero__date"><span data-fill="dayMonth">1 мая</span> <span data-fill="yyyy">2027</span></p>
+        <p class="hero__vow">Под этой аркой<br>мы скажем «да»</p>
       </div>
     </header>
 
     <section class="sec greet" aria-labelledby="greet-title">
-      <img class="greet__sprig" src="../assets/invite/art/redoute-forget.webp" alt="" loading="lazy" width="551" height="820">
-      <h2 class="script" id="greet-title">Дорогие наши!</h2>
+      <img class="greet__sprig" src="../assets/invite/art/m3-jasmine.webp" alt="" loading="lazy" width="402" height="640">
+      <h2 class="head" id="greet-title">Дорогие наши!</h2>
       <p>Мы женимся посреди цветов и очень хотим, чтобы вы были рядом. Будет сад, длинный стол, танцы до темноты и венки для всех желающих.</p>
     </section>
 
-    <section class="story" aria-labelledby="story-title">
-      <h2 class="script" id="story-title">Наши три сезона</h2>
-      <ol class="seasons">
-        <li class="season">
-          <img class="season__fl season__fl--blossom" src="../assets/invite/art/redoute-blossom.webp" alt="" loading="lazy" width="559" height="820">
-          <div class="season__text">
+    <section class="seasons" aria-labelledby="story-title">
+      <div class="seasons__stage">
+        <h2 class="head" id="story-title">Наши три сезона</h2>
+        <div class="medal" aria-hidden="true"></div>
+        <ol class="seasons__list">
+          <li class="season">
             <p class="season__when">Весна 2022</p>
             <p>Познакомились на курсах керамики. Илья слепил кривую чашку и подарил её Соне.</p>
-          </div>
-        </li>
-        <li class="season season--flip">
-          <img class="season__fl season__fl--gladiolus" src="../assets/invite/art/redoute-gladiolus.webp" alt="" loading="lazy" width="510" height="820">
-          <div class="season__text">
+          </li>
+          <li class="season">
             <p class="season__when">Лето 2024</p>
             <p>Проехали на велосипедах вдоль Оки: двести километров за четыре дня.</p>
-          </div>
-        </li>
-        <li class="season">
-          <img class="season__fl season__fl--hibiscus" src="../assets/invite/art/redoute-hibiscus.webp" alt="" loading="lazy" width="554" height="820">
-          <div class="season__text">
+          </li>
+          <li class="season">
             <p class="season__when">Осень 2026</p>
             <p>Предложение в оранжерее ботанического сада, между пальмой и лимонным деревом.</p>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
+      <div class="seasons__steps" aria-hidden="true"><div></div><div></div><div></div></div>
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
-      <h2 class="script" id="when-title">Отметьте в календаре</h2>
+      <h2 class="head" id="when-title">Отметьте в календаре</h2>
       <p class="when__day"><span data-fill="weekday">суббота</span>, сбор гостей в <span data-fill="time">15:00</span></p>
       <div class="cal" data-calendar>
         <template><img class="cal__bloom" src="../assets/invite/art/bloom-peony.webp" alt=""></template>
@@ -93,15 +83,17 @@
     </section>
 
     <section class="until" aria-labelledby="until-title">
-      <h2 class="script" id="until-title">До праздника</h2>
+      <h2 class="head" id="until-title">До праздника</h2>
       <div class="waltz" data-countdown>
-        <div class="waltz__ring" aria-hidden="true">
-          <img class="waltz__b waltz__b--1" src="../assets/invite/art/bloom-peony.webp" alt="" loading="lazy">
-          <img class="waltz__b waltz__b--2" src="../assets/invite/art/bloom-mustard.webp" alt="" loading="lazy">
-          <img class="waltz__b waltz__b--3" src="../assets/invite/art/bloom-coral.webp" alt="" loading="lazy">
-          <img class="waltz__b waltz__b--4" src="../assets/invite/art/bloom-lavender.webp" alt="" loading="lazy">
-          <img class="waltz__b waltz__b--5" src="../assets/invite/art/bloom-apricot.webp" alt="" loading="lazy">
-          <img class="waltz__b waltz__b--6" src="../assets/invite/art/bloom-sage.webp" alt="" loading="lazy">
+        <div class="waltz__orbit" aria-hidden="true">
+          <img src="../assets/invite/art/m3-head-centifolia.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/bloom-mustard.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/m3-head-dahlia.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/bloom-peony.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/m3-head-rose.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/bloom-coral.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/m3-head-centifolia.webp" alt="" loading="lazy">
+          <img src="../assets/invite/art/bloom-apricot.webp" alt="" loading="lazy">
         </div>
         <div class="waltz__days" data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
         <div class="waltz__rest">
@@ -113,31 +105,32 @@
     </section>
 
     <section class="sec place" aria-labelledby="place-title">
-      <h2 class="script" id="place-title">Оранжерея «Пион»</h2>
-      <figure class="plate">
-        <img src="../assets/invite/photos/m3-venue.webp" alt="Цветочная арка и ряды стульев в саду" loading="lazy" width="1080" height="1620">
+      <h2 class="head" id="place-title">Оранжерея «Пион»</h2>
+      <figure class="window">
+        <img src="../assets/invite/photos/m3-venue.webp" alt="Накрытые столы с высоким букетом у больших окон" loading="lazy" width="1080" height="1620">
+        <figcaption>Здесь накроют<br>общий стол</figcaption>
       </figure>
       <p>Подмосковье, посёлок Цветочный, Садовая улица, 5. Парковка за теплицами, от ворот до шатра две минуты пешком.</p>
       <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет площадку в Яндекс Картах.">Открыть в Яндекс Картах</button>
     </section>
 
     <section class="sec plan" aria-labelledby="plan-title">
-      <div class="card">
-        <img class="card__bloom" src="../assets/invite/art/redoute-anemone.webp" alt="" loading="lazy" width="589" height="820">
-        <h2 class="script" id="plan-title">Программа вечера</h2>
+      <h2 class="head" id="plan-title">Программа вечера</h2>
+      <div class="garden-path">
+        <img class="vine" src="../assets/invite/art/m3-vine.webp" alt="" loading="lazy">
         <ol class="day">
-          <li><div class="day__row"><h3>Сбор гостей</h3><span aria-hidden="true"></span><time>15:00</time></div><p>Лимонад и фотографии у клумб.</p></li>
-          <li><div class="day__row"><h3>Церемония в саду</h3><span aria-hidden="true"></span><time>15:30</time></div><p>Если пойдёт дождь, перейдём в оранжерею.</p></li>
-          <li><div class="day__row"><h3>Праздничный стол</h3><span aria-hidden="true"></span><time>16:30</time></div><p>Ужин под открытым небом.</p></li>
-          <li><div class="day__row"><h3>Мастерская венков</h3><span aria-hidden="true"></span><time>18:00</time></div><p>Флорист поможет собрать венок или бутоньерку.</p></li>
-          <li><div class="day__row"><h3>Танцы</h3><span aria-hidden="true"></span><time>19:30</time></div><p>Живая музыка, потом диджей.</p></li>
-          <li><div class="day__row"><h3>Торт и огни</h3><span aria-hidden="true"></span><time>22:00</time></div><p>Зажигаем бенгальские все вместе.</p></li>
+          <li><img src="../assets/invite/art/bloom-mustard.webp" alt="" loading="lazy"><time>15:00</time><h3>Сбор гостей</h3><p>Лимонад и фотографии у клумб.</p></li>
+          <li><img src="../assets/invite/art/bloom-coral.webp" alt="" loading="lazy"><time>15:30</time><h3>Церемония в саду</h3><p>Если пойдёт дождь, перейдём в оранжерею.</p></li>
+          <li><img src="../assets/invite/art/bloom-peony.webp" alt="" loading="lazy"><time>16:30</time><h3>Праздничный стол</h3><p>Ужин под открытым небом.</p></li>
+          <li><img src="../assets/invite/art/bloom-sage.webp" alt="" loading="lazy"><time>18:00</time><h3>Мастерская венков</h3><p>Флорист поможет собрать венок или бутоньерку.</p></li>
+          <li><img src="../assets/invite/art/m3-head-dahlia.webp" alt="" loading="lazy"><time>19:30</time><h3>Танцы</h3><p>Живая музыка, потом диджей.</p></li>
+          <li><img src="../assets/invite/art/bloom-apricot.webp" alt="" loading="lazy"><time>22:00</time><h3>Торт и огни</h3><p>Зажигаем бенгальские все вместе.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="sec dress" aria-labelledby="dress-title">
-      <h2 class="script" id="dress-title">Дресс-код</h2>
+      <h2 class="head" id="dress-title">Дресс-код</h2>
       <p>Приходите в цветах сада. Белое, пожалуйста, оставьте невесте.</p>
       <ul class="blooms">
         <li class="bloom bloom--peony"><img src="../assets/invite/art/bloom-peony.webp" alt="" loading="lazy">пион</li>
@@ -149,19 +142,19 @@
     </section>
 
     <section class="sec wishes" aria-labelledby="wishes-title">
-      <h2 class="script" id="wishes-title">Маленькие просьбы</h2>
+      <h2 class="head" id="wishes-title">Маленькие просьбы</h2>
       <ul class="asks">
-        <li>Вместо букетов принесите пакетик семян. Весной посадим все и позовём смотреть.</li>
-        <li>Подарок проще всего положить в конверт.</li>
-        <li>Наденьте удобную обувь: в саду гравий и трава.</li>
+        <li class="asks__seed">
+          <img src="../assets/invite/art/m3-hyacinth.webp" alt="" loading="lazy" width="312" height="640">
+          <p>Вместо букетов принесите пакетик семян. Весной посадим все и позовём смотреть.</p>
+        </li>
+        <li><p>Подарок проще всего положить в конверт.</p></li>
+        <li><p>Наденьте удобную обувь: в саду гравий и трава.</p></li>
       </ul>
-      <figure class="plate plate--small">
-        <img src="../assets/invite/photos/m3-bouquet.webp" alt="Букет невесты с пионами и зеленью" loading="lazy" width="1080" height="1617">
-      </figure>
     </section>
 
     <section class="sec form-sec" aria-labelledby="rsvp-title">
-      <h2 class="script" id="rsvp-title">Придёте?</h2>
+      <h2 class="head" id="rsvp-title">Придёте?</h2>
       <p>Ответьте до <span data-fill="deadline">1 апреля</span>. Так мы рассадим всех без тесноты.</p>
       <form class="rsvp" data-rsvp novalidate>
         <div class="field">
@@ -195,7 +188,7 @@
     </section>
 
     <section class="sec contacts" aria-labelledby="contacts-title">
-      <h2 class="script" id="contacts-title">Остались вопросы?</h2>
+      <h2 class="head" id="contacts-title">Остались вопросы?</h2>
       <p>Катя ведёт вечер и знает всё про дорогу и программу.</p>
       <div class="contacts__row">
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон ведущей.">Позвонить Кате</button>
@@ -206,13 +199,15 @@
     <footer class="foot">
       <div class="foot__garden" aria-hidden="true">
         <img class="g g--1" src="../assets/invite/art/redoute-iris.webp" alt="" loading="lazy">
-        <img class="g g--2" src="../assets/invite/art/redoute-hibiscus.webp" alt="" loading="lazy">
-        <img class="g g--3" src="../assets/invite/art/redoute-anemone.webp" alt="" loading="lazy">
+        <img class="g g--2" src="../assets/invite/art/m3-lilac.webp" alt="" loading="lazy">
+        <img class="g g--3" src="../assets/invite/art/m3-tulip.webp" alt="" loading="lazy">
         <img class="g g--4" src="../assets/invite/art/redoute-gladiolus.webp" alt="" loading="lazy">
-        <img class="g g--5" src="../assets/invite/art/redoute-rose.webp" alt="" loading="lazy">
+        <img class="g g--5" src="../assets/invite/art/m3-centifolia.webp" alt="" loading="lazy">
+        <img class="g g--6" src="../assets/invite/art/m3-dahlia.webp" alt="" loading="lazy">
+        <img class="g g--7" src="../assets/invite/art/m3-peony-pink.webp" alt="" loading="lazy">
       </div>
       <div class="sec foot__body">
-        <p class="script foot__sign">Ждём вас в саду!</p>
+        <p class="head foot__sign">Ждём вас в саду!</p>
         <p class="foot__names">Софья и Илья</p>
         <div class="foot__links">
           <a class="btn" href="../?maket=3#order">Хочу такое приглашение</a>

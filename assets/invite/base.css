@@ -51,6 +51,8 @@ img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
+/* без этого display:grid у анкеты перебивает атрибут hidden и отправленная форма остаётся на экране */
+[hidden] { display: none !important; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button {
   cursor: pointer;

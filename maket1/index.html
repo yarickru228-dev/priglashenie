@@ -5,51 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#e2bab6">
+  <meta name="theme-color" content="#eee4db">
   <title>Алина и Михаил. Приглашение на свадьбу (демо)</title>
   <link rel="preload" href="../assets/invite/fonts/Prata-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/invite/art/satin-crumple.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-linen.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-pocket.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-flap.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-seal.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=3" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
-    <div class="cover__satin" aria-hidden="true"></div>
-    <div class="parcel">
-      <div class="parcel__card">
-        <img class="parcel__seal" src="../assets/invite/art/seal.webp" alt="" width="234" height="236">
-        <p class="parcel__pre">Приглашение на свадьбу</p>
-        <p class="parcel__names"><span>Алина</span><i>и</i><span>Михаил</span></p>
-        <p class="parcel__date" data-fill="dot">12.06.2027</p>
-      </div>
-      <div class="parcel__wrap" aria-hidden="true">
-        <span class="ribbon ribbon--l"></span>
-        <span class="ribbon ribbon--r"></span>
-        <img class="parcel__bow" src="../assets/invite/art/bow.webp" alt="" width="566" height="760">
-      </div>
+    <div class="linen" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="cover__head">
+      <p class="cover__title">Вам письмо</p>
+      <p class="cover__from">от Алины и Михаила</p>
     </div>
-    <button class="btn cover__open" type="button">Открыть приглашение</button>
+
+    <div class="env" aria-hidden="true">
+      <span class="env__shadow"></span>
+      <img class="env__inner" src="../assets/invite/art/m1-inner.webp" alt="" width="1200" height="845">
+      <div class="env__card"></div>
+      <img class="env__pocket" src="../assets/invite/art/m1-pocket.webp" alt="" width="1200" height="845">
+      <img class="env__half env__half--bottom" src="../assets/invite/art/m1-seal-bottom.webp" alt="" width="262" height="267">
+      <img class="env__cast" src="../assets/invite/art/m1-flap-shadow.webp" alt="" width="660" height="363">
+      <div class="env__flap">
+        <img class="env__face env__face--front" src="../assets/invite/art/m1-flap.webp" alt="" width="1200" height="607">
+        <img class="env__face env__face--back" src="../assets/invite/art/m1-flap-back.webp" alt="" width="1200" height="607">
+        <span class="env__shade env__shade--front"></span>
+        <span class="env__shade env__shade--back"></span>
+        <img class="env__half env__half--top" src="../assets/invite/art/m1-seal-top.webp" alt="" width="262" height="267">
+      </div>
+      <img class="env__seal" src="../assets/invite/art/m1-seal.webp" alt="" width="262" height="267">
+      <span class="env__shine"></span>
+      <img class="petal petal--1" src="../assets/invite/art/m1-petal-1.webp" alt="" width="100" height="150">
+      <img class="petal petal--2" src="../assets/invite/art/m1-petal-2.webp" alt="" width="170" height="96">
+      <img class="petal petal--3" src="../assets/invite/art/m1-petal-1.webp" alt="" width="100" height="150">
+    </div>
+
+    <div class="cover__foot">
+      <button class="btn cover__open" type="button">Открыть письмо</button>
+      <p class="cover__hint" aria-hidden="true">или нажмите на печать</p>
+    </div>
   </div>
 
   <main class="invite">
-    <div class="satin" aria-hidden="true"></div>
+    <div class="backdrop" aria-hidden="true">
+      <div class="linen"></div>
+      <div class="shade"></div>
+    </div>
 
     <header class="hero">
-      <div class="hero__card sheet">
-        <p class="hero__pre">Приглашаем вас на нашу свадьбу</p>
-        <div class="crest" aria-hidden="true">
-          <span class="crest__frame"></span>
-          <span class="crest__a">А</span>
-          <span class="crest__m">М</span>
-        </div>
-        <h1 class="hero__names"><span>Алина</span> <i>и</i> <span>Михаил</span></h1>
-        <p class="hero__date"><span data-fill="long">12 июня 2027</span>, <span data-fill="weekday">суббота</span></p>
+      <div class="card">
+        <img class="card__sprig card__sprig--top" src="../assets/invite/art/redoute-rose.webp" alt="" width="719" height="820">
+        <p class="card__pre">Приглашаем вас на нашу свадьбу</p>
+        <h1 class="card__names"><span>Алина</span> <i>и</i> <span>Михаил</span></h1>
+        <p class="card__date" data-fill="long">12 июня 2027</p>
+        <p class="card__day"><span data-fill="weekday">суббота</span>, начало в 15:30</p>
+        <p class="card__place">Усадьба «Розовый&nbsp;сад»</p>
+        <img class="card__sprig card__sprig--bottom" src="../assets/invite/art/redoute-rose.webp" alt="" width="719" height="820">
       </div>
     </header>
 
@@ -58,23 +81,45 @@
       <p>Скоро мы станем мужем и женой и очень хотим, чтобы в этот день вы были рядом. Здесь есть всё, что пригодится: время, адрес, пожелания и маленькая анкета.</p>
     </section>
 
+    <section class="vows" aria-labelledby="vows-title">
+      <div class="vows__stage">
+        <div class="vows__velvet" aria-hidden="true"></div>
+        <div class="vows__light" aria-hidden="true"></div>
+        <h2 class="vows__title" id="vows-title">Этими кольцами мы обменяемся</h2>
+        <div class="rings" role="img" aria-label="Два золотых обручальных кольца">
+          <img class="rings__shadow" src="../assets/invite/art/m1-rings-shadow.webp" alt="" width="660" height="554">
+          <div class="ring ring--b"><img src="../assets/invite/art/m1-ring-b.webp" alt="" width="683" height="556"><span></span></div>
+          <div class="ring ring--a"><img src="../assets/invite/art/m1-ring-a.webp" alt="" width="729" height="680"><span></span></div>
+          <i class="spark spark--1" aria-hidden="true"></i>
+          <i class="spark spark--2" aria-hidden="true"></i>
+        </div>
+        <p class="vows__when"><span data-fill="dayMonth">12 июня</span> в 16:00, в саду под аркой</p>
+      </div>
+    </section>
+
     <section class="story" aria-labelledby="story-title">
-      <h2 class="title title--satin" id="story-title">Наша история</h2>
+      <h2 class="title" id="story-title">Наша история</h2>
       <ol class="stack">
-        <li class="note"><div class="note__face sheet">
+        <li class="note"><div class="note__face">
+          <img class="note__stamp" src="../assets/invite/art/stamp-marianne.webp" alt="" width="130" height="160">
           <p class="note__when">Весна 2021</p>
           <h3>Очередь за кофе</h3>
           <p>Миша пропустил Алину вперёд, а потом сел за соседний столик.</p>
         </div></li>
-        <li class="note"><div class="note__face sheet">
+        <li class="note"><div class="note__face">
+          <img class="note__stamp note__stamp--wide" src="../assets/invite/art/stamp-train.webp" alt="" width="260" height="158">
           <p class="note__when">Лето 2023</p>
           <h3>Первая поездка</h3>
           <p>Неделя в Казани, один зонт на двоих и чак-чак в поезде домой.</p>
         </div></li>
-        <li class="note"><div class="note__face sheet">
+        <li class="note"><div class="note__face">
           <p class="note__when">Осень 2025</p>
           <h3>Предложение</h3>
           <p>В старом парке под клёнами. Алина сказала «да» раньше, чем он договорил.</p>
+          <figure class="snap">
+            <span class="snap__window"><img src="../assets/invite/photos/m1-hand.webp" alt="Рука Алины с кольцом на белом платье" loading="lazy" width="1080" height="1919"></span>
+            <figcaption>Она сказала «да»</figcaption>
+          </figure>
         </div></li>
       </ol>
     </section>
@@ -83,7 +128,7 @@
       <h2 class="title" id="when-title">Когда</h2>
       <p class="when__day"><span data-fill="long">12 июня 2027</span>, <span data-fill="weekday">суббота</span></p>
       <div class="cal" data-calendar>
-        <template><img class="cal__seal" src="../assets/invite/art/seal.webp" alt=""></template>
+        <template><img class="cal__seal" src="../assets/invite/art/m1-seal-blank.webp" alt=""></template>
       </div>
       <div class="count" data-countdown>
         <p class="count__lead">До свадьбы осталось</p>
@@ -94,14 +139,11 @@
       </div>
     </section>
 
-    <figure class="interlude">
-      <img src="../assets/invite/photos/m1-bouquet.webp" alt="Букет из белых и пудровых роз с веточками эвкалипта" loading="lazy" width="1080" height="1619">
-    </figure>
-
     <section class="sheet place" aria-labelledby="place-title">
       <h2 class="title" id="place-title">Где</h2>
       <figure class="print">
         <span class="print__window"><img src="../assets/invite/photos/m1-venue.webp" alt="Накрытый стол с белыми розами и гирляндами" loading="lazy" width="1080" height="1620"></span>
+        <figcaption>Здесь будет наш ужин</figcaption>
       </figure>
       <p class="place__name">Усадьба «Розовый&nbsp;сад»</p>
       <p>Подмосковье, посёлок Солнечный, Садовая улица, 5</p>
@@ -110,13 +152,16 @@
 
     <section class="sheet plan" aria-labelledby="plan-title">
       <h2 class="title" id="plan-title">Программа дня</h2>
-      <ol class="times">
-        <li><time>15:30</time><div><h3>Сбор гостей</h3><p>Лимонад и лёгкие закуски на веранде.</p></div></li>
-        <li><time>16:00</time><div><h3>Церемония</h3><p>В саду под аркой. Пожалуйста, не опаздывайте.</p></div></li>
-        <li><time>17:00</time><div><h3>Фуршет и фото</h3><p>Пока мы фотографируемся, вас ждут шампанское и музыка.</p></div></li>
-        <li><time>18:00</time><div><h3>Ужин</h3><p>Тосты, танцы и первый танец молодых.</p></div></li>
-        <li><time>22:00</time><div><h3>Торт</h3><p>И бенгальские огни на прощание.</p></div></li>
-      </ol>
+      <div class="day">
+        <span class="day__ribbon" aria-hidden="true"></span>
+        <ol class="times">
+          <li><time>15:30</time><span class="times__bloom" aria-hidden="true"></span><div><h3>Сбор гостей</h3><p>Лимонад и лёгкие закуски на веранде.</p></div></li>
+          <li><time>16:00</time><span class="times__bloom" aria-hidden="true"></span><div><h3>Церемония</h3><p>В саду под аркой. Пожалуйста, не опаздывайте.</p></div></li>
+          <li><time>17:00</time><span class="times__bloom" aria-hidden="true"></span><div><h3>Фуршет и фото</h3><p>Пока мы фотографируемся, вас ждут шампанское и музыка.</p></div></li>
+          <li><time>18:00</time><span class="times__bloom" aria-hidden="true"></span><div><h3>Ужин</h3><p>Тосты, танцы и первый танец молодых.</p></div></li>
+          <li><time>22:00</time><span class="times__bloom" aria-hidden="true"></span><div><h3>Торт</h3><p>И бенгальские огни на прощание.</p></div></li>
+        </ol>
+      </div>
     </section>
 
     <section class="sheet dress" aria-labelledby="dress-title">
@@ -131,10 +176,6 @@
       </div>
       <p class="dress__names">пудровый, розовый, ягодный, топлёное молоко, бежевый</p>
     </section>
-
-    <figure class="interlude interlude--hand">
-      <img src="../assets/invite/photos/m1-hand.webp" alt="Рука невесты с кольцом на белом платье" loading="lazy" width="1080" height="1919">
-    </figure>
 
     <section class="sheet wishes" aria-labelledby="wishes-title">
       <h2 class="title" id="wishes-title">Пожелания</h2>

@@ -5,140 +5,146 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1f1b16">
+  <meta name="theme-color" content="#17120e">
   <title>Елена и Павел. Приглашение на свадьбу (демо)</title>
-  <link rel="preload" href="../assets/invite/art/leather-spine.webp" as="image">
-  <link rel="preload" href="../assets/invite/art/album-page.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m6-leader.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/paper-ivory.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=4" type="module"></script>
 </head>
 <body>
-  <div class="cover" role="dialog" aria-label="Обложка альбома">
-    <div class="album">
-      <div class="album__frame">
-        <p class="gold album__top">Наша история</p>
-        <p class="gold album__names">Елена<span>и</span>Павел</p>
-        <p class="gold album__year" data-fill="yyyy">2027</p>
+  <div class="cover" role="dialog" aria-label="Пригласительный билет">
+    <div class="tk">
+      <div class="tk__body">
+        <p class="tk__house">Кинотеатр «Старая мельница»</p>
+        <p class="tk__film">Лишний<br>билет</p>
+        <p class="tk__about">фильм о&nbsp;Елене и&nbsp;Павле</p>
+        <dl class="tk__info">
+          <div><dt>Премьера</dt><dd data-fill="long">19 июня 2027</dd></div>
+          <div><dt>Начало</dt><dd data-fill="time">15:00</dd></div>
+          <div><dt>Ряд</dt><dd>первый</dd></div>
+          <div><dt>Место</dt><dd>рядом с&nbsp;нами</dd></div>
+        </dl>
       </div>
-      <button class="btn cover__open" type="button">Открыть альбом</button>
-      <i class="album__shade" aria-hidden="true"></i>
+      <div class="tk__stub">
+        <p>Контроль. Корешок отрывают при входе</p>
+        <p class="tk__no">№ <span data-fill="dd">19</span><span data-fill="mm">06</span></p>
+      </div>
     </div>
+    <button class="btn cover__open" type="button">Пройти в зал</button>
+    <canvas class="leader" aria-hidden="true"></canvas>
   </div>
 
   <main class="invite">
     <header class="hero">
-      <p class="chalk hero__pre">Приглашаем на свадьбу</p>
-      <figure class="print hero__print">
-        <div class="print__img">
-          <img src="../assets/invite/photos/m6-1.webp" alt="Елена и Павел с мотороллером и букетом" width="1080" height="1620">
-          <div class="tissue" aria-hidden="true"><img src="../assets/invite/art/m6-1-blur.webp" alt=""></div>
-        </div>
-        <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
-      </figure>
-      <h1 class="chalk hero__names">Елена и Павел</h1>
-      <p class="hero__date" data-fill="long">19 июня 2027</p>
+      <div class="hero__still">
+        <img src="../assets/invite/photos/m6-film-hero.webp" alt="Елена и Павел с мотороллером и букетом" width="1080" height="1620">
+      </div>
+      <i class="hero__flicker" aria-hidden="true"></i>
+      <div class="hero__title">
+        <h1 class="hero__names">Елена и&nbsp;Павел</h1>
+        <p class="hero__date"><span data-fill="long">19 июня 2027</span>, <span data-fill="weekday">суббота</span></p>
+        <p class="hero__place">Свадьба в усадьбе «Старая мельница»</p>
+      </div>
+      <i class="hero__flash" aria-hidden="true"></i>
     </header>
 
     <section class="sec greet" aria-labelledby="greet-title">
-      <div class="letter card">
-        <img class="stamp stamp--a" src="../assets/invite/art/stamp-marianne.webp" alt="" loading="lazy" width="130" height="160">
-        <img class="stamp stamp--b" src="../assets/invite/art/stamp-plane.webp" alt="" loading="lazy" width="251" height="166">
+      <div class="letter">
+        <img class="letter__stamp" src="../assets/invite/art/stamp-train.webp" alt="" width="260" height="158">
         <h2 class="hand" id="greet-title">Дорогие гости!</h2>
-        <p>Всё началось у кассы кинотеатра: у Паши оказался лишний билет. Фильм был так себе, зато после него мы гуляли до трёх ночи.</p>
-        <p>С тех пор прошло четыре года, и мы решили снимать вторую часть. Приходите на премьеру.</p>
+        <p class="letter__p">Когда-то мы попали на один фильм по чистой случайности. С тех пор смотрим всё вместе, и этим летом выходит вторая часть нашей истории: свадьба.</p>
+        <p class="letter__p">Приходите на премьеру. Будет церемония у мельницы, ужин, танцы под пластинки и торт.</p>
+        <p class="letter__sign">Лена и Паша</p>
       </div>
     </section>
 
-    <div class="strip" aria-hidden="true">
-      <div class="strip__run">
-        <img src="../assets/invite/art/filmstrip.webp" alt="" loading="lazy" width="1400" height="314">
-        <img src="../assets/invite/art/filmstrip.webp" alt="" loading="lazy" width="1400" height="314">
-      </div>
-    </div>
-
-    <section class="reel" aria-labelledby="reel-title">
-      <h2 class="chalk title" id="reel-title">Кадры из первой части</h2>
-      <ol class="pages">
-        <li class="page6">
-          <figure class="print">
-            <div class="print__img"><img src="../assets/invite/photos/m6-2.webp" alt="Поцелуй под цветущей веткой" loading="lazy" width="1080" height="1620"></div>
-            <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
-          </figure>
-          <p class="chalk">тот самый вечер</p>
+    <section class="film" aria-labelledby="film-title">
+      <h2 class="title" id="film-title">Первая часть</h2>
+      <p class="lead">Коротко о том, что было до свадьбы. Крутите плёнку.</p>
+      <div class="film__reel" aria-hidden="true"><img src="../assets/invite/art/m6-reel.webp" alt="" width="900" height="900"></div>
+      <ol class="strip">
+        <li class="frame frame--card">
+          <p class="frame__name">«Лишний билет»</p>
+          <p>четыре года назад</p>
         </li>
-        <li class="page6 page6--pair">
-          <figure class="print print--wide">
-            <div class="print__img"><img src="../assets/invite/photos/m6-5.webp" alt="Переходят дорогу, держась за руки" loading="lazy" width="1080" height="720"></div>
-            <i class="corner corner--tl"></i><i class="corner corner--br"></i>
+        <li class="frame">
+          <figure>
+            <img src="../assets/invite/photos/m6-4-film.webp" alt="Елена и Павел стоят рядом и улыбаются" loading="lazy" width="720" height="900">
+            <figcaption>Касса кинотеатра. У Паши лишний билет, у Лены как раз нет своего.</figcaption>
           </figure>
-          <p class="chalk">всегда за руку</p>
-          <figure class="print print--wide">
-            <div class="print__img"><img src="../assets/invite/photos/m6-6.webp" alt="Бегут по улице, смеясь" loading="lazy" width="1080" height="720"></div>
-            <i class="corner corner--tr"></i><i class="corner corner--bl"></i>
-          </figure>
-          <p class="chalk">бегом на регистрацию</p>
         </li>
-        <li class="page6">
-          <figure class="print">
-            <div class="print__img"><img src="../assets/invite/photos/m6-3.webp" alt="На балконе с букетами" loading="lazy" width="1080" height="1623"></div>
-            <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
+        <li class="frame">
+          <figure>
+            <img src="../assets/invite/photos/m6-2-film.webp" alt="Поцелуй под цветущей веткой" loading="lazy" width="720" height="900">
+            <figcaption>Фильм был так себе. Зато потом гуляли до трёх ночи.</figcaption>
           </figure>
-          <p class="chalk">балкон в старом городе</p>
         </li>
-        <li class="page6">
-          <figure class="print">
-            <div class="print__img"><img src="../assets/invite/photos/m6-4.webp" alt="Улыбаются, стоя рядом" loading="lazy" width="1080" height="1620"></div>
-            <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
+        <li class="frame">
+          <figure>
+            <img src="../assets/invite/photos/m6-3-film.webp" alt="Елена и Павел на балконе с букетами" loading="lazy" width="720" height="900">
+            <figcaption>Балкон в старом городе. Паша впервые говорит «мы».</figcaption>
           </figure>
-          <p class="chalk">репетиция улыбок</p>
+        </li>
+        <li class="frame">
+          <figure>
+            <img src="../assets/invite/photos/m6-5-film.webp" alt="Переходят дорогу, держась за руки" loading="lazy" width="720" height="900">
+            <figcaption>С тех пор везде за руку.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <img src="../assets/invite/photos/m6-6-film.webp" alt="Бегут по улице и смеются" loading="lazy" width="720" height="900">
+            <figcaption>Этим летом бежим расписываться.</figcaption>
+          </figure>
+        </li>
+        <li class="frame frame--card">
+          <p class="frame__name">Продолжение</p>
+          <p data-fill="dayMonth">19 июня</p>
         </li>
       </ol>
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
-      <h2 class="chalk title" id="when-title">Оторвём листок</h2>
+      <h2 class="title" id="when-title">Оторвём листки</h2>
       <div class="tear" aria-hidden="true">
         <div class="tear__bind"></div>
         <div class="tear__stack"></div>
       </div>
-      <p class="chalk when__day"><span data-fill="long">19 июня 2027</span>, <span data-fill="weekday">суббота</span>, в <span data-fill="time">15:00</span></p>
-      <div class="card cal" data-calendar>
-        <template><img class="cal__seal" src="../assets/invite/art/seal.webp" alt=""></template>
-      </div>
+      <p class="when__day"><span data-fill="long">19 июня 2027</span>, <span data-fill="weekday">суббота</span>. Сбор гостей в <span data-fill="time">15:00</span>.</p>
     </section>
 
     <section class="sec until" aria-labelledby="until-title">
-      <div class="ticket">
-        <div class="ticket__main">
-          <p class="ticket__title">Билет на премьеру</p>
-          <p class="ticket__seat">Ряд 1, место рядом с нами</p>
-          <h2 class="ticket__lead" id="until-title">До премьеры осталось</h2>
-          <div class="count ticket__count" data-countdown>
-            <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
-            <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
-            <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
-            <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
-          </div>
-        </div>
-        <p class="ticket__stub"><span data-fill="dot">19.06.2027</span>, Старая мельница</p>
+      <h2 class="title" id="until-title">До премьеры</h2>
+      <div class="count dial" data-countdown>
+        <div class="dial__face" data-unit="days"><i class="dial__sweep" aria-hidden="true"></i><span data-num>0</span><span data-label>дней</span></div>
+        <div class="dial__small" data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div class="dial__small" data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div class="dial__small" data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
       </div>
     </section>
 
     <section class="sec place" aria-labelledby="place-title">
-      <h2 class="chalk title" id="place-title">Где снимаем</h2>
+      <h2 class="title" id="place-title">Где снимаем</h2>
       <div class="postcard">
         <div class="postcard__inner">
           <figure class="postcard__face postcard__front">
             <img src="../assets/invite/photos/m6-venue.webp" alt="Зал с деревянными балками, люстрами и цветами на столе" loading="lazy" width="1080" height="1618">
+            <figcaption>Привет из «Старой мельницы»!</figcaption>
           </figure>
           <div class="postcard__face postcard__back">
-            <img class="stamp stamp--train" src="../assets/invite/art/stamp-train.webp" alt="" loading="lazy" width="260" height="158">
+            <img class="postcard__stamp" src="../assets/invite/art/stamp-plane.webp" alt="" loading="lazy" width="251" height="166">
+            <div class="postmark" aria-hidden="true">
+              <span>Мельничное</span>
+              <b data-fill="dot">19.06.2027</b>
+              <span>Ярославская обл.</span>
+            </div>
             <p class="postcard__name">Старая мельница</p>
             <p>Ярославская область, деревня Мельничное, дом 1</p>
             <p class="postcard__hand">Паркуйтесь у ворот, дальше пешком по мостику.</p>
@@ -149,23 +155,35 @@
     </section>
 
     <section class="sec plan" aria-labelledby="plan-title">
-      <div class="bill card">
-        <h2 class="hand" id="plan-title">Программа вечера</h2>
+      <div class="bill">
+        <h2 class="bill__title" id="plan-title">Программа вечера</h2>
         <ol class="acts">
           <li><time>15:00</time><span>Сбор гостей</span></li>
-          <li><time>15:30</time><span>Церемония</span></li>
-          <li><time>16:15</time><span>Фото у мельницы</span></li>
+          <li><time>15:30</time><span>Церемония у мельницы</span></li>
+          <li><time>16:15</time><span>Фото на мостике</span></li>
           <li><time>17:00</time><span>Банкет</span></li>
           <li><time>20:00</time><span>Танцы под пластинки</span></li>
           <li><time>22:00</time><span>Торт и чай</span></li>
         </ol>
       </div>
+      <figure class="vinyl">
+        <div class="vinyl__stage">
+          <div class="vinyl__sleeve" aria-hidden="true"><p>Пластинки вечера</p><p>сторона А</p></div>
+          <button class="vinyl__disc" type="button" aria-label="Запустить или остановить пластинку">
+            <span class="vinyl__spin">
+              <img src="../assets/invite/art/m6-vinyl.webp" alt="" loading="lazy" width="900" height="900">
+              <span class="vinyl__label">Танцы<br>под пластинки<b>20:00</b></span>
+            </span>
+          </button>
+        </div>
+        <figcaption>Принесите любимую пластинку, поставим.</figcaption>
+      </figure>
     </section>
 
     <section class="sec dress" aria-labelledby="dress-title">
-      <h2 class="chalk title" id="dress-title">Костюмы</h2>
+      <h2 class="title" id="dress-title">Костюмерная</h2>
       <p class="lead">Тёплые оттенки из старых фильмов. Кепки, шляпки и подтяжки очень приветствуются.</p>
-      <ul class="card swatches">
+      <ul class="swatches">
         <li class="sw sw--mocha"><i></i>мокко</li>
         <li class="sw sw--mustard"><i></i>горчица</li>
         <li class="sw sw--olive"><i></i>олива</li>
@@ -175,25 +193,16 @@
     </section>
 
     <section class="sec wishes" aria-labelledby="wishes-title">
-      <h2 class="chalk title" id="wishes-title">Записки на полях</h2>
+      <h2 class="title" id="wishes-title">Записки на полях</h2>
       <ul class="memos">
-        <li class="card">
-          <img class="stamp stamp--memo" src="../assets/invite/art/stamp-glass.webp" alt="" loading="lazy" width="320" height="242">
-          Принесите любимую фотографию с нами: соберём стену воспоминаний.
-        </li>
-        <li class="card">
-          <img class="stamp stamp--memo" src="../assets/invite/art/stamp-cross.webp" alt="" loading="lazy" width="187" height="275">
-          Вместо цветов подойдёт бутылка вина с открыткой.
-        </li>
-        <li class="card">
-          <img class="stamp stamp--memo" src="../assets/invite/art/stamp-marianne.webp" alt="" loading="lazy" width="130" height="160">
-          Конверт поможет нам доехать до Италии.
-        </li>
+        <li><img src="../assets/invite/art/stamp-glass.webp" alt="" loading="lazy" width="320" height="242">Принесите любимую фотографию с нами: соберём стену воспоминаний.</li>
+        <li><img src="../assets/invite/art/stamp-cross.webp" alt="" loading="lazy" width="187" height="275">Вместо цветов подойдёт бутылка вина с открыткой.</li>
+        <li><img src="../assets/invite/art/stamp-marianne.webp" alt="" loading="lazy" width="130" height="160">Конверт поможет нам доехать до Италии.</li>
       </ul>
     </section>
 
     <section class="sec form-sec" aria-labelledby="rsvp-title">
-      <div class="card form-card">
+      <div class="form-card">
         <h2 class="hand" id="rsvp-title">Вы в зале?</h2>
         <p class="form-card__lead">Ответьте до <span data-fill="deadline">20 мая</span>.</p>
         <form class="rsvp" data-rsvp novalidate>
@@ -220,11 +229,12 @@
           <p class="hand">Спасибо, записали!</p>
           <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
         </div>
+        <p class="rsvp-stamp" aria-hidden="true"></p>
       </div>
     </section>
 
     <section class="sec contacts" aria-labelledby="contacts-title">
-      <h2 class="chalk title" id="contacts-title">За кулисами</h2>
+      <h2 class="title" id="contacts-title">За кулисами</h2>
       <p class="lead">Распорядитель Миша ответит на вопросы о дороге и подарках.</p>
       <div class="contacts__row">
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон распорядителя.">Позвонить Мише</button>
@@ -233,12 +243,9 @@
     </section>
 
     <footer class="sec foot">
-      <figure class="print print--wide foot__print">
-        <div class="print__img"><img src="../assets/invite/photos/m6-6.webp" alt="Елена и Павел бегут по улице" loading="lazy" width="1080" height="720"></div>
-        <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
-      </figure>
-      <p class="chalk foot__sign">Продолжение следует…</p>
-      <p class="foot__names">Елена и Павел</p>
+      <div class="foot__reel" aria-hidden="true"><img src="../assets/invite/art/m6-reel.webp" alt="" loading="lazy" width="900" height="900"></div>
+      <p class="foot__sign">Продолжение следует…</p>
+      <p class="foot__names">Елена и Павел, <span data-fill="dot">19.06.2027</span></p>
       <div class="foot__links">
         <a class="btn" href="../?maket=6#order">Хочу такое приглашение</a>
         <a href="../?to=variants#variants">Посмотреть другие макеты</a>

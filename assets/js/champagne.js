@@ -161,7 +161,8 @@
     section.classList.add("is-static");
     var shift = clamp(y - top, 0, before - section.offsetHeight);
     var scroller = document.documentElement.classList.contains("scroll-inner") ? document.body : window;
-    if (shift > 0) scroller.scrollBy({ top: -shift, left: 0, behavior: "instant" });
+    /* от старой позиции, а не «вверх на столько-то»: у конца страницы браузер уже сам поджал прокрутку */
+    if (shift > 0) scroller.scrollTo({ top: y - shift, left: 0, behavior: "instant" });
     measure();
     show(1);
   }

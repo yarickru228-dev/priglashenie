@@ -1,13 +1,14 @@
-/* Макет 3 «Танец цветов»: гравюры Редуте, которые кружатся вокруг имён. */
+/* Макет 3 «Танец цветов»: гравюры Редуте, венок на обложке складывается в свадебную арку. */
 :root {
   --paper: #fbf8f1;
-  --ink: #2e3b2b;
-  --muted: #5b6852;
+  --ink: #233220;
+  --muted: #55634b;
   --accent: #2f4a32;
-  --line: rgba(46, 59, 43, 0.22);
+  --rose: #9d3f55;
+  --line: rgba(35, 50, 32, 0.2);
   --field: rgba(255, 255, 255, 0.55);
-  --field-ink: #243022;
-  --btn-bg: #33492f;
+  --field-ink: #233220;
+  --btn-bg: #2f4a32;
   --btn-ink: #fbf8f1;
   --radius: 999px;
   --font-display: "Great Vibes", cursive;
@@ -15,60 +16,34 @@
 }
 body { background: #e9e3d5; }
 .invite,
-.cover { background: var(--paper) url(../assets/invite/art/paper-cream.webp) center top / 520px; }
+.cover__bg { background: var(--paper) url(../assets/invite/art/paper-cream.webp) center top / 520px; }
 .invite { font-size: 19px; line-height: 1.55; }
 .sec { padding: calc(var(--u) * 18) calc(var(--u) * 8); text-align: center; }
 .sec p { text-wrap: pretty; }
-.script {
-  font: 400 calc(var(--u) * 13.4) / 1.04 var(--font-display);
+.head {
+  font: italic 400 calc(var(--u) * 9.6) / 1.08 var(--font-body);
+  letter-spacing: -0.01em;
   text-align: center;
   text-wrap: balance;
   margin-bottom: calc(var(--u) * 5);
 }
 .btn { font: 500 17px / 1 var(--font-body); letter-spacing: 0.01em; }
 
+.petals { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
+
 /* ---------- цветы ---------- */
-.fl {
-  --ox: 0.5;
-  --ar: 1.3;
-  --r: 0deg;
+.flower {
   position: absolute;
-  left: calc(var(--x) - var(--ox) * var(--w));
-  top: calc(var(--y) - var(--ar) * var(--w));
-  width: var(--w);
+  left: 0;
+  top: 0;
   max-width: none;
   height: auto;
-  transform-origin: calc(var(--ox) * 100%) 100%;
-  transform: rotate(var(--r));
   pointer-events: none;
+  will-change: transform;
 }
-.c-rose, .h-rose { --ox: 0.46; --ar: 1.14; }
-.c-banksia, .h-banksia { --ox: 0.42; --ar: 1.312; }
-.c-iris, .h-iris { --ox: 0.57; --ar: 1.723; }
-.c-anemone, .h-anemone { --ox: 0.38; --ar: 1.392; }
-.c-hibiscus, .h-hibiscus { --ox: 0.42; --ar: 1.48; }
-.c-forget, .h-forget { --ox: 0.4; --ar: 1.488; }
 
-/* на обложке букет плотный и заходит за края */
-.c-rose     { --x: 1%;   --y: -3%;  --w: calc(var(--u) * 72); --r: 146deg; }
-.c-banksia  { --x: 99%;  --y: -4%;  --w: calc(var(--u) * 58); --r: -150deg; }
-.c-forget   { --x: -15%; --y: 63%;  --w: calc(var(--u) * 34); --r: 62deg; }
-.c-hibiscus { --x: 118%; --y: 64%;  --w: calc(var(--u) * 42); --r: -64deg; }
-.c-iris     { --x: 9%;   --y: 107%; --w: calc(var(--u) * 45); --r: 19deg; }
-.c-anemone  { --x: 90%;  --y: 107%; --w: calc(var(--u) * 66); --r: -22deg; }
-
-/* на первом экране цветы расступаются к краям */
-.h-rose     { --x: -9%;  --y: -5%;  --w: calc(var(--u) * 62); --r: 137deg; }
-.h-banksia  { --x: 108%; --y: -1%;  --w: calc(var(--u) * 48); --r: -131deg; }
-.h-forget   { --x: -16%; --y: 80%;  --w: calc(var(--u) * 30); --r: 72deg; }
-.h-hibiscus { --x: 118%; --y: 82%;  --w: calc(var(--u) * 34); --r: -54deg; }
-.h-iris     { --x: 4%;   --y: 108%; --w: calc(var(--u) * 39); --r: 9deg; }
-.h-anemone  { --x: 95%;  --y: 107%; --w: calc(var(--u) * 58); --r: -13deg; }
-
-/* ---------- обложка ---------- */
+/* ---------- обложка: венок ---------- */
 .cover__stage {
-  /* на низких и широких экранах цветы мельче, чтобы не лезли на имена */
-  --u: min(1vw, 4.8px, var(--svh) * 0.44);
   position: absolute;
   top: 0;
   bottom: 0;
@@ -77,157 +52,187 @@ body { background: #e9e3d5; }
   transform: translateX(-50%);
   overflow: hidden;
 }
+.cover { background: #e9e3d5; }
+.cover.is-opening { background: transparent; }
+.cover__bg { position: absolute; inset: 0; }
+.wreath { position: absolute; inset: 0; }
 .cover__text {
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
-  transform: translateY(-52%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  top: 44%;
+  transform: translateY(-50%);
   text-align: center;
-  padding: 0 24px;
   color: var(--ink);
 }
-.cover__names { font: 400 min(23vw, 104px, 11.4vh) / 0.86 var(--font-display); }
-.cover__names span { display: block; }
-.cover__names i { display: block; font-style: normal; font-size: 0.5em; line-height: 1.2; }
-.cover__date { margin: 3vh 0 4vh; font: italic 400 20px / 1.2 var(--font-body); }
+.cover__names { font: 400 calc(var(--u) * 16.5) / 0.9 var(--font-display); }
+.cover__names span,
+.cover__names i { display: block; }
+.cover__names i { font-style: normal; font-size: 0.5em; line-height: 1.15; }
+.cover__date { margin-top: calc(var(--u) * 3); font: italic 400 19px / 1.2 var(--font-body); color: var(--muted); }
+.cover__open {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 6%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.cover__open:active { transform: translateX(-50%) scale(0.97); }
 
-/* ---------- первый экран ---------- */
-.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 560px; overflow: hidden; }
+/* ---------- первый экран: арка ---------- */
+/* стебли арки выходят ниже первого экрана: по бокам их срезает колонка .invite */
+.hero { position: relative; height: 100vh; height: calc(var(--svh) * 100); min-height: 560px; }
+.arch { position: absolute; inset: 0; z-index: 0; }
+.greet { z-index: 1; }
 .hero__text {
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
-  transform: translateY(-54%);
-  padding: 0 calc(var(--u) * 8);
+  top: 46%;
+  transform: translateY(-50%);
   text-align: center;
+  padding: 0 calc(var(--u) * 16);
 }
-.hero__names { font: 400 calc(var(--u) * 20) / 0.92 var(--font-display); }
-.hero__names span { display: block; }
-.hero__names i { display: block; font-style: normal; font-size: 0.48em; line-height: 1.25; }
-.hero__pre { margin-top: calc(var(--u) * 5); font: italic 400 19px / 1.3 var(--font-body); color: var(--muted); }
-.hero__date { margin-top: calc(var(--u) * 3); font: 500 calc(var(--u) * 6.6) / 1.2 var(--font-body); }
+.hero__names { font: 400 calc(var(--u) * 19) / 0.9 var(--font-display); }
+.hero__names span,
+.hero__names i { display: block; }
+.hero__names i { font-style: normal; font-size: 0.48em; line-height: 1.2; }
+.hero__pre { margin-top: calc(var(--u) * 4); font: italic 400 18px / 1.3 var(--font-body); color: var(--muted); }
+.hero__date { margin-top: calc(var(--u) * 2); font: 500 calc(var(--u) * 6.4) / 1.2 var(--font-body); }
+.hero__vow {
+  margin-top: calc(var(--u) * 11);
+  font: italic 400 calc(var(--u) * 5.6) / 1.3 var(--font-body);
+  color: var(--rose);
+}
 
 /* ---------- приветствие ---------- */
-.greet { padding-top: calc(var(--u) * 8); }
-.greet__sprig { width: calc(var(--u) * 26); margin: 0 auto calc(var(--u) * 2); transform: rotate(14deg); }
+.greet { padding-top: calc(var(--u) * 10); }
+.greet__sprig { width: calc(var(--u) * 30); margin: 0 auto calc(var(--u) * 3); transform: rotate(10deg); }
 .greet p { max-width: 31ch; margin: 0 auto; }
 
-/* ---------- три сезона ---------- */
-.story { padding: calc(var(--u) * 6) 0 calc(var(--u) * 10); overflow: hidden; }
-.story > .script { padding: 0 calc(var(--u) * 8); }
-.seasons { display: grid; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 6); }
-.season { position: relative; min-height: calc(var(--u) * 74); display: flex; align-items: center; }
-.season__fl { position: absolute; width: calc(var(--u) * 52); max-width: none; transform-origin: 40% 100%; }
-.season__fl--blossom { left: calc(var(--u) * -6); bottom: 0; }
-.season__fl--gladiolus { right: calc(var(--u) * -3); bottom: calc(var(--u) * -4); width: calc(var(--u) * 46); }
-.season__fl--hibiscus { left: calc(var(--u) * -6); bottom: 0; }
-.season__text { margin-left: 46%; padding-right: calc(var(--u) * 7); font-size: 18px; line-height: 1.45; }
-.season--flip .season__text { margin-left: 0; margin-right: 44%; padding: 0 0 0 calc(var(--u) * 8); text-align: right; }
-.season__when { font: 400 calc(var(--u) * 10.4) / 1.2 var(--font-display); margin-bottom: 4px; }
+/* ---------- три сезона: сцена стоит, меняются цветы и подписи ---------- */
+.seasons { display: grid; grid-template-columns: 100%; }
+.seasons__stage,
+.seasons__steps { grid-area: 1 / 1; }
+.seasons__stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: calc(var(--svh) * 100);
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--svh) * 7);
+}
+.seasons__steps > div { height: calc(var(--svh) * 85); }
+.seasons__steps > div:first-child { height: calc(var(--svh) * 100); }
+.seasons__stage .head { margin-bottom: 0; }
+.medal { position: relative; flex: none; width: 100%; height: calc(var(--svh) * 50); margin-top: calc(var(--svh) * 1); }
+.seasons__list { position: relative; flex: 1; margin: calc(var(--svh) * 1) calc(var(--u) * 9) 0; }
+.season { position: absolute; inset: 0 0 auto; text-align: center; }
+.season p:last-child { max-width: 28ch; margin: 0 auto; font-size: 18px; line-height: 1.45; }
+.season__when { font: 400 calc(var(--u) * 11) / 1.25 var(--font-display); color: var(--rose); margin-bottom: 6px; }
 
 /* ---------- календарь ---------- */
 .when__day { margin-top: calc(var(--u) * -3); margin-bottom: calc(var(--u) * 9); font-style: italic; }
 .cal__month { font: 500 calc(var(--u) * 6) / 1.2 var(--font-body); margin-bottom: calc(var(--u) * 5); }
-.cal__wd { font-size: 16px; color: var(--ink); text-transform: none; letter-spacing: 0; font-style: italic; }
+.cal__wd { font-size: 16px; color: var(--muted); text-transform: none; letter-spacing: 0; font-style: italic; }
 .cal__day { font-size: 18px; }
-.cal__day.is-weekend { color: #9a5a5f; }
+.cal__day.is-weekend { color: #8c4a55; }
 .cal__day.is-wedding { color: var(--ink); font-weight: 700; font-size: 21px; }
 .cal__bloom {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 165%;
+  width: 175%;
   max-width: none;
   transform: translate(-50%, -50%);
-  filter: saturate(1.5) drop-shadow(0 3px 5px rgba(60, 40, 30, 0.18));
+  filter: saturate(1.6) drop-shadow(0 3px 5px rgba(60, 40, 30, 0.16));
 }
 
-/* ---------- отсчёт: венок кружится вместе с прокруткой ---------- */
-.until { padding: calc(var(--u) * 12) 0 calc(var(--u) * 16); text-align: center; overflow: hidden; }
-.waltz { position: relative; width: calc(var(--u) * 92); margin: calc(var(--u) * 2) auto 0; aspect-ratio: 1; }
-.waltz__ring { position: absolute; inset: 0; }
-.waltz__b {
+/* ---------- отсчёт: цветы танцуют вокруг числа ---------- */
+.until { padding: calc(var(--u) * 14) 0 calc(var(--u) * 16); text-align: center; overflow: hidden; }
+.waltz { position: relative; width: 100%; }
+.waltz__orbit { position: relative; height: calc(var(--u) * 92); margin-top: calc(var(--u) * 4); }
+.waltz__orbit img {
   position: absolute;
-  width: calc(var(--u) * 26);
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 27);
+  height: calc(var(--u) * 27);
   max-width: none;
-  left: 50%;
-  top: 50%;
-  margin: calc(var(--u) * -13) 0 0 calc(var(--u) * -13);
-  height: calc(var(--u) * 26);
   object-fit: contain;
-  --a: 0deg;
-  --d: calc(var(--u) * 34);
-  transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(calc(var(--a) * -0.7));
+  will-change: transform;
 }
-.waltz__b--1 { --a: 0deg; }
-.waltz__b--2 { --a: 60deg; }
-.waltz__b--3 { --a: 120deg; }
-.waltz__b--4 { --a: 180deg; }
-.waltz__b--5 { --a: 240deg; }
-.waltz__b--6 { --a: 300deg; }
 .waltz__days {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: calc(var(--u) * 50);
+  transform: translate(-50%, -50%);
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
-.waltz__days [data-num] { font: 400 calc(var(--u) * 24) / 0.9 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
-.waltz__days [data-label] { font: italic 400 20px / 1.2 var(--font-body); color: var(--muted); }
-.waltz__rest {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + var(--u) * 6);
-  transform: translateX(-50%);
-  display: flex;
-  gap: calc(var(--u) * 7);
-  white-space: nowrap;
-}
-.waltz__rest [data-num] { font: 500 calc(var(--u) * 8) / 1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+.waltz__days [data-num] { font: 400 calc(var(--u) * 25) / 0.9 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+.waltz__days [data-label] { font: italic 400 20px / 1.3 var(--font-body); color: var(--muted); }
+.waltz__rest { display: flex; justify-content: center; gap: calc(var(--u) * 7); margin-top: calc(var(--u) * 6); }
+.waltz__rest > div { min-width: calc(var(--u) * 19); }
 .waltz__rest [data-num],
 .waltz__rest [data-label] { display: block; }
-.waltz__rest > div { min-width: calc(var(--u) * 19); }
+.waltz__rest [data-num] { font: 500 calc(var(--u) * 8) / 1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
 .waltz__rest [data-label] { font: italic 400 16px / 1.4 var(--font-body); color: var(--muted); }
-.until .waltz { margin-bottom: calc(var(--u) * 18); }
 
-/* ---------- оттиски фотографий ---------- */
-.plate { padding: 9px; border: 1px solid var(--line); background: #fffdf8; box-shadow: 0 24px 40px -18px rgba(46, 59, 43, 0.35); margin: 0 auto calc(var(--u) * 8); }
-.plate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.plate--small { width: 82%; margin: calc(var(--u) * 11) auto 0; transform: rotate(-1.6deg); }
+/* ---------- оранжерея: фото в арочном окне ---------- */
+.window {
+  position: relative;
+  margin: 0 calc(var(--u) * -2) calc(var(--u) * 8);
+  aspect-ratio: 4 / 5.4;
+  overflow: hidden;
+  border-radius: 999px 999px 4px 4px;
+  background: #dcd6c8;
+}
+.window img { width: 100%; height: 100%; object-fit: cover; }
+.window figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: calc(var(--u) * 16) calc(var(--u) * 6) calc(var(--u) * 7);
+  background: linear-gradient(180deg, rgba(20, 30, 18, 0), rgba(20, 30, 18, 0.72));
+  color: #fbf8f1;
+  font: italic 400 calc(var(--u) * 7) / 1.2 var(--font-body);
+}
 .place .btn { margin-top: calc(var(--u) * 7); }
 
-/* ---------- бальная карточка ---------- */
-.plan { padding-left: calc(var(--u) * 5); padding-right: calc(var(--u) * 5); }
-.card {
-  position: relative;
-  padding: calc(var(--u) * 16) calc(var(--u) * 6) calc(var(--u) * 9);
-  background: #fffdf7;
-  border: 1px solid rgba(46, 59, 43, 0.4);
-  outline: 1px solid rgba(46, 59, 43, 0.4);
-  outline-offset: -6px;
-  box-shadow: 0 30px 46px -22px rgba(46, 59, 43, 0.4);
-  text-align: left;
-}
-.card__bloom {
+/* ---------- программа растёт, как лиана ---------- */
+.plan { padding-left: calc(var(--u) * 4); padding-right: calc(var(--u) * 6); }
+.garden-path { position: relative; margin-top: calc(var(--u) * 6); text-align: left; }
+.vine {
   position: absolute;
-  left: 50%;
-  top: calc(var(--u) * -22);
-  width: calc(var(--u) * 27);
-  transform: translateX(-42%) rotate(8deg);
+  left: calc(var(--u) * -3);
+  top: calc(var(--u) * -6);
+  width: calc(var(--u) * 30);
+  height: calc(100% + var(--u) * 12);
+  object-fit: cover;
+  object-position: top;
 }
-.card .script { margin-bottom: calc(var(--u) * 7); }
-.day li { padding: calc(var(--u) * 2.6) 0; }
-.day__row { display: flex; align-items: baseline; gap: 8px; }
-.day__row h3 { font: 500 20px / 1.3 var(--font-body); }
-.day__row span { flex: 1; min-width: 18px; border-bottom: 2px dotted rgba(46, 59, 43, 0.35); transform: translateY(-4px); }
-.day__row time { font: italic 500 20px / 1.3 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
-.day p { font-size: 16px; line-height: 1.4; color: var(--muted); }
+.day { margin-left: calc(var(--u) * 30); }
+.day li { position: relative; padding: calc(var(--u) * 5) 0; min-height: calc(var(--u) * 30); }
+.day img {
+  position: absolute;
+  left: calc(var(--u) * -19);
+  top: calc(var(--u) * 4);
+  width: calc(var(--u) * 15);
+  height: calc(var(--u) * 15);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(40, 40, 20, 0.22));
+}
+.day time { display: block; font: italic 500 calc(var(--u) * 8) / 1.1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; color: var(--rose); }
+.day h3 { margin-top: 4px; font: 500 21px / 1.25 var(--font-body); }
+.day p { font-size: 17px; line-height: 1.4; color: var(--muted); }
 
 /* ---------- цвета сада ---------- */
 .dress p { max-width: 30ch; margin: 0 auto; }
@@ -239,10 +244,14 @@ body { background: #e9e3d5; }
 .bloom--peony img { filter: saturate(1.9) hue-rotate(-6deg) drop-shadow(0 8px 8px rgba(60, 50, 30, 0.16)); }
 .bloom--mustard img { filter: saturate(2.2) hue-rotate(-12deg) brightness(0.93) drop-shadow(0 8px 8px rgba(60, 50, 30, 0.16)); }
 
-/* ---------- просьбы и анкета ---------- */
-.asks { display: grid; gap: calc(var(--u) * 6); }
-.asks li { max-width: 30ch; margin: 0 auto; }
-.asks li + li { border-top: 1px solid var(--line); padding-top: calc(var(--u) * 6); width: 100%; }
+/* ---------- просьбы: из семян вырастает цветок ---------- */
+.asks { display: grid; }
+.asks li { padding: calc(var(--u) * 6) 0; }
+.asks li + li { border-top: 1px solid var(--line); }
+.asks li p { max-width: 30ch; margin: 0 auto; }
+.asks__seed img { width: calc(var(--u) * 26); height: auto; margin: 0 auto calc(var(--u) * 3); }
+
+/* ---------- анкета ---------- */
 .form-sec > p { margin-bottom: calc(var(--u) * 8); }
 .rsvp { text-align: left; }
 .field input,
@@ -258,13 +267,22 @@ body { background: #e9e3d5; }
 
 /* ---------- подвал: сад снизу ---------- */
 .foot { position: relative; overflow: hidden; }
-.foot__garden { position: relative; height: calc(var(--u) * 96); }
-.g { position: absolute; bottom: 0; max-width: none; transform-origin: 50% 100%; }
-.g--1 { left: calc(var(--u) * -8); width: calc(var(--u) * 40); transform: rotate(-14deg); }
-.g--2 { left: calc(var(--u) * 12); width: calc(var(--u) * 46); transform: rotate(-6deg); }
-.g--4 { left: calc(var(--u) * 38); width: calc(var(--u) * 42); transform: rotate(4deg); }
-.g--3 { right: calc(var(--u) * 2); width: calc(var(--u) * 52); transform: rotate(10deg); }
-.g--5 { right: calc(var(--u) * -14); width: calc(var(--u) * 48); transform: rotate(18deg); }
-.foot__body { padding-top: calc(var(--u) * 9); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); }
+/* запас сверху под высокие цветы; низ растворяется в бумаге, чтобы не были видны ровные срезы стеблей */
+.foot__garden {
+  position: relative;
+  height: calc(var(--u) * 112);
+  margin-top: calc(var(--u) * -20);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--u) * 20), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--u) * 20), transparent 100%);
+}
+.g { position: absolute; bottom: calc(var(--u) * 1); max-width: none; transform-origin: 50% 100%; transform: rotate(var(--r)); }
+.g--1 { left: calc(var(--u) * -10); width: calc(var(--u) * 36); --r: -14deg; }
+.g--2 { left: calc(var(--u) * 6); width: calc(var(--u) * 46); --r: -7deg; }
+.g--3 { left: calc(var(--u) * 26); width: calc(var(--u) * 30); --r: 2deg; }
+.g--4 { left: calc(var(--u) * 44); width: calc(var(--u) * 40); --r: 6deg; }
+.g--5 { left: calc(var(--u) * 58); width: calc(var(--u) * 46); --r: 10deg; }
+.g--6 { left: calc(var(--u) * 14); width: calc(var(--u) * 34); --r: -18deg; bottom: calc(var(--u) * -8); }
+.g--7 { left: calc(var(--u) * 46); width: calc(var(--u) * 48); --r: 12deg; bottom: calc(var(--u) * -10); }
+.foot__body { padding-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); }
 .foot__sign { margin-bottom: 6px; }
 .foot__names { font-style: italic; }

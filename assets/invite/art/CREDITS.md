@@ -34,14 +34,73 @@
 | sticker-polaroid.webp | https://www.pexels.com/photo/34642452/ |
 | sticker-disco.webp | https://www.pexels.com/photo/8452844/ |
 | m4-venue-bw.webp | https://www.pexels.com/photo/30897179/ |
+| m1-velvet.webp, m1-linen.webp, m1-ribbon.webp | тонированные копии velvet.webp, linen.webp и ribbon.webp из этой таблицы |
+| m1-bloom-1.webp … m1-bloom-5.webp | тонированные копии press-*.webp |
 
 m2-sea-blur.webp, m2-boat-blur.webp и m6-1-blur.webp это размытые копии снимков из photos.
+
+## Unsplash
+
+Лицензия Unsplash (https://unsplash.com/license): бесплатно для коммерческих проектов, указывать автора не обязательно. Снимок открывается по адресу https://images.unsplash.com/photo-НОМЕР. Пути без папки относятся к art.
+
+| Файлы | Номер снимка |
+|---|---|
+| m1-pocket, m1-flap, m1-flap-back, m1-flap-shadow, m1-inner, m1-seal, m1-seal-blank, m1-seal-top, m1-seal-bottom (внутри подкладки гравюры Редуте) | 1646568779353-b9d2b903b3e1 |
+| m1-ring-a, m1-ring-b, m1-rings-shadow | 1622398925373-3f91b1e275f5 |
+| m1-leaf-shadow | 1718769961759-31c010e32618 |
+| m1-petal-1, m1-petal-2, перекрашенные m3-petal-1 … 6 и m3-petal-near-* | 1623042881382-cf8b93f284d8 |
+| m2-lake | 1601633600059-07141b4d31a9 |
+| m2-baikal | 1548130516-2ca6aaeb84b9 |
+| m2-boat-hull, m2-boat-oar-l, m2-boat-oar-r | 1629048153574-e46f1b3d5b67 |
+| m2-cat | 1584040072335-2573fc024b15 |
+| m2-pier | 1668010937495-c0a24a7d32a3 |
+| m2-lighthouse | 1620803660514-b57a2916c12f |
+| m2-lanterns | 1763128062815-91867d84367b |
+| m2-lantern-a, m2-lantern-b, m2-lantern-c | 1628024564458-b3dfcceb3f34 |
+| m2-paper-1 … 5 | 1607166537040-f6fa46beb6f2 |
+| m2-river | 1565255860267-2142c0ed0d73 |
+| m2-sunset | 1568087534616-ab2e8788b8ce |
+| m5-meadow-bg | 1766049882204-ccda1e2e69e9 |
+| m5-field-bg | 1590586767908-20d6d1b6db58 |
+| m5-altai | 1635499829278-9d753ebafbed |
+| m5-puppy | 1788165200171-06b09208c781 |
+| m5-daisy, m5-daisy-heart, m5-petal-a … h, m5-seedhead | 1721485989250-f767c67ce93c |
+| m5-cornflower | 1602197307731-1728f2f4797e |
+| m5-buttercup | 1590711310658-f74881a01763 |
+| m5-poppy, m5-poppy2 | 1588874233223-a537a7db99ea |
+| m5-grass-tall | 1790541406234-9a446721de2d |
+| m5-grass-dense | 1723419690091-685021924e93 |
+| m5-fly-left, m5-fly-right, m5-fly-body | 1560263816-d704d83cce0f |
+| m5-seed-top | 1641229903143-07f79b2f74b6 |
+| m5-seed | 1621937479066-a7929e407438 |
+| m5-stem | 1768621351449-e968344bdcf1 |
+| m6-sprocket-l, m6-sprocket-r | 1762028895582-1d0b4c3822c6 |
+| m6-reel | 1770982726697-309881d78cc1 |
+| m6-vinyl | 1602848596718-45693ff58c78 |
+| m7-flakes (конфетти и блики) | 1734014938089-7d0aeb2990f1, 1703192163828-a99b96cbf412, 1639618059017-ed524edd51c3 |
+| photos/m7-glow | 1531748049999-7217dc4cfbd1 |
+| photos/m7-harp | 1731431767763-957eada5a3fa |
+| photos/m7-ceremony | 1791921743437-8103bdd83652 |
+| photos/m7-sax | 1634509507978-237c1dbc1505 |
+| photos/m7-telescope | 1717228359912-e2f6401df18f |
+| photos/m7-milky | 1535418126925-0bfb3a0ee0d7 |
+
+photos/m7-dinner это кадр из photos/m7-venue, а m6-*-film.webp и m6-film-hero.webp это тонированные копии прежних снимков photos/m6-*.
+
+## Mixkit
+
+Mixkit Stock Video Free License (https://mixkit.co/license/): бесплатно для коммерческих проектов.
+
+| Файлы | Источник |
+|---|---|
+| m6-leader, m6-dial (кадры ракорда с отсчётом) | https://mixkit.co/free-stock-video/vintage-film-roll-effect-with-countdown-4421/ |
 
 ## Общественное достояние и CC0
 
 | Файлы | Что это |
 |---|---|
-| redoute-*.webp, bloom-*.webp | Пьер-Жозеф Редуте, гравюры из «Choix des plus belles fleurs», сканы с Wikimedia Commons |
+| redoute-*.webp, bloom-*.webp, цветы m3-*.webp (кроме m3-petal-*) | Пьер-Жозеф Редуте, гравюры из «Choix des plus belles fleurs», сканы с Wikimedia Commons |
+| gclef.svg | скрипичный ключ с Wikimedia Commons, файл GClef.svg |
 | mist.webp, mist-tall.webp, mist-blur.webp | Клод Моне, «Рукав Сены у Живерни (туман)», Чикагский институт искусств |
 | waterloo.webp, waterloo-blur.webp | Клод Моне, «Мост Ватерлоо, пасмурная погода», Чикагский институт искусств |
 | parliament.webp | Клод Моне, «Здание парламента в Лондоне», Чикагский институт искусств |

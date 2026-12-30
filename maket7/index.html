@@ -7,24 +7,24 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0a0908">
   <title>Кристина и Артур. Приглашение на свадьбу (демо)</title>
-  <link rel="preload" href="../assets/invite/art/velvet.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m7-flakes.webp" as="image">
   <link rel="preload" href="../assets/invite/art/goldleaf.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=3" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
-    <div class="drape drape--l" aria-hidden="true"></div>
-    <div class="drape drape--r" aria-hidden="true"></div>
-    <div class="cover__glint" aria-hidden="true"></div>
+    <div class="cover__bg" aria-hidden="true"></div>
+    <div class="sky-slot" aria-hidden="true"></div>
     <div class="cover__text">
-      <p class="foil cover__names">Кристина <i>и</i> Артур</p>
+      <p class="foil cover__mono" aria-hidden="true">К<i>и</i>А</p>
+      <p class="cover__names">Кристина и&nbsp;Артур</p>
       <p class="cover__date" data-fill="long">3 июля 2027</p>
       <button class="btn cover__open" type="button">Открыть приглашение</button>
     </div>
@@ -32,81 +32,77 @@
 
   <main class="invite">
     <header class="hero">
-      <div class="vortex" aria-hidden="true">
-        <video class="vortex__video" muted playsinline loop preload="auto" poster="../assets/invite/video/gold-swirl.webp">
-          <source src="../assets/invite/video/gold-swirl.mp4" type="video/mp4">
-        </video>
-      </div>
+      <div class="sky-slot" aria-hidden="true"></div>
       <div class="hero__text">
         <p class="hero__pre">Приглашаем вас на свадьбу</p>
-        <h1 class="hero__names foil"><span>Кристина</span> <i>и</i> <span>Артур</span></h1>
+        <h1 class="hero__names foil" aria-label="Кристина и Артур"><span>Кристина</span><span class="hero__amp">и</span><span>Артур</span></h1>
         <p class="hero__date" data-fill="dot">03.07.2027</p>
       </div>
     </header>
 
-    <section class="night" aria-labelledby="greet-title">
-      <img class="night__sky" src="../assets/invite/photos/m7-night.webp" alt="Каменный дом под звёздным небом" width="1080" height="1350">
-      <div class="night__text">
-        <h2 class="title" id="greet-title">Один вечер под звёздами</h2>
-        <p>Мы хотим, чтобы в этот вечер вы были рядом: ужин при свечах, музыка до полуночи и небо без городских огней.</p>
-      </div>
+    <section class="greet sec" aria-labelledby="greet-title">
+      <h2 class="title" id="greet-title">Один вечер под звёздами</h2>
+      <p class="lead">Мы хотим, чтобы в этот вечер вы были рядом: ужин при свечах, музыка до полуночи и небо без городских огней.</p>
     </section>
 
-    <section class="chapters" aria-labelledby="story-title">
-      <div class="chapters__stage">
-        <video class="chapters__light" muted playsinline loop preload="none" poster="../assets/invite/video/gold-trail.webp" aria-hidden="true">
-          <source src="../assets/invite/video/gold-trail.mp4" type="video/mp4">
-        </video>
-        <h2 class="title" id="story-title">Наше созвездие</h2>
-        <ol class="chapters__list">
-          <li><p class="chapters__year foil">2020</p><p>Увидели друг друга на ночном киносеансе под открытым небом.</p></li>
-          <li><p class="chapters__year foil">2023</p><p>Первый отпуск в горах. Всю ночь считали спутники.</p></li>
-          <li><p class="chapters__year foil">2024</p><p>Сняли квартиру с крышей, где видно закат.</p></li>
-          <li><p class="chapters__year foil">2026</p><p>Артур сделал предложение во время метеорного дождя.</p></li>
+    <section class="stars" aria-labelledby="story-title">
+      <div class="stars__stage">
+        <div class="stars__sky">
+          <img class="stars__milky" src="../assets/invite/photos/m7-milky.webp" alt="Млечный путь над горами" loading="lazy" width="1080" height="1920">
+          <svg class="stars__map" viewBox="0 0 390 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        </div>
+        <h2 class="title stars__title" id="story-title">Наше созвездие</h2>
+        <ol class="stars__list">
+          <li><p class="stars__year foil">2020</p><p>Увидели друг друга на ночном киносеансе под открытым небом.</p></li>
+          <li><p class="stars__year foil">2023</p><p>Первый отпуск в горах. Всю ночь считали спутники.</p></li>
+          <li><p class="stars__year foil">2024</p><p>Сняли квартиру с крышей, где видно закат.</p></li>
+          <li><p class="stars__year foil">2026</p><p>Артур сделал предложение во время метеорного дождя.</p></li>
+          <li><p class="stars__year foil">2027</p><p>Свадьба. Ждём вас, чтобы зажечь эту звезду вместе.</p></li>
         </ol>
-        <div class="chapters__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
-      <h2 class="title" id="when-title">Дата</h2>
-      <div class="cal" data-calendar>
-        <template><i class="cal__gold"></i></template>
+      <h2 class="vh" id="when-title">Дата</h2>
+      <p class="when__date foil"><span data-fill="day">3</span> <span data-fill="month">июля</span></p>
+      <p class="when__day"><span data-fill="yyyy">2027</span> года, <span data-fill="weekday">суббота</span>.<br>Сбор гостей в <span data-fill="time">18:00</span></p>
+      <div class="count" data-countdown>
+        <div class="count__days" data-unit="days"><span class="foil" data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
       </div>
-      <p class="when__day"><span data-fill="weekday">суббота</span>, сбор гостей в <span data-fill="time">18:00</span></p>
     </section>
 
-    <section class="sec until" aria-labelledby="until-title">
-      <h2 class="title" id="until-title">До праздника</h2>
-      <div class="count coins" data-countdown>
-        <div data-unit="days"><span class="coin"><span data-num>0</span></span><span data-label>дней</span></div>
-        <div data-unit="hours"><span class="coin"><span data-num>00</span></span><span data-label>часов</span></div>
-        <div data-unit="minutes"><span class="coin"><span data-num>00</span></span><span data-label>минут</span></div>
-        <div data-unit="seconds"><span class="coin"><span data-num>00</span></span><span data-label>секунд</span></div>
+    <section class="evening" aria-labelledby="plan-title">
+      <div class="evening__sky" aria-hidden="true">
+        <img src="../assets/invite/photos/m7-harp.webp" alt="" loading="lazy" width="900" height="1400">
+        <img src="../assets/invite/photos/m7-ceremony.webp" alt="" loading="lazy" width="900" height="1400">
+        <img src="../assets/invite/photos/m7-dinner.webp" alt="" loading="lazy" width="900" height="1400">
+        <img src="../assets/invite/photos/m7-sax.webp" alt="" loading="lazy" width="900" height="1400">
+        <img src="../assets/invite/photos/m7-telescope.webp" alt="" loading="lazy" width="900" height="1400">
+      </div>
+      <div class="evening__body">
+      <h2 class="title evening__title" id="plan-title">Как пройдёт вечер</h2>
+      <ol class="evening__list">
+        <li><div class="evening__card"><time>18:00</time><h3>Встреча гостей</h3><p>Игристое и живая арфа.</p></div></li>
+        <li><div class="evening__card"><time>18:45</time><h3>Церемония у воды</h3><p>Пока садится солнце.</p></div></li>
+        <li><div class="evening__card"><time>19:30</time><h3>Ужин при свечах</h3><p>Тосты и пожелания.</p></div></li>
+        <li><div class="evening__card"><time>22:00</time><h3>Танцы</h3><p>Диджей и живой саксофон.</p></div></li>
+        <li><div class="evening__card"><time>23:30</time><h3>Звёздный час</h3><p>Выходим на луг с пледами и телескопом.</p></div></li>
+      </ol>
       </div>
     </section>
 
     <section class="sec place" aria-labelledby="place-title">
       <h2 class="title" id="place-title">Клуб «Созвездие»</h2>
-      <figure class="frame">
-        <img src="../assets/invite/photos/m7-venue.webp" alt="Длинный стол со свечами и белыми цветами" loading="lazy" width="1080" height="1620">
+      <figure class="house">
+        <img src="../assets/invite/photos/m7-night.webp" alt="Каменный дом под звёздным небом" loading="lazy" width="1080" height="1350">
+        <i class="meteor" aria-hidden="true"></i>
+        <figcaption>Деревня Звёздная, 7&nbsp;км от&nbsp;Дмитрова</figcaption>
       </figure>
-      <p>Подмосковье, деревня Звёздная, 7 км от Дмитрова. Трансфер от метро «Алтуфьево» в 16:30.</p>
+      <p class="lead">Подмосковье. Трансфер от метро «Алтуфьево» в 16:30.</p>
       <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет клуб в Яндекс Картах.">Открыть в Яндекс Картах</button>
-    </section>
-
-    <section class="sec plan" aria-labelledby="plan-title">
-      <h2 class="title" id="plan-title">Программа</h2>
-      <div class="path">
-        <i class="path__thread" aria-hidden="true"></i>
-        <ol>
-          <li><time>18:00</time><h3>Встреча гостей</h3><p>Игристое и живая арфа.</p></li>
-          <li><time>18:45</time><h3>Церемония</h3><p>На террасе, когда солнце садится.</p></li>
-          <li><time>19:30</time><h3>Ужин при свечах</h3><p>Тосты и пожелания.</p></li>
-          <li><time>22:00</time><h3>Танцы</h3><p>Диджей и живой саксофон.</p></li>
-          <li><time>23:30</time><h3>Звёздный час</h3><p>Выходим на луг с пледами и телескопом.</p></li>
-        </ol>
-      </div>
     </section>
 
     <section class="sec dress" aria-labelledby="dress-title">
@@ -158,6 +154,8 @@
           <button class="btn" type="submit">Отправить ответ</button>
         </form>
         <div class="rsvp__done" tabindex="-1" hidden>
+          <div class="born" aria-hidden="true"><i class="born__star"></i></div>
+          <p class="born__name foil"></p>
           <p class="rsvp__big">Ждём вас!</p>
           <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
         </div>
@@ -173,7 +171,8 @@
       </div>
     </section>
 
-    <footer class="sec foot">
+    <footer class="foot">
+      <div class="foot__glow" aria-hidden="true"><img src="../assets/invite/photos/m7-glow.webp" alt="" loading="lazy" width="900" height="1200"></div>
       <p class="foot__sign">До встречи под звёздами</p>
       <p class="foot__names foil">Кристина и Артур</p>
       <div class="foot__links">
