@@ -1,5 +1,5 @@
-// Макет 1 «Нежность розового»: сургуч трескается, клапан открывается, открытка выезжает из конверта и
-// становится первым экраном; кольца сходятся на бархате; программа разматывается по атласной ленте.
+// Макет 1 «Нежность розового»: на обложке конверт с печатью и объёмной открыткой (островок letter.js);
+// дальше кольца сходятся на бархате, а программа разматывается по атласной ленте.
 import { $, $$, preview, rng, gate, onceVisible, start } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 
@@ -8,121 +8,20 @@ const ScrollTrigger = window.ScrollTrigger
 gsap.registerPlugin(ScrollTrigger)
 start()
 
-const root = document.documentElement
 const cover = $('.cover')
-const env = $('.env')
 const hero = $('.hero .card')
 const button = $('.cover__open')
-const withCover = !root.classList.contains('skip-cover')
 
-/* ---------- открытка внутри конверта: копия первого экрана в том же размере ---------- */
-let clone = null
-let timeline = null
-
-// в конверте видна только «горизонтальная» середина открытки: имена и дата, без обрезанных строк
-let rest = 0
-function placeClone() {
-  if (!clone || timeline) return
-  const w = hero.offsetWidth
-  const h = hero.offsetHeight
-  const names = $('.card__names', hero)
-  const day = $('.card__day', hero)
-  const top = Math.max(0, names.offsetTop - w * 0.05)
-  const bottom = Math.max(0, h - (day.offsetTop + day.offsetHeight + w * 0.05))
-  const scale = (env.offsetWidth * 0.9) / w
-  rest = -((top - bottom) / 2) * scale
-  gsap.set(clone, {
-    width: w,
-    height: h,
-    xPercent: -50,
-    yPercent: -50,
-    y: rest,
-    scale,
-    clipPath: `inset(${((top / h) * 100).toFixed(2)}% 0% ${((bottom / h) * 100).toFixed(2)}% 0%)`,
-  })
-}
-
-if (withCover) {
-  clone = hero.cloneNode(true)
-  clone.classList.add('card--fly')
-  $('.env__card').append(clone)
-  placeClone()
-  gsap.set(hero, { visibility: 'hidden' }) // настоящую покажем, когда копия долетит
-  window.addEventListener('resize', placeClone)
-}
-
-/* ---------- открытие ---------- */
+/* ---------- открытие: обложка с конвертом уходит, открытка первого экрана садится на место ---------- */
+// Сам конверт живёт в островке ../assets/invite/islands/letter.js; кнопка появляется, когда письмо раскрыто.
 function open() {
-  env.classList.add('is-opening')
-  placeClone()
-  const flap = $('.env__flap')
-  const front = $('.env__face--front')
-  const back = $('.env__face--back')
-  const sealTop = $('.env__half--top')
-  const shadeFront = $('.env__shade--front')
-  const shadeBack = $('.env__shade--back')
-  const cast = $('.env__cast')
-  const layers = ['.env__shadow', '.env__inner', '.env__pocket', '.env__half--bottom', '.env__cast', '.env__flap']
-  const envH = env.offsetHeight
-  const e = env.getBoundingClientRect()
-  const h = hero.getBoundingClientRect()
-  const dx = h.left + h.width / 2 - (e.left + e.width / 2)
-  const dy = h.top + h.height / 2 - (e.top + e.height / 2)
-  const sprigs = $$('.card__sprig', clone)
-
-  gsap.set(flap, { transformPerspective: 1100, transformOrigin: '50% 0%' })
-  const angle = { a: 0 }
-  let over = false
-  const turn = () => {
-    const a = angle.a
-    const sin = Math.sin((a * Math.PI) / 180)
-    const cos = Math.cos((a * Math.PI) / 180)
-    gsap.set(flap, { rotationX: a })
-    shadeFront.style.opacity = (0.44 * Math.min(1, a / 90)).toFixed(3)
-    shadeBack.style.opacity = (0.55 * Math.max(0, Math.min(1, (180 - a) / 90))).toFixed(3)
-    // тень под клапаном укорачивается вместе с ним и тает, когда он встаёт ребром
-    gsap.set(cast, { opacity: 0.6 * sin * Math.max(0, Math.min(1, (90 - a) / 25)), scaleY: Math.max(0.12, cos * 1.1), y: sin * 16 })
-    if (a >= 90 === over) return
-    over = a >= 90
-    front.style.visibility = shadeFront.style.visibility = sealTop.style.visibility = over ? 'hidden' : 'visible'
-    back.style.visibility = shadeBack.style.visibility = over ? 'visible' : 'hidden'
-    flap.style.zIndex = over ? '1' : '5'
-  }
-
   return new Promise((resolve) => {
-    timeline = gsap.timeline({
-      onComplete: () => {
-        gsap.set(hero, { visibility: 'visible' })
-        resolve()
-      },
-    })
-    timeline
-      .to('.cover__foot', { autoAlpha: 0, y: 14, duration: 0.3, ease: 'power2.out' }, 0)
-      .to('.cover__head', { autoAlpha: 0, y: -22, duration: 0.6, ease: 'power2.in' }, 0.45)
-      .to(env, { rotation: 0, duration: 0.5, ease: 'power2.inOut' }, 0)
-      .to('.env .petal', { x: (i) => [-70, 90, 60][i], y: (i) => [-50, 130, -90][i], rotation: '+=140', autoAlpha: 0, duration: 1.1, ease: 'power2.in' }, 0.1)
-      // сургуч проминается под пальцем и трескается
-      .to(['.env__seal', '.env__shine'], { scale: 0.92, duration: 0.16, ease: 'power2.out' }, 0.06)
-      .set(['.env__seal', '.env__shine'], { autoAlpha: 0 }, 0.24)
-      .set('.env__half', { visibility: 'visible' }, 0.24)
-      .fromTo('.env__half--top', { y: 0, rotation: 0 }, { y: -4, rotation: -5, duration: 0.24, ease: 'power3.out' }, 0.24)
-      .fromTo('.env__half--bottom', { y: 0, rotation: 0 }, { y: 4, rotation: 3, duration: 0.24, ease: 'power3.out' }, 0.24)
-      .fromTo(env, { x: 0 }, { x: 3, duration: 0.05, repeat: 3, yoyo: true, ease: 'none' }, 0.25)
-      // клапан: не торопясь, чтобы было видно, как поднимается бумага и открывается подкладка
-      .to(angle, { a: 180, duration: 1.15, ease: 'power2.inOut', onUpdate: turn }, 0.42)
-      // открытка выезжает вверх, конверт уходит вниз
-      .to(clone, { y: rest - envH * 0.6, duration: 0.9, ease: 'power3.inOut' }, 1.26)
-      .to(layers, { y: envH * 0.46, duration: 0.9, ease: 'power3.inOut' }, 1.26)
-      .set('.env__card', { zIndex: 9 }, 2.16)
-      // конверт целиком уезжает за нижний край, не растворяясь: полупрозрачный выглядит как сбой
-      .to(layers, { y: window.innerHeight, duration: 0.85, ease: 'power2.in' }, 2.16)
-      // открытка раскрывается целиком и встаёт на своё место
-      .to(clone, { x: dx, y: dy, scale: 1, duration: 1.15, ease: 'power3.inOut' }, 2.16)
-      .to(clone, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut' }, 2.18)
-      .from(sprigs, { rotation: (i) => (i ? -20 : 20), scale: 0.84, duration: 1.6, ease: 'expo.out' }, 2.19)
-      .add(() => clone.classList.add('is-free'), 2.84)
-      .to('.cover .linen, .cover .shade', { autoAlpha: 0, duration: 0.55, ease: 'power1.inOut' }, 2.79)
-      .add(petals, 1.84)
+    gsap
+      .timeline({ onComplete: resolve })
+      .to(cover, { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 0)
+      .fromTo(hero, { y: 46, scale: 1.06 }, { y: 0, scale: 1, duration: 1.5, ease: 'expo.out' }, 0.1)
+      .from($$('.card__sprig', hero), { rotation: (i) => (i ? -20 : 20), scale: 0.84, duration: 1.7, ease: 'expo.out' }, 0.15)
+      .add(petals, 0.2)
   })
 }
 
@@ -151,11 +50,6 @@ function petals() {
   setTimeout(() => box.remove(), 6200)
 }
 
-env.addEventListener('click', () => button.click())
-// второе касание во время анимации ускоряет её
-cover.addEventListener('pointerdown', () => {
-  if (timeline?.isActive()) timeline.timeScale(2.6)
-})
 gate({ cover, button, content: $('.invite'), open })
 
 /* ---------- кольца ---------- */

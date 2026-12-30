@@ -12,12 +12,14 @@
   <link rel="preload" href="../assets/invite/art/m5-grass-tall.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="portal.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=5" type="module"></script>
+  <script src="scene.js?v=6" type="module"></script>
+  <script src="../assets/invite/islands/portal.js?v=1" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -117,19 +119,24 @@
       <p class="when__day">Ждём всех к <span data-fill="time">14:00</span></p>
     </section>
 
-    <figure class="band">
-      <img src="../assets/invite/photos/m5-field.webp" alt="Васильки в поле" loading="lazy" width="1080" height="1620">
-      <figcaption class="band__text">
-        <h2 class="band__title">До свадьбы</h2>
-        <div class="count" data-countdown>
-          <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
-          <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
-          <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
-          <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+    <!-- «вход через букву»: ../assets/invite/islands/portal.js рисует слово «ПОЛЕ» поверх этого снимка -->
+    <section class="portal" aria-labelledby="until-title">
+      <div class="portal__stage">
+        <img class="portal__photo" src="../assets/invite/photos/m5-field.webp" alt="Васильки в поле" loading="lazy" width="1080" height="1620">
+        <div class="portal__shade" aria-hidden="true"></div>
+        <div class="portal__text">
+          <h2 class="portal__title" id="until-title">До свадьбы</h2>
+          <div class="count" data-countdown>
+            <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+            <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+            <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+            <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+          </div>
+          <p>Васильки растут прямо за&nbsp;домом, их и вплетём в венки.</p>
         </div>
-        <p>Васильки растут прямо за&nbsp;домом, их и вплетём в венки.</p>
-      </figcaption>
-    </figure>
+        <div class="portal__window" id="field-portal"></div>
+      </div>
+    </section>
 
     <section class="sec place" aria-labelledby="place-title">
       <h2 class="title" id="place-title">Усадьба «Васильки»</h2>
@@ -272,6 +279,7 @@
           <a href="../?to=variants#variants">Посмотреть другие макеты</a>
         </div>
         <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+        <p class="foot__note">Вход через букву: <a href="https://21st.dev/@reacthive/components/sticky-portal-reveal" target="_blank" rel="noopener">Sticky Portal Reveal</a>, 21st.dev.</p>
       </div>
     </footer>
   </main>

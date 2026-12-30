@@ -36,6 +36,7 @@
 | m4-venue-bw.webp | https://www.pexels.com/photo/30897179/ |
 | m1-velvet.webp, m1-linen.webp, m1-ribbon.webp | тонированные копии velvet.webp, linen.webp и ribbon.webp из этой таблицы |
 | m1-bloom-1.webp … m1-bloom-5.webp | тонированные копии press-*.webp |
+| m1-card.webp, m1-paper-rose.webp | paper-ivory.webp из этой таблицы, обрезан и подкрашен в розовый |
 
 m2-sea-blur.webp, m2-boat-blur.webp и m6-1-blur.webp это размытые копии снимков из photos.
 
@@ -105,3 +106,4 @@ Mixkit Stock Video Free License (https://mixkit.co/license/): бесплатно
 | waterloo.webp, waterloo-blur.webp | Клод Моне, «Мост Ватерлоо, пасмурная погода», Чикагский институт искусств |
 | parliament.webp | Клод Моне, «Здание парламента в Лондоне», Чикагский институт искусств |
 | cartouche.webp | гравюра из Рейксмузеума, инв. RP-P-1981-32, файл с Wikimedia Commons |
+| m1-pop-far, m1-pop-mid, m1-pop-near | бумажный сад для открытки макета 1: вырезки из redoute-*.webp и bloom-*.webp на светлой кромке |

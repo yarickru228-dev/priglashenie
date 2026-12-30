@@ -1,0 +1,102 @@
+/*! «Круг на воде»: основа Water Ripple Carousel (MIT), app/invite/THIRD-PARTY.md.
+   Стили отдельным файлом, потому что страница запрещает <style> в разметке. */
+
+.story.has-ripple .posts { display: none; }
+.story__ripple:empty { display: none; }
+/* во всю ширину колонки, поверх боковых полей блока */
+.story__ripple { margin: 0 calc(var(--u) * -6); }
+
+.wr-root {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #21344c;
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 28px 48px rgba(4, 12, 28, 0.42);
+}
+.wr-root:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
+.wr-img,
+.wr-in { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.wr-img { object-fit: cover; }
+.wr-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: linear-gradient(to top, rgba(9, 18, 36, 0.82), rgba(9, 18, 36, 0.45) 45%, rgba(9, 18, 36, 0));
+  pointer-events: none;
+}
+.wr-hint {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  margin: 0;
+  padding: 8px 16px;
+  translate: -50% 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(9, 18, 36, 0.38);
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.wr-hint.is-gone { opacity: 0; }
+.wr-text {
+  position: absolute;
+  left: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  bottom: 92px;
+  pointer-events: none;
+}
+.wr-line { display: block; margin: 0; overflow: hidden; padding-bottom: 0.08em; }
+.wr-line > span { display: block; animation: wr-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.wr-year { font: 400 calc(var(--u) * 14) / 1 var(--font-display); }
+.wr-cap { max-width: 30ch; margin-top: 6px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.wr-cap > span { animation-delay: 0.08s; }
+.wr-nav {
+  position: absolute;
+  left: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: default;
+}
+.wr-count { margin-right: auto; font-size: 14px; letter-spacing: 0.04em; opacity: 0.8; }
+.wr-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+@media (hover: hover) {
+  .wr-btn:hover { background: #fff; color: #0d1a30; }
+}
+.wr-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.wr-track { position: absolute; left: calc(var(--u) * 6); right: calc(var(--u) * 6); bottom: 18px; height: 1px; background: rgba(255, 255, 255, 0.28); }
+.wr-fill { height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.wr-fill[data-run="1"] { animation: wr-auto linear forwards; }
+.wr-root[data-paused="1"] .wr-fill { animation-play-state: paused; }
+@keyframes wr-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes wr-auto {
+  to { transform: scaleX(1); }
+}
+.preview .wr-hint,
+.preview .wr-fill { display: none; }

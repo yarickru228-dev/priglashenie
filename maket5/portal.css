@@ -1,0 +1,69 @@
+/*! «Вход через букву»: основа Sticky Portal Reveal (ReactHive, MIT), app/invite/THIRD-PARTY.md.
+   Стили отдельным файлом, потому что страница запрещает <style> в разметке. */
+
+.portal { position: relative; color: #fdfaf0; background: #253018; }
+.portal__stage { position: relative; height: calc(var(--svh) * 94); min-height: 560px; overflow: hidden; }
+.portal__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portal__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 28, 10, 0) 34%, rgba(20, 28, 10, 0.86) 76%); }
+.portal__text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 12);
+  text-align: center;
+}
+.portal__title { font: italic 400 calc(var(--u) * 10.4) / 1.1 var(--font-display); }
+.portal__text > p { max-width: 30ch; margin: 0 auto; }
+
+/* ---------- с окном из буквы: секция высокая, сцена держится на экране ---------- */
+.portal.has-window { height: calc(var(--svh) * 270); }
+.portal.has-window .portal__stage { position: sticky; top: 0; height: calc(var(--svh) * 100); min-height: 0; }
+.portal__window { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.portal__canvas {
+  --portal-ground: #f5eeda;
+  --portal-ink: #27341f;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display);
+}
+.portal__before,
+.portal__after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font: 400 calc(var(--u) * 7.6) / 1.2 var(--font-hand);
+  color: var(--ink);
+}
+/* слово из окна для читающих с экрана: на холсте его не прочитать */
+.portal .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.portal__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--svh) * 6);
+  margin: 0;
+  text-align: center;
+  font: 400 calc(var(--u) * 4.6) / 1.2 var(--font-hand);
+  color: var(--muted);
+}
+
+/* тексты поверх поля приходят, когда окно раскрылось на весь экран */
+.portal.has-window .portal__shade,
+.portal.has-window .portal__text > * {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out), transform 1s var(--ease-out);
+}
+.portal.has-window .portal__text > * { transform: translateY(28px); }
+.portal.has-window.is-arrived .portal__shade,
+.portal.has-window.is-arrived .portal__text > * { opacity: 1; transform: none; }
+.portal.is-arrived .portal__text > :nth-child(2) { transition-delay: 0.1s; }
+.portal.is-arrived .portal__text > :nth-child(3) { transition-delay: 0.2s; }

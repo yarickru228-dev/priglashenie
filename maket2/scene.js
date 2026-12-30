@@ -201,7 +201,8 @@ function layout() {
     [mid($('.sheet')), 0],
     // заголовок лодка обходит по самому краю: белые буквы на белом корпусе не читаются
     [mid($('.story__title')), 0.5],
-    ...$$('.post .print').map((el, i) => [mid(el), i % 2 ? -0.3 : 0.3]),
+    // с каруселью лодка держится у правого края и выходит из-под снимка; без неё обходит открытки
+    ...($('.wr-root') ? [[mid($('.wr-root')), 0.3]] : $$('.post .print').map((el, i) => [mid(el), i % 2 ? -0.3 : 0.3])),
     [mid($('.story__next')), -0.44],
     [river.offsetHeight + vh, 0],
   ]
@@ -328,6 +329,18 @@ if (!preview) {
     }, '0px 0px -16% 0px')
   }
 }
+
+/* ---------- карусель «Как всё было»: круг на снимке отзывается на реке ---------- */
+document.addEventListener('ripple:mounted', () => {
+  layout()
+  ScrollTrigger.refresh()
+})
+document.addEventListener('ripple:change', () => {
+  const box = $('.wr-root')?.getBoundingClientRect()
+  if (!box || !pond) return
+  const water_ = stage.getBoundingClientRect()
+  pond.drop(box.left + box.width / 2 - water_.left, box.bottom - water_.top + 18, box.width * 0.3, 0.9)
+})
 
 /* ---------- календарь: от дня свадьбы расходятся круги ---------- */
 const cal = $('.cal')

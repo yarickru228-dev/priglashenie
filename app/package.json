@@ -5,9 +5,10 @@
   "type": "module",
   "description": "React-остров для блока «Варианты дизайна»: карусель с айфонами. Собирается в ../assets/app/",
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build -c vite.invite.config.ts",
     "typecheck": "tsc --noEmit",
-    "build:three": "vite build -c vite.three.config.js"
+    "build:three": "vite build -c vite.three.config.js",
+    "build:invite": "vite build -c vite.invite.config.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -1,7 +1,8 @@
 // Макет 3 «Танец цветов»: венок с обложки кружится в вальсе и складывается в свадебную арку.
-// Дальше по прокрутке: смена трёх сезонов, хоровод вокруг отсчёта, окно оранжереи и программа на растущей лиане.
+// Дальше по прокрутке: венок в дугу с тремя сезонами, хоровод вокруг отсчёта, окно оранжереи и программа на растущей лиане.
 import { $, $$, preview, gate, onOpen, onceVisible, loop, rng, start } from '../assets/invite/core.js'
 import { petals } from '../assets/invite/petals.js'
+import { seasonsWheel } from './wheel.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
@@ -31,7 +32,7 @@ const ARCH = [
   ['m3-rose-red', 1.432, 0.38, 0.99, 0.97, -8, 5],
   ['m3-dahlia', 1.255, 0.34, 0.74, 0.985, 28, 6],
 ]
-// Три сезона в круге: те же поля, y в долях высоты круга.
+// Цветы трёх сезонов: [файл, высота/ширина, …]; колесу года нужны первые два поля.
 const SEASONS = [
   [['m3-lilac', 1.391, 0.44, 0.5, 0.43, 0, 3], ['m3-hyacinth', 2.05, 0.2, 0.2, 0.52, -20, 2], ['redoute-blossom', 1.467, 0.42, 0.77, 0.5, 16, 2], ['m3-narcissus', 1.155, 0.42, 0.29, 0.72, -14, 4], ['redoute-forget', 1.488, 0.28, 0.72, 0.76, 24, 1]],
   [['m3-centifolia', 1.275, 0.48, 0.5, 0.45, 0, 4], ['m3-hydrangea', 1.331, 0.4, 0.22, 0.48, -24, 3], ['m3-peony-pink', 1.342, 0.42, 0.78, 0.55, 18, 3], ['redoute-gladiolus', 1.608, 0.28, 0.76, 0.28, 32, 1], ['redoute-hibiscus', 1.48, 0.34, 0.3, 0.74, -18, 2]],
@@ -246,67 +247,16 @@ for (const title of $$('.sec .head, .until .head')) {
   onceVisible(title, () => gsap.to(title, { clipPath: 'inset(-20% 0% -20% 0)', duration: 1.3, ease: 'power2.inOut', clearProps: 'clipPath' }))
 }
 
-/* ---------- три сезона ---------- */
-const medal = $('.medal')
-const seasonEls = SEASONS.map((list) => list.map((d) => flower(d, medal)))
-const seasonTexts = $$('.season')
-let season = -1
-
-function sizeSeasons() {
-  const W = medal.clientWidth
-  const H = medal.clientHeight
-  SEASONS.forEach((list, s) => {
-    list.forEach(([, ar, w, x, y, r], i) => {
-      const width = Math.min(w * W, (H * 0.74) / ar)
-      const el = seasonEls[s][i]
-      el.style.width = `${width}px`
-      el.style.height = `${width * ar}px`
-      gsap.set(el, { x: x * W - width / 2, y: y * H - (width * ar) / 2, rotation: r })
-    })
-  })
-}
-sizeSeasons()
-addEventListener('resize', sizeSeasons)
-gsap.set(seasonEls.flat(), { autoAlpha: 0 })
-gsap.set(seasonTexts, { autoAlpha: 0 })
-
-function showSeason(next) {
-  if (next === season) return
-  const prev = season
-  season = next
-  const rand = rng(next + 5)
-  if (prev >= 0) {
-    gsap.killTweensOf(seasonEls[prev])
-    // прежний сезон осыпается
-    gsap.to(seasonEls[prev], { autoAlpha: 0, y: '+=60', rotation: () => `+=${(rand() - 0.5) * 70}`, duration: 0.6, ease: 'power2.in', stagger: 0.04 })
-    gsap.to(seasonTexts[prev], { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power2.in', overwrite: true })
-    const r = medal.getBoundingClientRect()
-    fx.swirl(r.left + r.width / 2, r.top + r.height / 2, 16, { radius: r.width * 0.3, speed: 150, turn: 1.8, life: 2.2 })
-  }
-  SEASONS[next].forEach((d, i) => {
-    const el = seasonEls[next][i]
-    const W = medal.clientWidth
-    const H = medal.clientHeight
-    const width = el.offsetWidth
-    gsap.killTweensOf(el)
-    gsap.fromTo(
-      el,
-      { autoAlpha: 0, scale: 0.4, rotation: d[5] - 70, x: d[3] * W - width / 2, y: d[4] * H - (width * d[1]) / 2 },
-      { autoAlpha: 1, scale: 1, rotation: d[5], duration: 1.25, delay: (prev >= 0 ? 0.3 : 0) + i * 0.08, ease: 'back.out(1.2)' },
-    )
-  })
-  gsap.fromTo(seasonTexts[next], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8, delay: prev >= 0 ? 0.45 : 0.3, ease: 'power3.out', overwrite: true })
-}
-
-$$('.seasons__steps > div').forEach((step, i) => {
-  ScrollTrigger.create({
-    trigger: step,
-    start: i ? 'top 45%' : 'top 70%',
-    end: 'bottom 45%',
-    onToggle: (self) => self.isActive && showSeason(i),
-  })
+/* ---------- три сезона: венок раскрывается в дугу и крутится по временам года ---------- */
+seasonsWheel({
+  section: $('.seasons'),
+  host: $('.wheel'),
+  lists: SEASONS,
+  texts: $$('.season'),
+  art: ART,
+  random: rng(57),
+  onSeason: (x, y, width) => fx.swirl(x, y, 16, { radius: width * 0.3, speed: 150, turn: 1.8, life: 2.2 }),
 })
-if (preview) showSeason(1)
 
 /* ---------- цветок на дне свадьбы раскрывается ---------- */
 const calBloom = $('.cal__bloom')

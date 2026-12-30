@@ -9,17 +9,20 @@
   <title>Алина и Михаил. Приглашение на свадьбу (демо)</title>
   <link rel="preload" href="../assets/invite/fonts/Prata-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/invite/art/m1-linen.webp" as="image">
-  <link rel="preload" href="../assets/invite/art/m1-pocket.webp" as="image">
-  <link rel="preload" href="../assets/invite/art/m1-flap.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-paper-rose.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-inner.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m1-card.webp" as="image">
   <link rel="preload" href="../assets/invite/art/m1-seal.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="letter.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=3" type="module"></script>
+  <script src="scene.js?v=4" type="module"></script>
+  <script src="../assets/invite/islands/letter.js?v=1" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -31,30 +34,11 @@
       <p class="cover__from">от Алины и Михаила</p>
     </div>
 
-    <div class="env" aria-hidden="true">
-      <span class="env__shadow"></span>
-      <img class="env__inner" src="../assets/invite/art/m1-inner.webp" alt="" width="1200" height="845">
-      <div class="env__card"></div>
-      <img class="env__pocket" src="../assets/invite/art/m1-pocket.webp" alt="" width="1200" height="845">
-      <img class="env__half env__half--bottom" src="../assets/invite/art/m1-seal-bottom.webp" alt="" width="262" height="267">
-      <img class="env__cast" src="../assets/invite/art/m1-flap-shadow.webp" alt="" width="660" height="363">
-      <div class="env__flap">
-        <img class="env__face env__face--front" src="../assets/invite/art/m1-flap.webp" alt="" width="1200" height="607">
-        <img class="env__face env__face--back" src="../assets/invite/art/m1-flap-back.webp" alt="" width="1200" height="607">
-        <span class="env__shade env__shade--front"></span>
-        <span class="env__shade env__shade--back"></span>
-        <img class="env__half env__half--top" src="../assets/invite/art/m1-seal-top.webp" alt="" width="262" height="267">
-      </div>
-      <img class="env__seal" src="../assets/invite/art/m1-seal.webp" alt="" width="262" height="267">
-      <span class="env__shine"></span>
-      <img class="petal petal--1" src="../assets/invite/art/m1-petal-1.webp" alt="" width="100" height="150">
-      <img class="petal petal--2" src="../assets/invite/art/m1-petal-2.webp" alt="" width="170" height="96">
-      <img class="petal petal--3" src="../assets/invite/art/m1-petal-1.webp" alt="" width="100" height="150">
-    </div>
+    <!-- конверт с печатью ставит сюда ../assets/invite/islands/letter.js -->
+    <div class="letter" id="letter"></div>
 
     <div class="cover__foot">
-      <button class="btn cover__open" type="button">Открыть письмо</button>
-      <p class="cover__hint" aria-hidden="true">или нажмите на печать</p>
+      <button class="btn cover__open" type="button">Открыть приглашение</button>
     </div>
   </div>
 
@@ -239,6 +223,7 @@
         <a href="../?to=variants#variants">Посмотреть другие макеты</a>
       </div>
       <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+      <p class="foot__note">Конверт на обложке: <a href="https://21st.dev/@kedhareswer/components/sealed-popup-letter" target="_blank" rel="noopener">Sealed Popup Letter</a>, 21st.dev.</p>
     </footer>
   </main>
 </body>

@@ -228,8 +228,8 @@ if (!preview) {
   )
 }
 
-/* ---------- плёнка: кадр в окне проектора светлеет, под ним проступает подпись ---------- */
-if (!preview) {
+/* ---------- плёнка: крутит film.js; без WebGL остаётся лента, где кадр в окне проектора светлеет ---------- */
+if (!preview && !window.WebGL2RenderingContext) {
   for (const frame of $$('.frame')) {
     const figure = frame.querySelector('figure')
     if (!figure) continue
@@ -248,8 +248,8 @@ if (!preview) {
     gsap.set(caption, { autoAlpha: 0, y: 16 })
     ScrollTrigger.create({ trigger: frame, start: 'center 72%', once: true, onEnter: () => gsap.to(caption, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }) })
   }
-  gsap.to('.film__reel img', { rotation: 960, ease: 'none', scrollTrigger: { trigger: '.film', start: 'top bottom', end: 'bottom top', scrub: 0.8 } })
 }
+document.addEventListener('reel:mounted', () => ScrollTrigger.refresh())
 
 /* ---------- отрывной календарь: три листка улетают, день свадьбы обводят ---------- */
 const stack = $('.tear__stack')

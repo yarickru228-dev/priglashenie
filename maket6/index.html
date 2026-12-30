@@ -11,12 +11,14 @@
   <link rel="preload" href="../assets/invite/art/paper-ivory.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="film.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=4" type="module"></script>
+  <script src="scene.js?v=5" type="module"></script>
+  <script src="../assets/invite/islands/film.js?v=1" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Пригласительный билет">
@@ -67,8 +69,9 @@
 
     <section class="film" aria-labelledby="film-title">
       <h2 class="title" id="film-title">Первая часть</h2>
-      <p class="lead">Коротко о том, что было до свадьбы. Крутите плёнку.</p>
-      <div class="film__reel" aria-hidden="true"><img src="../assets/invite/art/m6-reel.webp" alt="" width="900" height="900"></div>
+      <p class="lead">Коротко о том, что было до свадьбы. Потяните плёнку.</p>
+      <!-- ../assets/invite/islands/film.js крутит кадры из списка ниже на настоящей плёнке -->
+      <div class="film__host" id="film-reel"></div>
       <ol class="strip">
         <li class="frame frame--card">
           <p class="frame__name">«Лишний билет»</p>
@@ -251,6 +254,7 @@
         <a href="../?to=variants#variants">Посмотреть другие макеты</a>
       </div>
       <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+      <p class="foot__note">Киноплёнка: <a href="https://21st.dev/@reacthive/components/film-reel" target="_blank" rel="noopener">Film Reel</a>, 21st.dev.</p>
     </footer>
   </main>
 </body>

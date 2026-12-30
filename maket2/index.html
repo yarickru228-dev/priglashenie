@@ -13,12 +13,14 @@
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
   <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="ripple.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/lib/SplitText.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=3" type="module"></script>
+  <script src="scene.js?v=4" type="module"></script>
+  <script src="../assets/invite/islands/ripple.js?v=1" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -62,6 +64,8 @@
 
       <section class="story" aria-labelledby="story-title">
         <h2 class="story__title" id="story-title">Как всё было</h2>
+        <!-- «круг на воде»: ../assets/invite/islands/ripple.js берёт снимки из списка ниже -->
+        <div class="story__ripple" id="story-ripple"></div>
         <ol class="posts">
           <li class="post post--left">
             <figure class="print">
@@ -228,6 +232,7 @@
         <a class="btn" href="../?maket=2#order">Хочу такое приглашение</a>
         <a class="shore__more" href="../?to=variants#variants">Посмотреть другие макеты</a>
         <p class="shore__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+        <p class="shore__note">Карусель «Как всё было»: <a href="https://21st.dev/@kedhareswer/components/water-ripple-carousel" target="_blank" rel="noopener">Water Ripple Carousel</a>, 21st.dev.</p>
       </div>
     </footer>
   </main>

@@ -246,13 +246,6 @@ if (!preview) {
 gsap.set('.cal__flower', { scale: 0, rotation: -140 })
 onceVisible($('.cal'), () => gsap.to('.cal__flower', { scale: 1, rotation: 0, duration: 1.4, delay: 0.3, ease: 'back.out(1.6)' }), '0px 0px -30% 0px')
 
-/* ---------- васильки ---------- */
-if (!preview) {
-  gsap.fromTo('.band > img', { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } })
-}
-gsap.set('.band__text > *', { autoAlpha: 0, y: 26 })
-onceVisible($('.band'), () => gsap.to('.band__text > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.16, ease: 'power3.out' }), '0px 0px -45% 0px')
-
 /* ---------- партитура: на каждый час дня своя строка, ноты из цветов ---------- */
 const HEADS = ['m5-cornflower', 'm5-buttercup', 'm5-daisy']
 const STEM = 30

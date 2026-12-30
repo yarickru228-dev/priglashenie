@@ -3,6 +3,7 @@
 import { $, $$, dpr, low, preview, gate, onOpen, onceVisible, loop, start, wait, clamp } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 import { flakes, textPoints } from './flakes.js'
+import { field } from './field.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
@@ -147,13 +148,10 @@ for (const [offset, color, opacity] of [['0', '#fffaf0', 1], ['0.18', '#ffe2a4',
   el('stop', { offset, 'stop-color': color, 'stop-opacity': opacity }, glow)
 }
 const cam = el('g', {}, map)
-// мелкие звёзды вокруг, чтобы небо карты не было пустым
-let seed = 11
-const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-for (let i = 0; i < 46; i++) el('circle', { class: 'dust', cx: random() * 420 - 15, cy: random() * 640 + 20, r: random() * 1.1 + 0.3, opacity: random() * 0.6 + 0.2 }, cam)
-
 const SEGMENTS = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 3]]
-const lines = SEGMENTS.map(([a, b], i) => el('path', { class: i < 4 ? 'line' : 'line line--faint', d: `M${POINTS[a].join(' ')} L${POINTS[b].join(' ')}` }, cam))
+const route = ([a, b]) => `M${POINTS[a].join(' ')} L${POINTS[b].join(' ')}`
+const halos = SEGMENTS.slice(0, 4).map((segment) => el('path', { class: 'line-glow', d: route(segment) }, cam))
+const lines = SEGMENTS.map((segment, i) => el('path', { class: i < 4 ? 'line' : 'line line--faint', d: route(segment) }, cam))
 const lengths = SEGMENTS.map(([a, b]) => Math.hypot(POINTS[b][0] - POINTS[a][0], POINTS[b][1] - POINTS[a][1]))
 
 const stars = POINTS.map(([x, y], i) => {
@@ -168,6 +166,18 @@ const stars = POINTS.map(([x, y], i) => {
   label.textContent = last ? '3 июля 2027' : YEARS[i]
   return star
 })
+
+// искра, которая чертит линию от года к году
+const sparks = SEGMENTS.slice(0, 4).map(() => {
+  const spark = el('g', { class: 'spark' }, cam)
+  el('circle', { r: 13, fill: 'url(#glow)' }, spark)
+  el('circle', { r: 2, fill: '#fffdf6' }, spark)
+  return spark
+})
+
+// камера и горящие годы: по ним же живёт золотое поле за картой
+const view = { x: POINTS[0][0], y: POINTS[0][1], k: 2, lit: [false, false, false, false, false], overview: false }
+field($('.stars__field'), $('.stars__stage'), POINTS, view)
 
 const captions = $$('.stars__list li')
 const milky = $('.stars__milky')
@@ -196,18 +206,29 @@ function render(p) {
   const k = k0 + (k1 - k0) * t
   cam.setAttribute('transform', `translate(${195 - k * x} ${320 - k * y}) scale(${k})`)
   milky.style.transform = `translate3d(${(195 - x) * 0.14}px, ${(320 - y) * 0.14}px, 0) scale(${1 + (k - 1) * 0.16})`
-  lines.forEach((line, j) => {
+  Object.assign(view, { x, y, k, overview: p > 0.93 })
+  const trace = (path, j, width) => {
     const [a, b] = DRAW[j]
     const drawn = clamp((p - a) / (b - a), 0, 1)
-    line.style.strokeWidth = String(1.1 / k)
-    line.style.strokeDasharray = `${lengths[j]} ${lengths[j]}`
-    line.style.strokeDashoffset = String(lengths[j] * (1 - drawn))
-    line.style.visibility = drawn > 0 ? 'visible' : 'hidden'
+    path.style.strokeWidth = String(width / k)
+    path.style.strokeDasharray = `${lengths[j]} ${lengths[j]}`
+    path.style.strokeDashoffset = String(lengths[j] * (1 - drawn))
+    path.style.visibility = drawn > 0 ? 'visible' : 'hidden'
+    return drawn
+  }
+  lines.forEach((line, j) => {
+    const drawn = trace(line, j, 1.2)
+    if (j > 3) return
+    trace(halos[j], j, 7)
+    const [from, to] = SEGMENTS[j].map((n) => POINTS[n])
+    sparks[j].setAttribute('transform', `translate(${from[0] + (to[0] - from[0]) * drawn} ${from[1] + (to[1] - from[1]) * drawn}) scale(${1 / Math.sqrt(k)})`)
+    sparks[j].style.visibility = drawn > 0 && drawn < 1 ? 'visible' : 'hidden'
   })
   let current = -1
   stars.forEach((star, j) => {
     const lit = p >= LIT[j]
     star.classList.toggle('is-lit', lit)
+    view.lit[j] = lit
     if (lit) current = j
   })
   stars.forEach((star, j) => star.classList.toggle('is-past', j < current))

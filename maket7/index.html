@@ -11,12 +11,12 @@
   <link rel="preload" href="../assets/invite/art/goldleaf.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=3" type="module"></script>
+  <script src="scene.js?v=4" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -49,6 +49,7 @@
       <div class="stars__stage">
         <div class="stars__sky">
           <img class="stars__milky" src="../assets/invite/photos/m7-milky.webp" alt="Млечный путь над горами" loading="lazy" width="1080" height="1920">
+          <canvas class="stars__field" aria-hidden="true"></canvas>
           <svg class="stars__map" viewBox="0 0 390 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
         </div>
         <h2 class="title stars__title" id="story-title">Наше созвездие</h2>
