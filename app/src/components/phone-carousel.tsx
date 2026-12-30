@@ -201,6 +201,28 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
     stage.addEventListener("pointerup", onUp)
     stage.addEventListener("pointercancel", onCancel)
 
+    // На айфоне косой свайп тащит страницу по своей вертикальной части, и карусель прыгает вверх-вниз:
+    // touch-action: pan-y этого не останавливает. По первому заметному движению решаем, куда пошёл палец.
+    // Вбок: прокрутку страницы отменяем до конца касания. Вверх или вниз: не вмешиваемся.
+    let touchX = 0, touchY = 0
+    let axis: "x" | "y" | null = null
+    const onTouchStart = (e: TouchEvent) => {
+      touchX = e.touches[0].clientX
+      touchY = e.touches[0].clientY
+      axis = e.touches.length > 1 ? "y" : null // два пальца: это увеличение, не трогаем
+    }
+    const onTouchMove = (e: TouchEvent) => {
+      if (!axis) {
+        const dx = Math.abs(e.touches[0].clientX - touchX)
+        const dy = Math.abs(e.touches[0].clientY - touchY)
+        if (Math.max(dx, dy) < 3) return
+        axis = dx > dy ? "x" : "y"
+      }
+      if (axis === "x" && e.cancelable) e.preventDefault()
+    }
+    stage.addEventListener("touchstart", onTouchStart, { passive: true })
+    stage.addEventListener("touchmove", onTouchMove, { passive: false })
+
     const ro = new ResizeObserver(resize)
     ro.observe(stage)
     const io = new IntersectionObserver(
@@ -222,6 +244,8 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       stage.removeEventListener("pointermove", onMove)
       stage.removeEventListener("pointerup", onUp)
       stage.removeEventListener("pointercancel", onCancel)
+      stage.removeEventListener("touchstart", onTouchStart)
+      stage.removeEventListener("touchmove", onTouchMove)
     }
   }, [n, bend])
 
