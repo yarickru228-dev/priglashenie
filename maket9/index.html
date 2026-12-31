@@ -12,12 +12,12 @@
   <link rel="preload" href="../assets/invite/fonts/PeaceSans.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=4" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -44,16 +44,30 @@
 
   <main class="invite">
     <header class="hero">
-      <div class="hero__stage">
-        <figure class="print hero__print">
-          <img src="../assets/invite/photos/m9-3.webp" alt="Юля и Серёжа в банданах со скейтбордом" width="1080" height="1620">
-          <span class="stamp" data-fill="dot">21.08.2027</span>
-        </figure>
-        <p class="label hero__label">Дети 90-х женятся!</p>
-        <img class="hero__deco hero__deco--cherry" src="../assets/invite/art/sticker-cherry.webp" alt="" width="280" height="428">
-        <img class="hero__deco hero__deco--camera" src="../assets/invite/art/sticker-polaroid.webp" alt="" width="366" height="428">
-      </div>
+      <p class="label hero__label">Дети 90-х женятся!</p>
       <h1 class="hero__names"><span>Юля</span> <i>и</i> <span>Серёжа</span></h1>
+      <div class="snap">
+        <button class="snap__camera" type="button" aria-label="Сделать снимок">
+          <img src="../assets/invite/art/m9-camera.webp" alt="" width="724" height="843">
+          <i class="snap__flash" aria-hidden="true"></i>
+        </button>
+        <div class="snap__tray" aria-live="polite">
+          <figure class="polaroid">
+            <div class="polaroid__pic"><img class="at-face" src="../assets/invite/photos/m9-3.webp" alt="Юля и Серёжа в банданах" width="1080" height="1620"><i class="veil"></i><i class="veil veil--warm"></i></div>
+            <figcaption>это мы</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="polaroid__pic"><img class="at-top" src="../assets/invite/photos/m9-4.webp" alt="Юля со скейтбордом, Серёжа за кадром" width="1080" height="1620"><i class="veil"></i><i class="veil veil--warm"></i></div>
+            <figcaption>Серёжа не влез</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="polaroid__pic"><img class="at-mid" src="../assets/invite/photos/m9-1.webp" alt="Юля и Серёжа у стены с граффити" width="1080" height="1620"><i class="veil"></i><i class="veil veil--warm"></i></div>
+            <figcaption>наш двор</figcaption>
+          </figure>
+        </div>
+      </div>
+      <button class="btn snap__btn" type="button">Снять ещё кадр</button>
+      <div class="burst" aria-hidden="true"></div>
     </header>
 
     <section class="sec greet" aria-labelledby="greet-title">
@@ -62,16 +76,13 @@
         <p>Помнишь кассеты, которые перематывали карандашом? Мы тоже. Поэтому гуляем как в 90-х: с ковром на стене, оливье в хрустале и танцами под магнитофон.</p>
         <p>Приходи, будет весело!</p>
       </div>
-      <figure class="print greet__print">
-        <img src="../assets/invite/photos/m9-1.webp" alt="Юля и Серёжа у стены с граффити" loading="lazy" width="1080" height="1620">
-      </figure>
     </section>
 
     <section class="sec board" aria-labelledby="board-title">
       <h2 class="title" id="board-title">Доска счастья</h2>
       <p class="board__hint">Стикеры можно двигать пальцем.</p>
       <div class="board__area">
-        <figure class="print board__photo"><img src="../assets/invite/photos/m9-4.webp" alt="Серёжа с Юлей на скейтборде" loading="lazy" width="1080" height="1620"></figure>
+        <figure class="print board__photo"><img src="../assets/invite/photos/m9-5.webp" alt="Юля и Серёжа со скейтбордом" loading="lazy" width="1080" height="1620"></figure>
         <button class="drag st st--cherry" type="button" aria-label="Стикер с вишнями"><img src="../assets/invite/art/sticker-cherry.webp" alt="" draggable="false" loading="lazy" width="280" height="428"></button>
         <button class="drag st st--disco" type="button" aria-label="Стикер с диско-шаром"><img src="../assets/invite/art/sticker-disco.webp" alt="" draggable="false" loading="lazy" width="415" height="428"></button>
         <button class="drag st st--lolly" type="button" aria-label="Стикер с леденцом"><img src="../assets/invite/art/sticker-lolly.webp" alt="" draggable="false" loading="lazy" width="293" height="320"></button>
@@ -87,6 +98,12 @@
         <div class="tv tv--story" aria-hidden="true">
           <img class="tv__set" src="../assets/invite/art/tv.webp" alt="" loading="lazy" width="836" height="870">
           <div class="tv__screen">
+            <div class="reel">
+              <p class="reel__lost is-on">запись<br>не сохранилась</p>
+              <img src="../assets/invite/photos/m9-6.webp" alt="" loading="lazy" width="1080" height="720">
+              <img class="at-face" src="../assets/invite/photos/m9-3.webp" alt="" loading="lazy" width="1080" height="1620">
+              <img src="../assets/invite/photos/m9-2.webp" alt="" loading="lazy" width="1080" height="720">
+            </div>
             <canvas class="tv__noise" width="160" height="120"></canvas>
             <p class="osd osd--mode">PLAY</p>
             <p class="year">2009</p>

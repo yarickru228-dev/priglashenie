@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru" data-date="+200" data-time="14:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#52689a">
+  <title>Алёна и Степан. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/art/m17-valley.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m17-balloon.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m17-cloud-b.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=1" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <div class="cover__ground" aria-hidden="true">
+      <img src="../assets/invite/art/m17-valley.webp" alt="" width="1200" height="1600">
+    </div>
+    <img class="cover__balloon" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953">
+    <img class="cloud cover__cloud cover__cloud--a" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426">
+    <img class="cloud cover__cloud cover__cloud--b" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591">
+    <div class="cover__top">
+      <p class="cover__kicker">Приглашение на свадьбу</p>
+      <p class="cover__names">Алёна и Степан</p>
+    </div>
+    <div class="cover__foot">
+      <button class="btn cover__open" type="button">Отпустить шар</button>
+      <p class="cover__hint">Мы взлетаем, и вы с нами</p>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="cloud hero__cloud hero__cloud--a" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426">
+      <img class="cloud hero__cloud hero__cloud--b" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591">
+      <img class="cloud hero__cloud hero__cloud--c" src="../assets/invite/art/m17-cloud-c.webp" alt="" width="640" height="480">
+      <div class="hero__top">
+        <p class="hero__kicker">Мы женимся</p>
+        <h1 class="hero__names"><span>Алёна</span> <span class="hero__and">и</span> <span>Степан</span></h1>
+      </div>
+      <img class="hero__balloon" src="../assets/invite/art/m17-balloon.webp" alt="Воздушный шар в небе" width="720" height="953">
+      <div class="hero__bottom">
+        <p class="hero__date"><span data-fill="long"></span></p>
+        <p class="hero__sub">Встречаемся в <span data-fill="time"></span> на поле у реки</p>
+      </div>
+    </header>
+
+    <section class="sec letter" aria-labelledby="letter-title">
+      <div class="letter__card">
+        <h2 class="title" id="letter-title">Дорогие друзья!</h2>
+        <p data-reveal>Мы поженимся там, откуда по утрам взлетают воздушные шары.</p>
+        <p data-reveal>Приезжайте на весь день: будет поле, горячий чай, ужин в шатре и танцы до темноты.</p>
+      </div>
+    </section>
+
+    <section class="climb" aria-labelledby="climb-title">
+      <div class="climb__stage">
+        <div class="sky sky--dawn" aria-hidden="true"></div>
+        <div class="sky sky--day" aria-hidden="true"></div>
+        <div class="sky sky--gold" aria-hidden="true"></div>
+        <div class="sky sky--dusk" aria-hidden="true"></div>
+        <div class="climb__clouds" aria-hidden="true">
+          <img class="cloud climb__cloud" data-speed="1.1" data-y="0.34" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591">
+          <img class="cloud climb__cloud" data-speed="0.7" data-y="-0.5" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426">
+          <img class="cloud climb__cloud" data-speed="1.6" data-y="-0.9" src="../assets/invite/art/m17-cloud-c.webp" alt="" width="640" height="480">
+          <img class="cloud climb__cloud" data-speed="0.9" data-y="-1.4" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426">
+          <img class="cloud climb__cloud" data-speed="1.3" data-y="-1.9" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591">
+        </div>
+        <h2 class="title" id="climb-title">Набираем высоту</h2>
+        <p class="alt" aria-hidden="true"><span class="alt__num">150</span> <span class="alt__unit">м</span></p>
+        <img class="climb__balloon" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" aria-hidden="true">
+        <img class="cloud climb__cloud climb__cloud--front" data-speed="2.2" data-y="-1.6" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426" aria-hidden="true">
+        <div class="climb__card" aria-hidden="true">
+          <p class="climb__year"></p>
+          <p class="climb__text"></p>
+        </div>
+      </div>
+      <ol class="climb__list">
+        <li data-alt="150"><time datetime="2021">2021</time><p>Познакомились на курсах керамики. Степан лепил кружку, вышла пепельница. Алёна забрала её себе.</p></li>
+        <li data-alt="900"><time datetime="2023">2023</time><p>Сняли квартиру с балконом на восток. По утрам спорим, чья очередь идти за молоком.</p></li>
+        <li data-alt="1700"><time datetime="2025">2025</time><p>Впервые поднялись на шаре над Переславлем. Наверху Степан спросил, Алёна сказала «да».</p></li>
+        <li data-alt="2400"><time data-fill="yyyy"></time><p>Свадьба. Дальше набираем высоту вместе с вами.</p></li>
+      </ol>
+    </section>
+
+    <section class="land" aria-labelledby="land-title">
+      <figure class="land__photo">
+        <img class="land__view" src="../assets/invite/art/m17-village.webp" alt="Осенняя долина с деревней в утреннем тумане" width="900" height="1200" loading="lazy">
+        <div class="land__mist" aria-hidden="true">
+          <img class="cloud land__cloud land__cloud--l" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426">
+          <img class="cloud land__cloud land__cloud--r" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591">
+        </div>
+        <figcaption>Отсюда по утрам взлетают шары</figcaption>
+      </figure>
+      <div class="sec land__info">
+        <h2 class="title" id="land-title">Где приземляемся</h2>
+        <p data-reveal>Эко-отель «Долина туманов», деревня Заречье в Калужской области. От Москвы два часа на машине.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет карту с площадкой.">Построить маршрут</button>
+      </div>
+    </section>
+
+    <section class="sec log" aria-labelledby="log-title">
+      <h2 class="title" id="log-title">Бортовой журнал</h2>
+      <div class="log__wrap">
+        <img class="log__balloon" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" aria-hidden="true">
+        <ol class="log__list">
+          <li data-reveal><time>14:00</time><div><h3>Сбор на поле</h3><p>Горячий чай и пледы.</p></div></li>
+          <li data-reveal><time>14:30</time><div><h3>Церемония</h3><p>На холме над долиной.</p></div></li>
+          <li data-reveal><time>15:30</time><div><h3>Шары</h3><p>Кто хочет, поднимется на шаре на привязи. Пилот с нами до заката.</p></div></li>
+          <li data-reveal><time>17:00</time><div><h3>Ужин в шатре</h3><p>Местная кухня и тосты.</p></div></li>
+          <li data-reveal><time>20:00</time><div><h3>Танцы</h3><p>Под гирляндами у реки.</p></div></li>
+          <li data-reveal><time>23:00</time><div><h3>Приземление</h3><p>Автобус отвезёт в Москву.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="title" id="when-title">День взлёта</h2>
+      <p class="when__date"><span data-fill="dot"></span></p>
+      <div class="cal" data-calendar><template><img class="cal__disc" src="../assets/invite/art/m17-sw-coral.webp" alt=""><img class="cal__mark" src="../assets/invite/art/m17-balloon.webp" alt=""></template></div>
+      <p class="when__lead">До взлёта осталось</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Цвета рассвета</h2>
+      <p data-reveal>Наряды в этих оттенках будут красиво смотреться на поле. Обувь берите устойчивую: трава утром мокрая.</p>
+      <ul class="swatches">
+        <li data-reveal><img src="../assets/invite/art/m17-sw-coral.webp" alt="" width="240" height="240" loading="lazy">терракота</li>
+        <li data-reveal><img src="../assets/invite/art/m17-sw-peach.webp" alt="" width="240" height="240" loading="lazy">персик</li>
+        <li data-reveal><img src="../assets/invite/art/m17-sw-sage.webp" alt="" width="240" height="240" loading="lazy">шалфей</li>
+        <li data-reveal><img src="../assets/invite/art/m17-sw-sky.webp" alt="" width="240" height="240" loading="lazy">утреннее небо</li>
+      </ul>
+    </section>
+
+    <section class="sec gifts" aria-labelledby="gifts-title">
+      <h2 class="title" id="gifts-title">О подарках</h2>
+      <p data-reveal>Лучший подарок помещается в конверт: мы копим на поездку по Алтаю.</p>
+      <p data-reveal>Цветы лучше не приносить, в корзине мало места.</p>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Займите место в корзине</h2>
+      <p class="reply__lead">Ответьте, пожалуйста, до <span data-fill="deadline"></span></p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Ваше имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Полетите с нами?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"><span>Буду</span></label>
+            <label class="choice"><input type="radio" name="going" value="plus"><span>Буду с парой</span></label>
+            <label class="choice"><input type="radio" name="going" value="no"><span>Помашу с земли</span></label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Занять место</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <img src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953">
+        <p class="rsvp__big">Место за вами</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Штурман</h2>
+      <p>Паша, друг жениха, встретит на поле и ответит на вопросы про дорогу и ночлег.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Паши.">Позвонить Паше</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot sec">
+      <img class="foot__balloon" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" aria-hidden="true">
+      <p class="foot__big">Встретимся на высоте</p>
+      <div class="foot__links">
+        <a class="btn" href="../?maket=17#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, даты, отель и истории вымышленные.</p>
+    </footer>
+  </main>
+</body>
+</html>

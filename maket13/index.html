@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru" data-date="+160" data-time="13:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#21529a">
+  <title>Лера и Антон. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/art/m13-tile.webp" as="image">
+  <link rel="preload" href="../assets/invite/photos/m13-hero.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=1" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <div class="mosaic" aria-hidden="true"></div>
+    <div class="cover__card">
+      <p class="cover__names">Лера <i>и</i> Антон</p>
+      <p class="cover__hint">зовут вас на свадьбу у озера</p>
+      <button class="btn cover__open" type="button">Перевернуть плитку</button>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="hero__photo" src="../assets/invite/photos/m13-hero.webp" alt="Лера и Антон на деревянном катере, за ними деревня на склоне горы" width="1100" height="1650">
+      <h1 class="hero__names">Лера <i>и</i> Антон</h1>
+      <p class="hero__label"><span data-fill="long"></span><br>озеро Комо</p>
+    </header>
+
+    <section class="sec note" aria-labelledby="note-title">
+      <h2 class="title" id="note-title">Дорогие наши!</h2>
+      <p data-reveal>Прошлым летом мы приехали на это озеро на три дня и уехали через две недели.</p>
+      <p data-reveal>В последний вечер Антон купил у причала ветку с лимонами и спросил, вернёмся ли мы сюда.</p>
+      <p data-reveal>Вернёмся <span data-fill="dayMonth"></span>. Хотим, чтобы вы были с нами.</p>
+    </section>
+
+    <section class="wheel" aria-labelledby="wheel-title">
+      <div class="wheel__stage">
+        <h2 class="title" id="wheel-title">День по долькам</h2>
+        <div class="lemon" aria-hidden="true">
+          <div class="lemon__spin"></div>
+          <span class="lemon__pin"></span>
+        </div>
+        <div class="wheel__info" aria-hidden="true">
+          <p class="wheel__time"></p>
+          <p class="wheel__name"></p>
+          <p class="wheel__text"></p>
+        </div>
+        <p class="wheel__n" aria-hidden="true"><span data-n>1</span> из 9 долек</p>
+      </div>
+      <ol class="wheel__list">
+        <li><time>13:00</time><h3>Сбор на пристани</h3><p>Встречаемся у синей будки с мороженым.</p></li>
+        <li><time>14:00</time><h3>Катера к вилле</h3><p>Двадцать минут по воде, пледы на борту.</p></li>
+        <li><time>15:00</time><h3>Церемония в саду</h3><p>Под лимонными деревьями, стулья в тени.</p></li>
+        <li><time>16:00</time><h3>Фото у воды</h3><p>Бросаем лепестки и не теряем туфли.</p></li>
+        <li><time>17:00</time><h3>Аперитиво</h3><p>Терраса, оливки и лимонный спритц.</p></li>
+        <li><time>19:00</time><h3>Ужин</h3><p>Ризотто, рыба из озера и тосты.</p></li>
+        <li><time>21:00</time><h3>Торт и танец</h3><p>Торт с лимонным кремом, потом мы танцуем.</p></li>
+        <li><time>22:30</time><h3>Лимончелло</h3><p>Танцы под гирляндами до последней песни.</p></li>
+        <li><time>00:30</time><h3>Катер домой</h3><p>Обратно к пристани, дальше трансфер до отеля.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="vh" id="when-title">Дата свадьбы</h2>
+      <div class="plate" data-reveal>
+        <img src="../assets/invite/art/m13-plate.webp" alt="" width="640" height="640" loading="lazy">
+        <p><b data-fill="day"></b><span data-fill="month"></span></p>
+      </div>
+      <p class="when__day"><span data-fill="weekday"></span>, сбор в <span data-fill="time"></span></p>
+      <div class="cal" data-calendar></div>
+      <p class="when__lead">До свадьбы</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="sec story" aria-labelledby="story-title">
+      <h2 class="title" id="story-title">Наше озеро</h2>
+      <figure class="card card--a" data-reveal>
+        <img src="../assets/invite/photos/m13-1.webp" alt="Лера и Антон стоят на носу катера посреди озера" loading="lazy" width="800" height="1200">
+        <figcaption>Тот самый катер</figcaption>
+      </figure>
+      <figure class="card card--b" data-reveal>
+        <img src="../assets/invite/photos/m13-2.webp" alt="Они чокаются бокалами и смеются" loading="lazy" width="800" height="1200">
+        <figcaption>За то, чтобы вернуться</figcaption>
+      </figure>
+      <figure class="card card--c" data-reveal>
+        <img src="../assets/invite/photos/m13-3.webp" alt="Катер плывёт по озеру мимо зелёных гор" loading="lazy" width="1000" height="666">
+        <figcaption>Вид, из-за которого всё и случилось</figcaption>
+      </figure>
+    </section>
+
+    <section class="place" aria-labelledby="place-title">
+      <img class="place__photo" src="../assets/invite/photos/m13-venue.webp" alt="Деревянный стол в саду с вазой лимонов и лавандой" loading="lazy" width="1000" height="917">
+      <div class="sec place__text">
+        <h2 class="title" id="place-title">Вилла «Чедро»</h2>
+        <p>Маленькая вилла на берегу с лимонной террасой. Из аэропорта Милана ехать около часа: трансфер заберёт вас накануне вечером.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет карту с пристанью.">Показать пристань на карте</button>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Что надеть</h2>
+      <p class="dress__text">Лён и хлопок в цветах сада. Каблуки берите устойчивые: на причале доски, а на террасе плитка.</p>
+      <ul class="colors">
+        <li data-reveal><i class="colors__i colors__i--lemon"></i>лимон</li>
+        <li data-reveal><i class="colors__i colors__i--leaf"></i>листва</li>
+        <li data-reveal><i class="colors__i colors__i--lake"></i>вода</li>
+        <li data-reveal><i class="colors__i colors__i--linen"></i>лён</li>
+      </ul>
+    </section>
+
+    <section class="tree" aria-label="Лимонное дерево в саду виллы">
+      <img src="../assets/invite/photos/m13-tree.webp" alt="" loading="lazy" width="900" height="1200">
+      <p data-reveal>Лимоны в саду уже зреют</p>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Ответьте нам</h2>
+      <p class="reply__lead">До <span data-fill="deadline"></span>: успеем забронировать отель и катер.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Вы с нами?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"> Да, еду</label>
+            <label class="choice"><input type="radio" name="going" value="plus"> Еду не один</label>
+            <label class="choice"><input type="radio" name="going" value="no"> Не получится</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Что налить за здоровье молодых?</legend>
+          <div class="choices choices--row">
+            <label class="choice"><input type="radio" name="drink" value="limoncello"> Лимончелло</label>
+            <label class="choice"><input type="radio" name="drink" value="wine"> Вино</label>
+            <label class="choice"><input type="radio" name="drink" value="lemonade"> Лимонад</label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить ответ</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <img src="../assets/invite/art/m13-lemon.webp" alt="" width="720" height="720">
+        <p class="rsvp__big">Спасибо!</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Вопросы про дорогу</h2>
+      <p>Катя, наш координатор на озере, поможет с билетами, визой и отелем.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон координатора.">Позвонить Кате</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot sec">
+      <p class="foot__big">До встречи на причале</p>
+      <div class="foot__links">
+        <a class="btn" href="../?maket=13#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+    </footer>
+  </main>
+</body>
+</html>

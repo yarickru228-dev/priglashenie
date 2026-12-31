@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru" data-date="+230" data-time="16:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07070a">
+  <title>Полина и Кирилл. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/art/m15-window.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m15-shade.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m15-sky.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=1" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <div class="win" aria-hidden="true">
+      <div class="win__zoom">
+        <img class="win__photo" src="../assets/invite/art/m15-window.webp" alt="" width="1600" height="2133">
+        <div class="win__glass">
+          <div class="win__fabric">
+            <img class="win__shade" src="../assets/invite/art/m15-shade.webp" alt="" width="628" height="998">
+          </div>
+          <div class="win__drop">
+            <img class="win__rail" src="../assets/invite/art/m15-rail.webp" alt="" width="628" height="36">
+            <span class="win__leak"></span>
+          </div>
+          <img class="win__edge" src="../assets/invite/art/m15-edge.webp" alt="" width="314" height="499">
+        </div>
+      </div>
+    </div>
+    <div class="cover__top">
+      <p class="cover__flight">Рейс ПК <span data-fill="yyyy"></span></p>
+      <p class="cover__names">Полина и Кирилл</p>
+    </div>
+    <div class="cover__foot">
+      <button class="btn cover__open" type="button">Поднять шторку</button>
+      <p class="cover__hint">Место у окна ваше</p>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="hero__sky" src="../assets/invite/art/m15-sky.webp" alt="Закатное небо из иллюминатора: крыло самолёта над облаками" width="900" height="1418">
+      <div class="hero__top">
+        <p class="hero__kicker">Приглашаем на борт</p>
+        <h1 class="hero__names"><span>Полина</span> <span class="hero__and">и</span> <span>Кирилл</span></h1>
+      </div>
+      <div class="hero__bottom">
+        <p class="hero__date"><span data-fill="long"></span></p>
+        <p class="hero__sub">Наша свадьба, вылет в <span data-fill="time"></span></p>
+      </div>
+    </header>
+
+    <section class="sec letter" aria-labelledby="letter-title">
+      <h2 class="title" id="letter-title">Дорогие пассажиры!</h2>
+      <p data-reveal>Мы долго летали по разным маршрутам и наконец выбрали один на двоих.</p>
+      <p data-reveal>Первый рейс семьи вылетает <span data-fill="dayMonth"></span>. Без вас он не взлетит, поэтому займите, пожалуйста, свои места.</p>
+    </section>
+
+    <section class="route" aria-labelledby="route-title">
+      <div class="route__stage">
+        <h2 class="title" id="route-title">Наш маршрут</h2>
+        <figure class="map">
+          <div class="map__world">
+            <img src="../assets/invite/art/m15-map.webp" alt="Старинная карта европейской России с нашим маршрутом" width="1500" height="1705" loading="lazy">
+            <svg class="map__line" viewBox="0 0 1100 1250" aria-hidden="true">
+              <defs>
+                <mask id="m15-trail" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="1250">
+                  <path class="map__reveal" d="M279 108 Q583 61 888 355 Q860 760 496 1070 Q250 700 503 386" pathLength="1000" fill="none" stroke="#fff" stroke-width="30"></path>
+                </mask>
+              </defs>
+              <path class="map__dash" d="M279 108 Q583 61 888 355 Q860 760 496 1070 Q250 700 503 386" mask="url(#m15-trail)" fill="none"></path>
+              <g class="map__pin"><circle cx="279" cy="108" r="15"></circle><text x="304" y="88">2021</text></g>
+              <g class="map__pin"><circle cx="888" cy="355" r="15"></circle><text x="872" y="420">2023</text></g>
+              <g class="map__pin"><circle cx="496" cy="1070" r="15"></circle><text x="520" y="1130">2025</text></g>
+              <g class="map__pin map__pin--home"><circle cx="503" cy="386" r="19"></circle><text x="530" y="452">свадьба</text></g>
+            </svg>
+          </div>
+          <img class="map__shadow" src="../assets/invite/art/m15-plane-shadow.webp" alt="" width="368" height="305">
+          <img class="map__plane" src="../assets/invite/art/m15-plane.webp" alt="" width="320" height="257">
+        </figure>
+        <div class="route__info" aria-hidden="true">
+          <p class="route__year"></p>
+          <p class="route__city"></p>
+          <p class="route__text"></p>
+        </div>
+      </div>
+      <ol class="route__list">
+        <li><time>2021</time><h3>Петербург</h3><p>Познакомились на книжной ярмарке: потянулись к одному и тому же атласу.</p></li>
+        <li><time>2023</time><h3>Казань</h3><p>Первая поездка вдвоём. Кирилл проспал поезд обратно, и мы остались ещё на день.</p></li>
+        <li><time>2025</time><h3>Новороссийск</h3><p>На набережной Кирилл достал кольцо, и Полина сказала «да».</p></li>
+        <li><time data-fill="yyyy"></time><h3>Подмосковье</h3><p>Свадьба. Здесь заканчиваются два маршрута и начинается общий.</p></li>
+      </ol>
+    </section>
+
+    <section class="seat" aria-labelledby="seat-title">
+      <h2 class="title" id="seat-title">Пункт прибытия</h2>
+      <p class="seat__lead">Загородный клуб «Высокий берег» на Истринском водохранилище</p>
+      <figure class="seat__win">
+        <img class="seat__frame" src="../assets/invite/art/m15-window.webp" alt="" width="1600" height="2133" loading="lazy">
+        <div class="seat__glass">
+          <img src="../assets/invite/art/m15-above.webp" alt="Вид с высоты: жених и невеста идут по полю к деревьям" width="720" height="1143" loading="lazy">
+        </div>
+      </figure>
+      <p class="seat__caption">Вид из вашего окна: поле и мы. Дорогу к арке уже репетируем.</p>
+      <button class="btn btn--line seat__map" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет карту с площадкой.">Построить маршрут</button>
+    </section>
+
+    <section class="sec board" aria-labelledby="board-title">
+      <h2 class="title" id="board-title">Табло вылета</h2>
+      <table class="flaps">
+        <thead><tr><th scope="col">Время</th><th scope="col">Что будет</th></tr></thead>
+        <tbody>
+          <tr><td>15:30</td><td>Регистрация</td></tr>
+          <tr><td>16:00</td><td>Церемония</td></tr>
+          <tr><td>17:00</td><td>Фуршет</td></tr>
+          <tr><td>18:30</td><td>Ужин и тосты</td></tr>
+          <tr><td>21:00</td><td>Танцы</td></tr>
+          <tr><td>23:30</td><td>Трансфер</td></tr>
+        </tbody>
+      </table>
+      <p class="board__note">Регистрация открывается за полчаса до церемонии: у трапа будет лимонад и фотограф.</p>
+    </section>
+
+    <section class="sec pass" aria-labelledby="pass-title">
+      <h2 class="title" id="pass-title">Ваш посадочный талон</h2>
+      <div class="ticket">
+        <div class="ticket__main">
+          <p class="ticket__air">Авиалинии Полины и Кирилла</p>
+          <div class="ticket__route">
+            <p><b>ДОМ</b><span>откуда</span></p>
+            <img src="../assets/invite/art/m15-plane.webp" alt="" width="320" height="257" loading="lazy">
+            <p><b>МЫ</b><span>куда</span></p>
+          </div>
+          <dl class="ticket__grid">
+            <div><dt>Пассажир</dt><dd>Дорогой гость</dd></div>
+            <div><dt>Дата</dt><dd data-fill="dot"></dd></div>
+            <div><dt>Регистрация</dt><dd>15:30</dd></div>
+            <div><dt>Вылет</dt><dd data-fill="time"></dd></div>
+            <div><dt>Выход</dt><dd>Веранда у воды</dd></div>
+            <div><dt>Место</dt><dd>Рядом с нами</dd></div>
+          </dl>
+        </div>
+        <div class="ticket__stub">
+          <p><b>ПК <span data-fill="yyyy"></span></b>отрывной корешок</p>
+          <p class="ticket__keep">Можно распечатать и взять с собой. Фотограф оценит.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="title" id="when-title">Дата вылета</h2>
+      <p class="when__date"><span data-fill="dot"></span></p>
+      <p class="when__day"><span data-fill="weekday"></span>, регистрация с 15:30</p>
+      <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/m15-plane.webp" alt=""></template></div>
+      <p class="when__lead">До вылета осталось</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Дресс-код: цвета заката</h2>
+      <p>Мы выбрали их из того самого окна. Подойдут любые оттенки, а белый оставьте невесте.</p>
+      <ul class="swatches">
+        <li data-reveal><img src="../assets/invite/art/m15-sw-coral.webp" alt="" width="240" height="240" loading="lazy">коралл</li>
+        <li data-reveal><img src="../assets/invite/art/m15-sw-pink.webp" alt="" width="240" height="240" loading="lazy">зефир</li>
+        <li data-reveal><img src="../assets/invite/art/m15-sw-sky.webp" alt="" width="240" height="240" loading="lazy">небо</li>
+        <li data-reveal><img src="../assets/invite/art/m15-sw-night.webp" alt="" width="240" height="240" loading="lazy">ночь</li>
+      </ul>
+    </section>
+
+    <section class="sec gifts" aria-labelledby="gifts-title">
+      <h2 class="title" id="gifts-title">Багаж</h2>
+      <p data-reveal>Большие подарки не пройдут в ручную кладь. Конверт пройдёт без досмотра: мы копим на медовый месяц.</p>
+      <p data-reveal>Вместо цветов можно принести открытку из города, где вы были счастливы. Соберём из них стену маршрутов.</p>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Регистрация на рейс</h2>
+      <p class="reply__lead">Зарегистрируйтесь до <span data-fill="deadline"></span></p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия пассажира</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Летите с нами?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"><span>Лечу</span></label>
+            <label class="choice"><input type="radio" name="going" value="plus"><span>Лечу вдвоём</span></label>
+            <label class="choice"><input type="radio" name="going" value="no"><span>Останусь на земле</span></label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Зарегистрироваться</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <img src="../assets/invite/art/m15-plane.webp" alt="" width="320" height="257">
+        <p class="rsvp__big">Регистрация пройдена</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Бортпроводница</h2>
+      <p>Даша, подруга невесты, подскажет про трансфер, ночлег и всё остальное.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Даши.">Позвонить Даше</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot sec">
+      <p class="foot__big">Мягкой посадки.<br>До встречи на борту</p>
+      <div class="foot__links">
+        <a class="btn" href="../?maket=15#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, даты, площадка и история вымышленные. Карта из словаря Брокгауза и Ефрона.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-date="+270" data-time="14:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f1e8d6">
+  <title>Мира и Даниил. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/art/m12-hokusai.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=2" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <div class="cover__sun" aria-hidden="true"></div>
+    <img class="cover__crane cover__crane--red" src="../assets/invite/art/m12-crane-red-big.webp" alt="" aria-hidden="true">
+    <img class="cover__crane cover__crane--white" src="../assets/invite/art/m12-crane-ivory-big.webp" alt="" aria-hidden="true">
+    <div class="cover__portal" aria-hidden="true"><img src="../assets/invite/art/m12-hokusai.webp" alt=""></div>
+    <div class="cover__text">
+      <p class="cover__names">Мира <i>и</i> Даниил</p>
+      <p class="cover__hint">приглашают вас на свадьбу</p>
+      <button class="btn cover__open" type="button">Развернуть приглашение</button>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="hero__print" src="../assets/invite/art/m12-hokusai.webp" alt="Гравюра Хокусая: два журавля на заснеженной сосне" width="900" height="2039">
+      <div class="hero__card">
+        <h1 class="hero__names">Мира <i>и</i> Даниил</h1>
+        <p class="hero__date"><span data-fill="long"></span></p>
+      </div>
+      <p class="hero__caption">Кацусика Хокусай, «Журавли на заснеженной сосне», 1820-е</p>
+    </header>
+
+    <section class="sec story" aria-labelledby="story-title">
+      <h2 class="vh" id="story-title">Почему журавли</h2>
+      <p class="story__seal" aria-hidden="true">М<br>Д</p>
+      <p data-reveal>В Японии пара журавлей значит долгий счастливый брак.</p>
+      <p data-reveal>Ещё там говорят: кто сложит тысячу бумажных журавликов, тому исполнится желание.</p>
+      <p data-reveal>Мы сложили свою тысячу.</p>
+    </section>
+
+    <section class="ring" aria-labelledby="ring-title">
+      <div class="ring__stage">
+        <h2 class="vh" id="ring-title">Тысяча журавликов складываются в кольцо</h2>
+        <div class="ring__flock" aria-hidden="true"></div>
+        <div class="ring__center">
+          <p class="ring__count"><span data-count>0</span></p>
+          <p class="ring__unit">журавликов</p>
+          <p class="ring__wish">Загадали одно: чтобы вы были рядом.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec day" aria-labelledby="day-title">
+      <h2 class="title" id="day-title">Как пройдёт день</h2>
+      <ol class="day__list">
+        <li data-reveal><time>14:00</time><h3>Встреча в саду</h3><p>Зелёный чай и сливовое вино.</p></li>
+        <li data-reveal><time>15:00</time><h3>Церемония под клёном</h3><p>Обменяемся кольцами и поклонами.</p></li>
+        <li data-reveal><time>16:00</time><h3>Чайная церемония</h3><p>Мастер покажет, как заваривают маття.</p></li>
+        <li data-reveal><time>18:00</time><h3>Ужин</h3><p>Роллы, горячее и тосты.</p></li>
+        <li data-reveal><time>21:00</time><h3>Фонарики у пруда</h3><p>Отпустим на воду по одному на гостя.</p></li>
+      </ol>
+      <figure class="book" data-reveal>
+        <img src="../assets/invite/art/m12-sketch.webp" alt="Разворот старой японской книги с рисунками журавлей" loading="lazy" width="1100" height="1042">
+        <figcaption>Из книги Хокусая 1823 года: как нарисовать журавля в несколько линий.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="vh" id="when-title">Дата свадьбы</h2>
+      <p class="when__date"><span data-fill="day"></span> <i data-fill="month"></i></p>
+      <p class="when__day"><span data-fill="weekday"></span>, встречаемся в <span data-fill="time"></span></p>
+      <div class="cal" data-calendar></div>
+      <p class="when__lead">До свадьбы осталось</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="place" aria-labelledby="place-title">
+      <img class="place__photo" src="../assets/invite/photos/m12-venue.webp" alt="Японский дом с верандой под оранжевым клёном" loading="lazy" width="1100" height="733">
+      <div class="sec place__text">
+        <h2 class="title" id="place-title">Чайный дом «Клён»</h2>
+        <p>Ботанический сад, вход со стороны Прудовой улицы. Внутри разуваются, поэтому возьмите носки понаряднее.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет место в Яндекс Картах.">Открыть в Яндекс Картах</button>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Цвета праздника</h2>
+      <p class="dress__text">В Японии свадебные цвета: красный и белый. Добавьте золото или индиго, а чёрное с белым оставьте для других дней.</p>
+      <ul class="papers">
+        <li data-reveal><i class="paper paper--red"></i>киноварь</li>
+        <li data-reveal><i class="paper paper--ivory"></i>слоновая кость</li>
+        <li data-reveal><i class="paper paper--gold"></i>золото</li>
+        <li data-reveal><i class="paper paper--indigo"></i>индиго</li>
+      </ul>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Ваш ответ</h2>
+      <p class="reply__lead">Напишите до <span data-fill="deadline"></span>. Пожелание превратим в тысяча первого журавлика.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Придёте?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"> Обязательно</label>
+            <label class="choice"><input type="radio" name="going" value="plus"> Приду с парой</label>
+            <label class="choice"><input type="radio" name="going" value="no"> Не смогу</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="wish">Пожелание, по желанию</label>
+          <textarea id="wish" name="wish" rows="3" maxlength="300"></textarea>
+        </div>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Сложить журавлика</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <img class="rsvp__crane" src="../assets/invite/art/m12-crane-red.webp" alt="" width="360" height="205">
+        <p class="rsvp__big">Журавлик полетел</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Вопросы</h2>
+      <p>Координатор Аяна подскажет, как добраться и где взять носки.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон координатора.">Позвонить Аяне</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot sec">
+      <p class="foot__big">До встречи в саду</p>
+      <img class="foot__crane foot__crane--a" src="../assets/invite/art/m12-crane-red.webp" alt="" loading="lazy" width="360" height="205">
+      <img class="foot__crane foot__crane--b" src="../assets/invite/art/m12-crane-ivory.webp" alt="" loading="lazy" width="360" height="205">
+      <div class="foot__links">
+        <a class="btn" href="../?maket=12#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, дата и адрес вымышленные.</p>
+    </footer>
+  </main>
+</body>
+</html>

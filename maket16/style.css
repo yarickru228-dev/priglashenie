@@ -1,0 +1,249 @@
+/* Макет 16. Часы: карманные часы открываются на обложке, дальше стрелки ведут по программе дня. */
+:root {
+  --night: #071a14;
+  --paper: #f3ecdd;
+  --ivory: #f3ecdd;
+  --ink: #14261f;
+  --gold: #c9a25a;
+  --gold-soft: #e6cd95;
+  --accent: #7b5d22;
+  --muted: #5d6a62;
+  --line: rgba(20, 38, 31, 0.18);
+  --field: #fffaf0;
+  --field-ink: #14261f;
+  --btn-bg: #c9a25a;
+  --btn-ink: #0a2018;
+  --radius: 14px;
+  --font-display: Forum, serif;
+  --font-body: "PT Serif", serif;
+}
+
+body { font-size: 16px; background: var(--night); }
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--u) * 10);
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: calc(var(--u) * 6);
+}
+
+/* ---------- часы ---------- */
+.watch {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 820 / 973;
+  margin: 0 auto;
+  /* перспектива общая на часах: в WebKit perspective() на самой крышке перекашивает её */
+  perspective: 1100px;
+  perspective-origin: 50% 62%;
+}
+.watch img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.watch__body { left: 0; top: 0; width: 100%; height: 100%; }
+/* центр циферблата на снимке: 49.51% по ширине, 62.09% по высоте */
+.watch__hand { top: 62.09%; height: auto; z-index: 1; will-change: transform; }
+.watch__hand--hour { left: 51.67%; width: 17.27%; transform-origin: -12.5% 50%; transform: translateY(-50%) rotate(30deg); }
+.watch__hand--min { left: 51.67%; width: 23.33%; transform-origin: -9.25% 50%; transform: translateY(-50%) rotate(-90deg); }
+.watch__hand--sec { left: 43.24%; width: 29.96%; transform-origin: 20.93% 50%; transform: translateY(-50%) rotate(120deg); }
+.watch__hub { left: 46.94%; top: 62.09%; width: 5.14%; height: auto; transform: translateY(-50%); z-index: 2; }
+/* блик стекла над циферблатом */
+.watch__glint {
+  position: absolute;
+  left: 13.5%;
+  top: 31.75%;
+  width: 72%;
+  height: 60.7%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+.watch__glint::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 252, 240, 0.7) 48%, rgba(255, 255, 255, 0));
+  transform: translateX(-130%) skewX(-18deg);
+}
+.watch.is-glint .watch__glint::after { animation: glint 1.15s cubic-bezier(0.45, 0, 0.25, 1) both; }
+@keyframes glint { to { transform: translateX(330%) skewX(-18deg); } }
+/* крышка: закрытая лежит на корпусе, открытая висит под ним на петле */
+.watch__lid { left: 1.44%; top: 21.61%; width: 96.74%; height: 77.14%; z-index: 4; transform-origin: 50% 100%; }
+.watch__bow { left: 0; top: 0; width: 100%; height: auto; z-index: 5; }
+.watch__open { left: -2.74%; top: 96.1%; width: 100.82%; height: auto; transform-origin: 50% 0; }
+.watch.is-closed .watch__open,
+.watch.is-closed .watch__hand,
+.watch.is-closed .watch__hub { visibility: hidden; }
+
+/* ---------- обложка ---------- */
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--svh) * 6) 20px calc(env(safe-area-inset-bottom, 0px) + var(--svh) * 4);
+  color: var(--ivory);
+  text-align: center;
+  background: radial-gradient(120% 80% at 50% 42%, rgba(7, 26, 20, 0) 30%, rgba(5, 18, 14, 0.82) 100%), var(--night) url(../assets/invite/art/m16-velvet.webp) center / cover;
+}
+.cover__kicker { font-size: 14px; letter-spacing: 0.06em; color: var(--gold-soft); margin-bottom: 8px; }
+.cover__names { font-family: var(--font-display); font-size: clamp(34px, 11vw, 48px); line-height: 1.05; }
+.cover__names span { color: var(--gold); font-size: 0.72em; }
+.cover__watch { --w: min(74vw, 320px, calc(var(--svh) * 44)); margin-top: calc(var(--svh) * -2); margin-bottom: calc(var(--svh) * 3); }
+.cover__foot { display: grid; justify-items: center; gap: 12px; }
+.cover__hint { font-size: 14px; color: rgba(243, 236, 221, 0.78); }
+.cover .btn { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+
+/* ---------- первый экран ---------- */
+.hero {
+  position: relative;
+  min-height: calc(var(--svh) * 100);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--svh) * 6) 20px calc(var(--svh) * 5);
+  color: var(--ivory);
+  text-align: center;
+  background: radial-gradient(90% 55% at 50% 52%, rgba(201, 162, 90, 0.16), rgba(201, 162, 90, 0) 70%), radial-gradient(130% 90% at 50% 45%, rgba(7, 26, 20, 0) 40%, rgba(5, 18, 14, 0.85) 100%), var(--night) url(../assets/invite/art/m16-velvet.webp) center / cover;
+}
+.hero__kicker { font-size: 14px; letter-spacing: 0.06em; color: var(--gold-soft); margin-bottom: 8px; }
+.hero__names { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, calc(var(--u) * 12.6), 60px); line-height: 1.02; }
+.hero__names span { display: inline-block; }
+.hero__names .hero__and { color: var(--gold); font-size: 0.66em; }
+.hero__watch { --w: min(68vw, 300px, calc(var(--svh) * 40)); margin-bottom: calc(var(--svh) * 3); }
+.hero__date { font-family: var(--font-display); font-size: calc(var(--u) * 7.4); line-height: 1.15; }
+.hero__sub { margin-top: 6px; font-size: 15px; color: var(--gold-soft); }
+
+/* ---------- письмо ---------- */
+.letter { background: var(--paper); color: var(--ink); text-align: center; }
+.letter p { max-width: 30ch; margin: 0 auto 14px; font-size: 17px; text-wrap: pretty; }
+
+/* ---------- день по часам ---------- */
+.day { position: relative; color: var(--ivory); background: var(--night); }
+/* бархат лежит на самой сцене: на высокой секции картинка повторялась бы с видимыми стыками */
+.day__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--svh) * 1.6);
+  padding: calc(var(--svh) * 5) 20px calc(var(--svh) * 3);
+  overflow: hidden;
+  text-align: center;
+  isolation: isolate;
+  background: var(--night) url(../assets/invite/art/m16-velvet.webp) center / cover;
+}
+.day.is-live:not(.is-static) { height: calc(var(--svh) * 440); }
+.day.is-live:not(.is-static) .day__stage { position: sticky; top: 0; height: calc(var(--svh) * 100); }
+/* свет за часами меняется вместе со временем: полдень, закат, ночь */
+.day__light { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; }
+.day__light--noon { opacity: 1; background: radial-gradient(75% 48% at 50% 38%, rgba(255, 214, 140, 0.34), rgba(255, 214, 140, 0) 72%); }
+.day__light--dusk { background: radial-gradient(85% 52% at 50% 44%, rgba(236, 112, 72, 0.42), rgba(148, 52, 72, 0.18) 55%, rgba(148, 52, 72, 0) 78%); }
+.day__light--night { background: linear-gradient(180deg, rgba(6, 10, 34, 0.93), rgba(9, 18, 46, 0.82) 60%, rgba(7, 26, 20, 0.6)), radial-gradient(60% 40% at 50% 38%, rgba(122, 148, 220, 0.3), rgba(122, 148, 220, 0) 70%); }
+.day .title { margin: 0; }
+.day__watch { --w: min(58vw, 252px, calc(var(--svh) * 31)); margin-bottom: calc(var(--svh) * 2.6); }
+.day__watch .watch { width: var(--w); }
+.day__card { min-height: 156px; }
+.day__time { font-family: var(--font-display); font-size: calc(var(--u) * 14); line-height: 1; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.day__name { font-family: var(--font-display); font-size: 27px; line-height: 1.2; margin-top: 6px; }
+.day__text { max-width: 30ch; margin: 6px auto 0; font-size: 15px; color: rgba(243, 236, 221, 0.84); text-wrap: pretty; }
+.day__card.is-new .day__name,
+.day__card.is-new .day__text { animation: rise 0.55s var(--ease-out) both; }
+.day__card.is-new .day__text { animation-delay: 0.06s; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+.day__ticks { display: flex; gap: 8px; }
+.day__ticks i { width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 236, 221, 0.28); transition: background 0.3s, transform 0.3s var(--ease-out); }
+.day__ticks i.is-on { background: var(--gold); }
+.day__ticks i.is-now { transform: scale(1.7); }
+
+/* список программы виден, когда сцена закончилась или не запускалась */
+.day__list { max-width: 360px; margin: 0 auto; padding: 8px 28px calc(var(--u) * 14); }
+.day__list li { display: grid; grid-template-columns: 62px 1fr; column-gap: 14px; padding: 14px 0; border-top: 1px solid rgba(230, 205, 149, 0.22); text-align: left; }
+.day__list time { grid-row: span 2; font-family: var(--font-display); font-size: 22px; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.day__list h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.2; }
+.day__list p { font-size: 14px; color: rgba(243, 236, 221, 0.8); margin-top: 2px; }
+.day.is-live:not(.is-static) .day__list { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.day.is-static .day__card,
+.day.is-static .day__ticks { display: none; }
+
+/* ---------- три минуты ---------- */
+.memory { background: var(--paper); color: var(--ink); }
+.memory__list { display: grid; gap: calc(var(--u) * 12); }
+.mem { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: calc(var(--u) * 4.5); }
+.mem:nth-child(even) { grid-template-columns: 1fr 40%; }
+.mem:nth-child(even) .mem__watch { order: 2; }
+.mem:nth-child(even) .mem__text { text-align: right; }
+.mem__watch .watch { --w: 100%; }
+.mem h3 { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--accent); line-height: 1.25; }
+.mem h3 time { display: block; font-size: 36px; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.mem p { margin-top: 6px; font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
+
+/* ---------- особняк ---------- */
+.venue { background: var(--night); color: var(--ivory); }
+.venue__photo { position: relative; overflow: hidden; }
+.venue__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 50%; }
+.venue__photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 60px 24px 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  background: linear-gradient(180deg, rgba(7, 26, 20, 0), rgba(7, 26, 20, 0.78) 62%, var(--night));
+}
+.venue__info { padding-top: calc(var(--u) * 7); text-align: center; }
+.venue__info p { max-width: 30ch; margin: 0 auto 24px; }
+
+/* ---------- дата ---------- */
+.when { background: var(--paper); color: var(--ink); text-align: center; }
+.when__date { font-family: var(--font-display); font-size: calc(var(--u) * 15); line-height: 1; margin-bottom: calc(var(--u) * 7); }
+.cal__month { font-family: var(--font-display); font-size: 24px; margin-bottom: 12px; }
+.cal__day { font-size: 15px; }
+.cal__day.is-wedding > span { display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; background: var(--paper); font-weight: 700; color: var(--ink); }
+.cal__mark { position: absolute; left: -9%; top: -9%; width: 118%; height: 118%; max-width: none; z-index: 0; filter: drop-shadow(0 3px 6px rgba(60, 40, 8, 0.35)); }
+.when__lead { margin: calc(var(--u) * 10) 0 12px; font-size: 15px; color: var(--muted); }
+.count [data-num] { font-family: var(--font-display); font-size: calc(var(--u) * 10); line-height: 1.1; }
+.count [data-label] { color: var(--muted); }
+.count > div + div { border-left: 1px solid rgba(138, 106, 44, 0.3); }
+
+/* ---------- дресс-код ---------- */
+.dress { background: var(--night) url(../assets/invite/art/m16-velvet.webp) center / cover; color: var(--ivory); text-align: center; }
+.dress > p { max-width: 30ch; margin: 0 auto calc(var(--u) * 8); }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2.4); }
+.swatches li { font-size: 13px; line-height: 1.3; color: rgba(243, 236, 221, 0.86); }
+.swatches img { width: 100%; aspect-ratio: 5 / 9; object-fit: cover; border-radius: 40px 40px 8px 8px; border: 1px solid rgba(230, 205, 149, 0.55); margin-bottom: 10px; }
+
+/* ---------- подарки, анкета, контакты ---------- */
+.gifts { background: var(--paper); color: var(--ink); text-align: center; }
+.gifts p { max-width: 31ch; margin: 0 auto 14px; text-wrap: pretty; }
+
+.reply { background: var(--paper); color: var(--ink); text-align: center; padding-top: 0; }
+.reply__lead { margin-bottom: calc(var(--u) * 7); color: var(--muted); font-size: 15px; }
+.rsvp__big { font-family: var(--font-display); font-size: 30px; margin-bottom: 8px; }
+.rsvp .btn { justify-self: center; }
+
+.contacts { background: var(--night); color: var(--ivory); text-align: center; }
+.contacts p { max-width: 30ch; margin: 0 auto 22px; }
+.contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.venue__info .btn--line,
+.contacts .btn--line { color: var(--gold-soft); }
+
+.foot { background: var(--night) url(../assets/invite/art/m16-velvet.webp) center bottom / cover; color: var(--ivory); }
+.foot__big { font-family: var(--font-display); font-size: calc(var(--u) * 9); line-height: 1.12; text-wrap: balance; }
+.foot__links a:not(.btn) { color: var(--gold-soft); }
+.foot__note { color: rgba(243, 236, 221, 0.62); }
+
+/* в статичном виде сцена дня ниже: экран на ней не останавливается */
+.day.is-static .day__stage { padding-bottom: 18px; }

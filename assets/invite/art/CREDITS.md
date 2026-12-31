@@ -37,6 +37,43 @@
 | m1-velvet.webp, m1-linen.webp, m1-ribbon.webp | тонированные копии velvet.webp, linen.webp и ribbon.webp из этой таблицы |
 | m1-bloom-1.webp … m1-bloom-5.webp | тонированные копии press-*.webp |
 | m1-card.webp, m1-paper-rose.webp | paper-ivory.webp из этой таблицы, обрезан и подкрашен в розовый |
+| m4-ball.webp, m4-spots.webp (зеркальный шар и блики с пола) | https://www.pexels.com/photo/29712948/ |
+| m8-cloth-*.webp (образцы цветов дресс-кода) | тонированные копии velvet-champagne.webp из этой таблицы |
+| m9-camera.webp (вырезанный «Полароид») | https://www.pexels.com/photo/34642452/ |
+| m10-sand.webp | https://www.pexels.com/photo/7631621/ |
+| m10-dusk.webp (кусочек неба из m10-4) | https://www.pexels.com/photo/20831578/ |
+| m10-wave.webp (волна с прозрачным верхом) | кадр-обложка видео https://www.pexels.com/video/4434279/ |
+| m11-fog.webp (матовое стекло из m11-hero и изморози) | https://www.pexels.com/photo/10757692/, https://www.pexels.com/photo/30359006/ |
+| m11-frost-ring.webp, m11-frost-disc.webp | https://www.pexels.com/photo/30359006/ |
+| m11-thermo.webp (градусник на раме, столбик убран) | https://www.pexels.com/photo/7790027/ |
+| m12-hokusai.webp | Кацусика Хокусай, «Журавли на заснеженной сосне», CC0 (Met): https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E6%9D%BE%E3%81%AB%E9%B6%B4-Cranes_on_Branch_of_Snow-covered_Pine_MET_DP146847.jpg |
+| m12-sketch.webp | Кацусика Хокусай, книга 1823 года, CC0 (Met): https://commons.wikimedia.org/wiki/File:MET_2013_728_05.jpg |
+| m12-crane-*.webp (вырезаны и перекрашены) | https://www.pexels.com/photo/10024221/, https://www.pexels.com/photo/9965677/ |
+| m12-sw-vermilion/indigo.webp | тонированные paper-cream и linen |
+| m13-tile.webp (плитка выровнена и перекрашена) | https://www.pexels.com/photo/32021732/ |
+| m13-lemon.webp (долька вырезана) | https://www.pexels.com/photo/1414110/ |
+| m13-plate.webp (тарелка вырезана) | https://www.pexels.com/photo/34339304/ |
+| m13-sw-*.webp | кадры из фото 1414110, 129574, 38711997 и тонированный linen |
+| m14-header.webp | Иван Билибин, заставка к «Сказке об Иване-царевиче, Жар-птице и о сером волке», 1899, общественное достояние: https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%BB%D0%B8%D0%B1%D0%B8%D0%BD_img586.jpg |
+| m14-firebird.webp, m14-bride.webp, m14-crossroads.webp, m14-wolf.webp | листы той же сказки: https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%BB%D0%B8%D0%B1%D0%B8%D0%BD_img587.jpg, https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%BB%D0%B8%D0%B1%D0%B8%D0%BD_img590.jpg, https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%BB%D0%B8%D0%B1%D0%B8%D0%BD_img588.jpg, https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%BB%D0%B8%D0%B1%D0%B8%D0%BD_img592.jpg |
+| m14-sw-*.webp (образцы цветов) | кадры из листов 587 и 590 той же сказки |
+| m14-feather.webp (перо вырезано и перекрашено в золото) | https://www.pexels.com/photo/5834321/ |
+| m11-sw-frost/pine/berry/milk.webp (образцы цветов) | pexels 30359006, 1796734, 10757629; berry из velvet-champagne |
+| m15-window.webp (знак на крыле убран), m15-sky.webp, m15-sw-*.webp, m15-glass.png и m15-edge.webp (маска и тень по форме стекла) | https://www.pexels.com/photo/3042418/ |
+| m15-shade.webp, m15-rail.webp (жалюзи перекрашены в цвет салона) | https://www.pexels.com/photo/9892905/ |
+| m15-plane.webp, m15-plane-shadow.webp (самолёт вырезан) | https://www.pexels.com/photo/1059608/ |
+| m15-above.webp | https://www.pexels.com/photo/18980082/ |
+| m16-body.webp, m16-bow.webp, m16-hand-*.webp, m16-hub.webp, m16-lid-open.webp (часы вырезаны из снимка, стрелки отделены) | https://www.pexels.com/photo/31327936/ |
+| m16-lid.webp (крышка вырезана и перекрашена в латунь) | https://www.pexels.com/photo/12021909/ |
+| m16-velvet.webp (бархат перекрашен в изумрудный) | https://www.pexels.com/photo/4814070/ |
+| m16-yard.webp | https://www.pexels.com/photo/19986483/ |
+| m17-balloon.webp (шар вырезан и перекрашен), m17-sw-coral.webp и m17-sw-sage.webp (кусочки ткани шара) | https://www.pexels.com/photo/15325803/ |
+| m17-cloud-a.webp (облако отделено от неба) | https://www.pexels.com/photo/5503393/ |
+| m17-cloud-b.webp (облако отделено от неба) | https://www.pexels.com/photo/39070755/ |
+| m17-cloud-c.webp (облако отделено от неба) | https://www.pexels.com/photo/9147891/ |
+| m17-valley.webp, m17-sw-peach.webp, m17-sw-sky.webp | https://www.pexels.com/photo/39571433/ |
+| m17-village.webp | https://www.pexels.com/photo/39863719/ |
+| m17-fog.webp | https://www.pexels.com/photo/35142144/ |
 
 m2-sea-blur.webp, m2-boat-blur.webp и m6-1-blur.webp это размытые копии снимков из photos.
 
@@ -107,3 +144,4 @@ Mixkit Stock Video Free License (https://mixkit.co/license/): бесплатно
 | parliament.webp | Клод Моне, «Здание парламента в Лондоне», Чикагский институт искусств |
 | cartouche.webp | гравюра из Рейксмузеума, инв. RP-P-1981-32, файл с Wikimedia Commons |
 | m1-pop-far, m1-pop-mid, m1-pop-near | бумажный сад для открытки макета 1: вырезки из redoute-*.webp и bloom-*.webp на светлой кромке |
+| m15-map.webp | карта из Энциклопедического словаря Брокгауза и Ефрона, перекрашена: https://commons.wikimedia.org/wiki/File:Brockhaus_and_Efron_Encyclopedic_Dictionary_b54_050-4.jpg |

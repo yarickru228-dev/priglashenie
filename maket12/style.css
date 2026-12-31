@@ -1,0 +1,126 @@
+/* Макет 12 «Журавлики»: рисовая бумага, гравюра Хокусая и тысяча журавликов, что складываются в кольцо. */
+:root {
+  --ink: #2c241c;
+  --paper: #f3ebdb;
+  --muted: #66594c;
+  --red: #b4272f;
+  --gold: #9a7533;
+  --line: rgba(60, 44, 26, 0.18);
+  --field: #fbf6ea;
+  --accent: #b4272f;
+  --btn-bg: #b4272f;
+  --btn-ink: #fdf6ea;
+  --font-display: "Tenor Sans", "Segoe UI", sans-serif;
+  --font-body: "EB Garamond", Georgia, serif;
+}
+body { font-size: 18px; }
+.invite,
+.cover { background: var(--paper) url(../assets/invite/art/paper-cream.webp) center / 420px; background-blend-mode: multiply; }
+.title { font: 400 calc(var(--u) * 7.6) / 1.2 var(--font-display); letter-spacing: 0.01em; text-align: center; text-wrap: balance; margin-bottom: calc(var(--u) * 8); }
+
+/* ---------- обложка ---------- */
+.cover { color: var(--ink); overflow: hidden; }
+.cover__sun { position: absolute; left: 50%; top: calc(var(--svh) * 40); width: min(62vw, calc(var(--svh) * 34)); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #cf4a42, #b4272f 70%); box-shadow: 0 0 60px rgba(180, 39, 47, 0.22); }
+.cover__crane { position: absolute; z-index: 3; width: min(54vw, 280px); filter: drop-shadow(0 16px 14px rgba(60, 30, 10, 0.28)); }
+.cover__crane--red { left: calc(50% - min(50vw, 260px)); top: calc(var(--svh) * 43); }
+.cover__crane--white { right: calc(50% - min(50vw, 260px)); top: calc(var(--svh) * 25); scale: -1 1; }
+/* гравюра, что открывается из солнца: по размеру и кадру совпадает с первым экраном */
+.cover__portal { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: calc(var(--svh) * 100); min-height: 560px; overflow: hidden; visibility: hidden; }
+.cover__portal img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.cover__text { position: absolute; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--svh) * 5); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cover__names { margin: 0; font: 400 calc(var(--u) * 11) / 1.1 var(--font-display); }
+.cover__names i { font: italic 400 0.8em var(--font-body); color: var(--red); }
+.cover__hint { margin: 8px 0 22px; font-style: italic; color: var(--muted); }
+.cover .btn { min-width: 240px; font-family: var(--font-display); }
+
+/* ---------- первый экран: гравюра ---------- */
+.hero { position: relative; height: calc(var(--svh) * 100); min-height: 560px; overflow: hidden; }
+.hero__print { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero__card { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 13); width: 82%; translate: -50% 0; padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 4.5); background: #f6efe0 url(../assets/invite/art/paper-cream.webp) center / 320px; outline: 1px solid rgba(60, 44, 26, 0.55); outline-offset: -6px; box-shadow: 0 18px 30px -16px rgba(30, 18, 6, 0.7); text-align: center; }
+.hero__names { font: 400 calc(var(--u) * 9.4) / 1.15 var(--font-display); }
+.hero__names i { font: italic 400 0.82em var(--font-body); color: var(--red); }
+.hero__date { font-style: italic; color: var(--muted); }
+.hero__caption { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); text-align: center; font-size: 13px; font-style: italic; color: #fbf3e2; text-shadow: 0 1px 8px rgba(20, 10, 0, 0.9); }
+
+/* ---------- почему журавли ---------- */
+.story { text-align: center; }
+.story p { max-width: 24ch; margin: 0 auto; font-size: calc(var(--u) * 5.6); line-height: 1.5; text-wrap: balance; }
+.story p + p { margin-top: 0.9em; }
+.story .story__seal { display: inline-grid; place-items: center; width: 2.9em; height: 2.9em; margin: 0 auto calc(var(--u) * 7); border-radius: 6px; background: var(--red) url(../assets/invite/art/m12-sw-vermilion.webp) center / cover; color: #fdf3e4; font: 400 calc(var(--u) * 4.4) / 1.1 var(--font-display); rotate: -4deg; box-shadow: inset 0 0 0 2px rgba(253, 243, 228, 0.7); }
+
+/* ---------- кольцо из журавликов ---------- */
+.ring { position: relative; height: calc(var(--svh) * 250); }
+.ring__stage { position: sticky; top: 0; height: calc(var(--svh) * 100); overflow: hidden; display: grid; place-items: center; }
+.ring__flock { position: absolute; inset: 0; }
+.ring__flock img { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 13); margin: calc(var(--u) * -3.7) 0 0 calc(var(--u) * -6.5); will-change: transform; filter: drop-shadow(0 6px 5px rgba(60, 30, 10, 0.22)); }
+.ring__center { position: relative; text-align: center; padding: 0 20%; }
+.ring__count { font: 400 calc(var(--u) * 17) / 1 var(--font-display); color: var(--red); font-variant-numeric: tabular-nums; }
+.ring__unit { font-style: italic; color: var(--muted); }
+.ring__wish { margin-top: calc(var(--u) * 5); font-size: calc(var(--u) * 4.6); line-height: 1.45; opacity: 0; translate: 0 14px; transition: opacity 0.8s, translate 0.8s var(--ease-out); }
+.ring.is-full .ring__wish { opacity: 1; translate: 0 0; }
+.ring.is-static,
+html.preview .ring { height: auto; }
+.ring.is-static .ring__stage,
+html.preview .ring__stage { position: relative; height: calc(var(--svh) * 80); min-height: 480px; }
+
+/* ---------- день ---------- */
+.day__list { position: relative; }
+.day__list li { display: grid; grid-template-columns: 74px 1fr; column-gap: 14px; padding: calc(var(--u) * 4.5) 0; border-top: 1px solid var(--line); }
+.day__list li:last-child { border-bottom: 1px solid var(--line); }
+.day time { grid-row: 1 / 3; font: 400 calc(var(--u) * 5.4) / 1.4 var(--font-display); color: var(--red); }
+.day h3 { font: 400 calc(var(--u) * 5) / 1.35 var(--font-display); }
+.day li p { color: var(--muted); line-height: 1.45; }
+.book { margin: calc(var(--u) * 12) calc(var(--u) * -3) 0; }
+.book img { width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(60, 36, 12, 0.25)); }
+.book figcaption { margin-top: 14px; text-align: center; font-style: italic; color: var(--muted); font-size: 16px; line-height: 1.45; text-wrap: balance; }
+
+/* ---------- дата ---------- */
+.when { text-align: center; }
+.when__date { font: 400 calc(var(--u) * 24) / 1 var(--font-display); }
+.when__date i { display: block; font: italic 400 0.36em var(--font-body); color: var(--red); }
+.when__day { margin-top: calc(var(--u) * 3); color: var(--muted); font-style: italic; }
+.when .cal { margin-top: calc(var(--u) * 9); }
+.cal__month { font: 400 calc(var(--u) * 5) / 1.3 var(--font-display); margin-bottom: calc(var(--u) * 3); }
+.cal__day.is-wedding > span { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--red); color: #fdf6ea; }
+.when__lead { margin-top: calc(var(--u) * 11); font: 400 calc(var(--u) * 5) / 1.3 var(--font-display); }
+.when__count { margin-top: calc(var(--u) * 4); }
+.when__count [data-num] { font: 400 calc(var(--u) * 9) / 1.2 var(--font-display); color: var(--red); }
+.when__count [data-label] { color: var(--muted); font-style: italic; }
+
+/* ---------- место ---------- */
+.place { background: #2c2119; color: #f4ead6; text-align: center; }
+.place__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 50%; }
+.place .title { color: #fdf6ea; margin-bottom: calc(var(--u) * 4); }
+.place__text p { max-width: 30ch; margin: 0 auto calc(var(--u) * 7); }
+.place .btn--line { --btn-bg: #f4ead6; }
+
+/* ---------- бумага ---------- */
+.dress { text-align: center; }
+.dress__text { max-width: 30ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 9); }
+.papers { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 3); font-size: 15px; line-height: 1.3; }
+.paper { display: block; aspect-ratio: 1; margin-bottom: 10px; background-size: cover; box-shadow: 0 12px 14px -10px rgba(50, 30, 10, 0.55); clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%); }
+.papers li:nth-child(even) .paper { rotate: 3deg; }
+.papers li:nth-child(odd) .paper { rotate: -3deg; }
+.paper--red { background-image: url(../assets/invite/art/m12-sw-vermilion.webp); }
+.paper--ivory { background: #f7f0e2 url(../assets/invite/art/paper-cream.webp) center / 200px; }
+.paper--gold { background-image: url(../assets/invite/art/goldleaf.webp); }
+.paper--indigo { background-image: url(../assets/invite/art/m12-sw-indigo.webp); }
+
+/* ---------- анкета и контакты ---------- */
+.reply__lead { max-width: 30ch; margin: calc(var(--u) * -4) auto calc(var(--u) * 9); text-align: center; color: var(--muted); font-style: italic; }
+.field textarea { resize: vertical; min-height: 90px; }
+.reply .btn { width: 100%; font-family: var(--font-display); }
+.reply .rsvp__done { text-align: center; }
+.rsvp__crane { width: 60%; height: auto; margin: 0 auto calc(var(--u) * 6); filter: drop-shadow(0 14px 12px rgba(60, 30, 10, 0.25)); }
+.rsvp__big { font: 400 calc(var(--u) * 8) / 1.2 var(--font-display); color: var(--red); margin-bottom: 10px; }
+.contacts { text-align: center; }
+.contacts p { max-width: 28ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 7); }
+.contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* ---------- финал ---------- */
+.foot { text-align: center; border-top: 1px solid var(--line); }
+.foot__big { font: 400 calc(var(--u) * 9) / 1.2 var(--font-display); text-wrap: balance; }
+.foot__crane { width: 34%; height: auto; margin: calc(var(--u) * 4) calc(var(--u) * 3) calc(var(--u) * 2); filter: drop-shadow(0 10px 8px rgba(60, 30, 10, 0.22)); }
+.foot__crane--b { scale: -1 1; }
+.foot__crane--a, .foot__crane--b { display: inline-block; }
+.foot__note { color: var(--muted); }

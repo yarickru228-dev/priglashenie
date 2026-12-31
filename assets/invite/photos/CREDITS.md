@@ -44,5 +44,27 @@
 | m9-3.webp | https://www.pexels.com/photo/8973511/ |
 | m9-4.webp | https://www.pexels.com/photo/8973503/ |
 | m9-tv.webp | https://www.pexels.com/photo/7688762/ |
+| m9-5.webp | https://www.pexels.com/photo/8973501/ |
+| m9-6.webp | https://www.pexels.com/photo/8973491/ |
+| m10-cover.webp | https://www.pexels.com/photo/26711144/ |
+| m10-hero.webp | https://www.pexels.com/photo/20831580/ |
+| m10-1.webp | https://www.pexels.com/photo/20831573/ |
+| m10-2.webp | https://www.pexels.com/photo/20831575/ |
+| m10-3.webp | https://www.pexels.com/photo/20831584/ |
+| m10-4.webp | https://www.pexels.com/photo/20831578/ |
+| m10-venue.webp | https://www.pexels.com/photo/5864473/ |
+| m11-hero.webp | https://www.pexels.com/photo/10757692/ |
+| m11-1.webp | https://www.pexels.com/photo/10757693/ |
+| m11-2.webp | https://www.pexels.com/photo/10757629/ |
+| m11-3.webp | https://www.pexels.com/photo/10757626/ |
+| m11-4.webp | https://www.pexels.com/photo/10757610/ |
+| m11-venue.webp | https://www.pexels.com/photo/950058/ |
+| m12-venue.webp | https://www.pexels.com/photo/4679119/ |
+| m13-hero.webp | https://www.pexels.com/photo/38711995/ |
+| m13-1.webp | https://www.pexels.com/photo/38711996/ |
+| m13-2.webp | https://www.pexels.com/photo/38711998/ |
+| m13-3.webp | https://www.pexels.com/photo/38711997/ |
+| m13-venue.webp | https://www.pexels.com/photo/15011025/ |
+| m13-tree.webp | https://www.pexels.com/photo/38878196/ |
 
 Источники фонов, предметов и видео перечислены в ../art/CREDITS.md.

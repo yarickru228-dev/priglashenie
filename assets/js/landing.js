@@ -200,7 +200,7 @@
      обновление страницы снова начнётся сверху. */
   var params = new URLSearchParams(location.search);
   var picked = params.get("maket");
-  if (!/^[1-9]$/.test(picked || "")) picked = null;
+  if (!/^([1-9]|1[0-7])$/.test(picked || "")) picked = null;
   if (picked || params.get("to") === "variants") {
     var goal = document.getElementById(picked ? "order" : "variants");
     var select = document.getElementById("order-maket");

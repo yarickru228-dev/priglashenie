@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru" data-date="+320" data-time="14:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#dfe7ee">
+  <title>Анна и Егор. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/photos/m11-hero.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m11-fog.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=1" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <img class="cover__photo" src="../assets/invite/photos/m11-hero.webp" alt="Анна и Егор обнимаются в снежном лесу" width="1100" height="1641">
+    <canvas class="cover__glass" data-src="../assets/invite/art/m11-fog.webp" aria-hidden="true"></canvas>
+    <p class="cover__names">Анна <i>и</i> Егор</p>
+    <div class="cover__panel">
+      <p class="cover__hint">Стекло замёрзло. Протрите его пальцем</p>
+      <button class="btn cover__open" type="button">Зайти в тепло</button>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="hero__photo" src="../assets/invite/photos/m11-hero.webp" alt="Анна и Егор обнимаются в снежном лесу" width="1100" height="1641">
+      <canvas class="snow" aria-hidden="true"></canvas>
+      <div class="hero__head">
+        <h1 class="hero__names"><span>Анна</span> <i>и</i> <span>Егор</span></h1>
+        <p class="hero__sub">женятся по первому снегу</p>
+        <p class="hero__date"><span data-fill="long"></span></p>
+      </div>
+    </header>
+
+    <section class="sec note" aria-labelledby="note-title">
+      <h2 class="note__title" id="note-title">Дорогие наши!</h2>
+      <p data-reveal>Мы решили пожениться зимой, когда за окном всё белое, а в доме пахнет мандаринами.</p>
+      <p data-reveal>Приезжайте греться вместе с нами.</p>
+    </section>
+
+    <section class="thaw" aria-labelledby="thaw-title">
+      <div class="thaw__stage">
+        <h2 class="title" id="thaw-title">Три наши зимы</h2>
+        <div class="thaw__window">
+          <figure class="thaw__shot is-on">
+            <img src="../assets/invite/photos/m11-1.webp" alt="Егор держит лицо Анны ладонью" loading="lazy" width="900" height="1343">
+            <figcaption><b>Первое свидание</b>Минус двадцать, гуляли три часа. Анна до сих пор уверяет, что не замёрзла.</figcaption>
+          </figure>
+          <figure class="thaw__shot">
+            <img src="../assets/invite/photos/m11-2.webp" alt="Руки с кольцом и плёночный фотоаппарат" loading="lazy" width="900" height="1343">
+            <figcaption><b>Плёнка на зиму</b>Дедушкин фотоаппарат. Каждую зиму снимаем на него по одной плёнке.</figcaption>
+          </figure>
+          <figure class="thaw__shot">
+            <img src="../assets/invite/photos/m11-3.webp" alt="Анна и Егор у реки среди заснеженных елей" loading="lazy" width="900" height="1343">
+            <figcaption><b>У реки</b>Здесь Егор спросил. Анна ответила «да», не снимая варежек.</figcaption>
+          </figure>
+          <div class="thaw__frost" aria-hidden="true">
+            <img class="thaw__disc" src="../assets/invite/art/m11-frost-disc.webp" alt="" width="720" height="960">
+            <img class="thaw__ring" src="../assets/invite/art/m11-frost-ring.webp" alt="" width="720" height="960">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="warm" aria-labelledby="warm-title">
+      <div class="warm__head">
+        <h2 class="title" id="warm-title">Греемся по расписанию</h2>
+        <p>Градусник подскажет, когда накидывать шубу.</p>
+      </div>
+      <div class="warm__body">
+        <div class="thermo" aria-hidden="true">
+          <div class="thermo__photo">
+            <img src="../assets/invite/art/m11-thermo.webp" alt="" loading="lazy" width="870" height="1600">
+            <i class="thermo__mercury"></i>
+          </div>
+        </div>
+        <ol class="warm__list">
+          <li data-t="-14"><p class="warm__t">−14°</p><time>14:00</time><h3>Сбор на крыльце</h3><p>Горячий сбитень и пледы.</p></li>
+          <li data-t="22"><p class="warm__t">+22°</p><time>15:00</time><h3>Роспись у камина</h3><p>Пальто в гардероб, внутри тепло.</p></li>
+          <li data-t="-9"><p class="warm__t">−9°</p><time>16:00</time><h3>Катание на санях</h3><p>Здесь пригодятся варежки.</p></li>
+          <li data-t="23"><p class="warm__t">+23°</p><time>17:30</time><h3>Ужин</h3><p>Пироги, щи из печи и тосты по кругу.</p></li>
+          <li data-t="-12"><p class="warm__t">−12°</p><time>21:00</time><h3>Бенгальские огни</h3><p>Выходим все вместе минут на десять.</p></li>
+          <li data-t="24"><p class="warm__t">+24°</p><time>21:30</time><h3>Танцы</h3><p>До последней песни.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="vh" id="when-title">Дата свадьбы</h2>
+      <p class="when__date"><span data-fill="day"></span> <i data-fill="month"></i></p>
+      <p class="when__day"><span data-fill="weekday"></span>, сбор в <span data-fill="time"></span></p>
+      <div class="cal" data-calendar></div>
+      <p class="when__lead">До свадьбы осталось</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="place" aria-labelledby="place-title">
+      <img class="place__photo" src="../assets/invite/photos/m11-venue.webp" alt="Бревенчатый дом под снегом, в окнах горит свет" loading="lazy" width="1000" height="667">
+      <div class="sec place__text">
+        <h2 class="title" id="place-title">Шале «Снегири»</h2>
+        <p>Посёлок Ельники, Лесная улица, 8. Такси от станции ждёт у выхода с 13:30.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет маршрут в Яндекс Картах.">Открыть в Яндекс Картах</button>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Цвета зимы</h2>
+      <p class="dress__text">Приходите в оттенках инея, хвои, клюквы и топлёного молока.</p>
+      <ul class="swatches">
+        <li data-reveal><i class="swatch swatch--frost"></i>иней</li>
+        <li data-reveal><i class="swatch swatch--pine"></i>хвоя</li>
+        <li data-reveal><i class="swatch swatch--berry"></i>клюква</li>
+        <li data-reveal><i class="swatch swatch--milk"></i>молоко</li>
+      </ul>
+    </section>
+
+    <section class="sec wishes" aria-labelledby="wishes-title">
+      <h2 class="title" id="wishes-title">Чтобы не замёрзнуть</h2>
+      <ul>
+        <li data-reveal>Тёплые носки и обувь без скользкой подошвы: будем кататься на санях.</li>
+        <li data-reveal>Сменную обувь возьмите с собой, танцевать будем в тепле.</li>
+        <li data-reveal>Подарки удобнее в конверте.</li>
+      </ul>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Вы приедете?</h2>
+      <p class="reply__lead">Напишите нам до <span data-fill="deadline"></span>.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Придёте?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"> Обязательно</label>
+            <label class="choice"><input type="radio" name="going" value="plus"> Приеду с парой</label>
+            <label class="choice"><input type="radio" name="going" value="no"> Не смогу</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Как доберётесь</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="way" value="train" checked> На электричке, нужен трансфер</label>
+            <label class="choice"><input type="radio" name="way" value="car"> Приеду на машине</label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить ответ</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <p class="rsvp__big">Ждём вас в тепле</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Есть вопросы?</h2>
+      <p>Дружка Саша встречает такси на станции и раздаёт варежки.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Саши.">Позвонить Саше</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <figure class="foot__photo">
+        <img src="../assets/invite/photos/m11-4.webp" alt="Анна и Егор под аркой из заснеженных веток" loading="lazy" width="900" height="1343">
+        <figcaption>Ждём вас по первому снегу</figcaption>
+      </figure>
+      <div class="sec foot__body">
+        <div class="foot__links">
+          <a class="btn" href="../?maket=11#order">Хочу такое приглашение</a>
+          <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+        </div>
+        <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

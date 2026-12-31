@@ -6,7 +6,7 @@
   --ink: #48202a;
   --wine: #6f2b37;
   --rose: #a0596a;
-  --muted: #7a5a60;
+  --muted: #6b4c52;
   --accent: #8d3b4b;
   --line: rgba(111, 43, 55, 0.22);
   --field: transparent;
@@ -295,14 +295,15 @@ body { background: #eee4db; }
 .when__day { margin-top: calc(var(--u) * -2); margin-bottom: calc(var(--u) * 9); }
 .cal__month { font: 400 calc(var(--u) * 7.4) / 1 var(--font-display); color: var(--wine); margin-bottom: calc(var(--u) * 5); }
 .cal__day { font-size: 16px; }
-.cal__day.is-weekend { color: var(--rose); }
+.cal__wd { color: #60454b; }
+.cal__day.is-weekend { color: var(--accent); }
 /* число свадьбы выдавлено на сургуче: печать под ним, цифра сверху */
 .cal__day.is-wedding > span {
   z-index: 2;
   font-family: var(--font-display);
   font-size: 17px;
   color: #fff6ea;
-  text-shadow: 0 1px 1px rgba(92, 44, 20, 0.75), 0 0 6px rgba(92, 44, 20, 0.35);
+  text-shadow: 0 1px 2px rgba(70, 26, 8, 0.95), 0 0 6px rgba(70, 26, 8, 0.6);
 }
 .cal__seal {
   position: absolute;
@@ -428,7 +429,7 @@ body { background: #eee4db; }
 /* ---------- подвал ---------- */
 .foot { padding-bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom, 0px)); }
 .foot__sign { font: 400 calc(var(--u) * 14) / 1.14 var(--font-display); color: var(--wine); }
-.foot__names { margin-top: 8px; font-size: 19px; color: var(--rose); }
+.foot__names { margin-top: 8px; font-size: 19px; color: var(--accent); }
 
 /* миниатюра на главной: без бесконечных движений */
 .preview .shade,

@@ -5,151 +5,141 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0e0e0e">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Дарья и Роман. Приглашение на свадьбу (демо)</title>
-  <link rel="preload" href="../assets/invite/fonts/DitaSweet.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="../assets/invite/photos/m4-4.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=4" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
-    <div class="cover__stage">
-      <div class="slats" aria-hidden="true">
-        <span class="slat"><img src="../assets/invite/photos/m4-4.webp" alt=""></span>
-        <span class="slat"><img src="../assets/invite/photos/m4-4.webp" alt=""></span>
-        <span class="slat"><img src="../assets/invite/photos/m4-4.webp" alt=""></span>
-        <span class="slat"><img src="../assets/invite/photos/m4-4.webp" alt=""></span>
-        <span class="slat"><img src="../assets/invite/photos/m4-4.webp" alt=""></span>
-        <span class="slat"><img src="../assets/invite/photos/m4-4.webp" alt=""></span>
-      </div>
-      <div class="cover__text">
-        <p class="cover__names"><span>Дарья</span><span>Роман</span></p>
-        <p class="cover__date" data-fill="dot">22.05.2027</p>
-        <button class="btn cover__open" type="button">Открыть приглашение</button>
-      </div>
+    <img class="cover__photo" src="../assets/invite/photos/m4-4.webp" alt="Дарья в белом костюме приспустила тёмные очки" width="1080" height="1620">
+    <div class="cover__dark" aria-hidden="true"></div>
+    <div class="cover__text">
+      <p class="cover__names"><span>Дарья</span><span>и Роман</span></p>
+      <p class="cover__date" data-fill="dot">22.05.2027</p>
+      <button class="btn cover__open" type="button">Включить свет</button>
+      <p class="cover__hint">Поводите пальцем по темноте</p>
     </div>
   </div>
 
   <main class="invite">
-    <header class="frame">
-      <div class="frame__stick">
-        <h1 class="frame__names">
-          <span class="frame__name frame__name--top"><span>Дарья</span></span>
-          <span class="vh">и</span>
-          <span class="frame__name frame__name--bottom"><span>Роман</span></span>
-        </h1>
-        <figure class="frame__win">
-          <img src="../assets/invite/photos/m4-2.webp" alt="Дарья и Роман смеются на ветру" width="1080" height="1620">
-        </figure>
-        <p class="frame__cap">Мы женимся<small><span data-fill="dayMonth">22 мая</span> <span data-fill="yyyy">2027</span></small></p>
-      </div>
+    <header class="hero">
+      <img class="hero__photo" src="../assets/invite/photos/m4-4.webp" alt="Дарья в белом костюме приспустила тёмные очки" width="1080" height="1620">
+      <h1 class="hero__names"><span class="line"><span>Дарья</span></span><span class="line line--end"><span>и Роман</span></span></h1>
+      <p class="hero__cap">Мы женимся <span data-fill="long">22 мая 2027</span>, Москва</p>
     </header>
 
     <section class="sec greet" aria-labelledby="greet-title">
-      <h2 class="huge" id="greet-title"><span>Без пафоса.</span> <span>С вами.</span></h2>
-      <p>Мы решили расписаться и устроить один хороший вечер с теми, кого любим. Приходите: будет длинный стол, диско-шар и танцы до упора.</p>
+      <h2 class="huge" id="greet-title" data-reveal>Без пафоса.<br>С вами.</h2>
+      <p class="lead" data-reveal>Мы решили расписаться и устроить один хороший вечер с теми, кого любим. Приходите: будет длинный стол, диско-шар и танцы до упора.</p>
     </section>
 
-    <section class="film" aria-labelledby="film-title">
-      <div class="film__stick">
-        <h2 class="huge film__title" id="film-title"><span>Как мы дошли</span> <span>до этого</span></h2>
-        <ol class="film__track">
-          <li class="shot">
-            <figure><img src="../assets/invite/photos/m4-3.webp" alt="Дарья и Роман идут вдоль дороги" loading="lazy" width="1080" height="1620"></figure>
-            <p class="shot__year">2019</p>
-            <p>Стажировались в одном архитектурном бюро. Он рисовал планы, она их переделывала.</p>
+    <section class="stack" aria-labelledby="story-title">
+      <div class="stack__stage">
+        <h2 class="huge stack__title" id="story-title">Как мы дошли до этого</h2>
+        <ol class="stack__list">
+          <li class="print">
+            <img src="../assets/invite/photos/m4-3.webp" alt="Дарья и Роман идут вдоль дороги" loading="lazy" width="1080" height="1620">
+            <p><b>2019.</b> Стажировались в одном архитектурном бюро. Он рисовал планы, она их переделывала.</p>
           </li>
-          <li class="shot shot--low">
-            <figure><img src="../assets/invite/photos/m4-1.webp" alt="Роман идёт рядом с Дарьей" loading="lazy" width="1080" height="1620"></figure>
-            <p class="shot__year">2021</p>
-            <p>Первая общая квартира. Неделю спорили о цвете стен и остановились на белом.</p>
+          <li class="print">
+            <img src="../assets/invite/photos/m4-1.webp" alt="Роман идёт рядом с Дарьей" loading="lazy" width="1080" height="1620">
+            <p><b>2021.</b> Первая общая квартира. Неделю спорили о цвете стен и остановились на белом.</p>
           </li>
-          <li class="shot">
-            <figure><img src="../assets/invite/photos/m4-5.webp" alt="Дарья дурачится на прогулке" loading="lazy" width="1080" height="1620"></figure>
-            <p class="shot__year">2024</p>
-            <p>Купили старую «Волгу» и доехали на ней до Пскова. Обратно тоже.</p>
+          <li class="print">
+            <img src="../assets/invite/photos/m4-5.webp" alt="Дарья дурачится на прогулке" loading="lazy" width="1080" height="1620">
+            <p><b>2024.</b> Купили старую «Волгу» и доехали на ней до Пскова. Обратно тоже.</p>
           </li>
-          <li class="shot shot--low">
-            <figure><img src="../assets/invite/photos/m4-6.webp" alt="Дарья кружится с накидкой в руках" loading="lazy" width="1080" height="1620"></figure>
-            <p class="shot__year">2026</p>
-            <p>Предложение на крыше во время грозы. Кольцо удалось не уронить.</p>
+          <li class="print">
+            <img src="../assets/invite/photos/m4-6.webp" alt="Дарья кружится с накидкой в руках" loading="lazy" width="1080" height="1620">
+            <p><b>2026.</b> Предложение на крыше во время грозы. Кольцо удалось не уронить.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="sec when" aria-labelledby="when-title">
-      <h2 class="bigdate" id="when-title"><span data-fill="day">22</span><small data-fill="month">мая</small></h2>
-      <p class="when__day"><span data-fill="weekday">суббота</span>, сбор гостей в <span data-fill="time">17:00</span></p>
-      <div class="cal" data-calendar></div>
-    </section>
-
-    <section class="until" aria-labelledby="until-title">
-      <h2 class="until__title" id="until-title">Осталось</h2>
-      <div class="clock" data-countdown>
-        <div class="clock__days" data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
-        <div class="clock__rest">
-          <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
-          <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
-          <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+    <section class="disco" aria-labelledby="disco-title">
+      <div class="disco__stage">
+        <div class="disco__hang" aria-hidden="true">
+          <span class="disco__wire"></span>
+          <span class="disco__ball">
+            <img src="../assets/invite/art/m4-ball.webp" alt="" width="608" height="608">
+            <canvas></canvas>
+          </span>
         </div>
-      </div>
-    </section>
-
-    <section class="place" aria-labelledby="place-title">
-      <figure class="place__photo">
-        <img src="../assets/invite/art/m4-venue-bw.webp" alt="Шатёр с прозрачной крышей, накрытые столы и диско-шар" loading="lazy" width="1080" height="1350">
-      </figure>
-      <div class="sec place__body">
-        <h2 class="huge" id="place-title"><span>Белый</span> <span>квадрат</span></h2>
-        <p>Москва, Пятый Заречный проезд, 8. Шатёр во дворе за старой типографией, вход с арки.</p>
-        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет площадку в Яндекс Картах.">Открыть в Яндекс Картах</button>
+        <canvas class="disco__spots" aria-hidden="true"></canvas>
+        <h2 class="disco__title" id="disco-title"><span>Танцуем</span><span>до рассвета</span></h2>
+        <p class="disco__cap">Тот самый диско-шар.<br>Включаем в 20:30.</p>
+        <img class="disco__sprite" src="../assets/invite/art/m4-spots.webp" alt="" width="768" height="64">
       </div>
     </section>
 
     <section class="sec plan" aria-labelledby="plan-title">
-      <h2 class="huge" id="plan-title"><span>Расписание</span></h2>
+      <h2 class="huge" id="plan-title" data-reveal>Расписание</h2>
       <ol class="hours">
-        <li><time>17:00</time><div><h3>Сбор гостей</h3><p>Кофе, игристое, фотобудка.</p></div></li>
-        <li><time>17:30</time><div><h3>Церемония</h3><p>Коротко и по делу.</p></div></li>
-        <li><time>18:00</time><div><h3>Ужин</h3><p>Длинный стол под стеклянной крышей.</p></div></li>
-        <li><time>20:00</time><div><h3>Первый танец</h3><p>Обещали не наступать на ноги.</p></div></li>
-        <li><time>20:30</time><div><h3>Дискотека</h3><p>Диджей и тот самый диско-шар.</p></div></li>
-        <li><time>23:00</time><div><h3>Такси домой</h3><p>Заказываем всем, кто скажет.</p></div></li>
+        <li data-reveal><time>17:00</time><div><h3>Сбор гостей</h3><p>Кофе, игристое, фотобудка.</p></div></li>
+        <li data-reveal><time>17:30</time><div><h3>Церемония</h3><p>Коротко и по делу.</p></div></li>
+        <li data-reveal><time>18:00</time><div><h3>Ужин</h3><p>Длинный стол под стеклянной крышей.</p></div></li>
+        <li data-reveal><time>20:00</time><div><h3>Первый танец</h3><p>Обещали не наступать на ноги.</p></div></li>
+        <li data-reveal><time>20:30</time><div><h3>Дискотека</h3><p>Диджей и тот самый диско-шар.</p></div></li>
+        <li data-reveal><time>23:00</time><div><h3>Такси домой</h3><p>Заказываем всем, кто скажет.</p></div></li>
       </ol>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="bigdate" id="when-title"><span data-fill="day">22</span> <span data-fill="month">мая</span></h2>
+      <p class="when__day"><span data-fill="weekday">суббота</span>, сбор гостей в <span data-fill="time">17:00</span></p>
+      <div class="cal" data-calendar></div>
+      <div class="clock" data-countdown aria-label="До свадьбы">
+        <div class="clock__days" data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="place" aria-labelledby="place-title">
+      <figure class="place__photo" data-reveal>
+        <img src="../assets/invite/art/m4-venue-bw.webp" alt="Шатёр с прозрачной крышей, накрытые столы и диско-шар" loading="lazy" width="1080" height="1350">
+        <figcaption>Шатёр во дворе старой типографии</figcaption>
+      </figure>
+      <div class="sec place__body">
+        <h2 class="huge" id="place-title">Белый квадрат</h2>
+        <p class="lead">Москва, Пятый Заречный проезд, 8. Вход с арки.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет площадку в Яндекс Картах.">Открыть в Яндекс Картах</button>
+      </div>
     </section>
 
     <section class="dress" aria-labelledby="dress-title">
       <h2 class="vh" id="dress-title">Дресс-код</h2>
-      <div class="dress__half dress__half--black">
-        <p class="dress__label">Дресс-код</p>
-        <p class="dress__word">Чёрный</p>
-        <p class="dress__note">Всем гостям</p>
-      </div>
-      <div class="dress__half dress__half--white">
-        <p class="dress__word">Белый</p>
-        <p class="dress__note">Только невесте</p>
-      </div>
+      <figure class="dress__half dress__half--black">
+        <img src="../assets/invite/photos/m4-1.webp" alt="Роман в чёрном пиджаке и водолазке" loading="lazy" width="1080" height="1620">
+        <figcaption><b>Чёрный</b><span>Всем гостям</span></figcaption>
+      </figure>
+      <figure class="dress__half dress__half--white">
+        <img src="../assets/invite/photos/m4-2.webp" alt="Дарья в белом пиджаке" loading="lazy" width="1080" height="1620">
+        <figcaption><b>Белый</b><span>Только невесте</span></figcaption>
+      </figure>
     </section>
 
     <section class="sec wishes" aria-labelledby="wishes-title">
-      <h2 class="huge" id="wishes-title"><span>Пожелания</span></h2>
+      <h2 class="huge" id="wishes-title" data-reveal>Пожелания</h2>
       <ul class="notes">
-        <li>Вместо цветов принесите пластинку. Соберём домашнюю коллекцию.</li>
-        <li>Лучший подарок: конверт.</li>
-        <li>Снимайте всё и присылайте в общий альбом.</li>
+        <li data-reveal>Вместо цветов принесите пластинку. Соберём домашнюю коллекцию.</li>
+        <li data-reveal>Лучший подарок: конверт.</li>
+        <li data-reveal>Снимайте всё и присылайте в общий альбом.</li>
       </ul>
     </section>
 
     <section class="sec form-sec" aria-labelledby="rsvp-title">
-      <h2 class="huge" id="rsvp-title"><span>Вы придёте?</span></h2>
+      <h2 class="huge" id="rsvp-title">Вы придёте?</h2>
       <p class="form-sec__lead">Ответьте до <span data-fill="deadline">22 апреля</span>.</p>
       <form class="rsvp" data-rsvp novalidate>
         <div class="field">
@@ -172,7 +162,7 @@
           </div>
         </fieldset>
         <p class="rsvp__error" role="alert"></p>
-        <button class="btn" type="submit">Отправить</button>
+        <button class="btn" type="submit">Отправить ответ</button>
       </form>
       <div class="rsvp__done" tabindex="-1" hidden>
         <p class="rsvp__big">Принято.</p>
@@ -181,8 +171,8 @@
     </section>
 
     <section class="sec contacts" aria-labelledby="contacts-title">
-      <h2 class="huge" id="contacts-title"><span>Связь</span></h2>
-      <p>Координатор Аня отвечает за дорогу, тайминг и такси.</p>
+      <h2 class="huge" id="contacts-title">Связь</h2>
+      <p class="lead">Координатор Аня отвечает за дорогу, тайминг и такси.</p>
       <div class="contacts__row">
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон координатора.">Позвонить</button>
         <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
@@ -191,11 +181,10 @@
 
     <footer class="foot">
       <figure class="foot__photo">
-        <img src="../assets/invite/photos/m4-3.webp" alt="" loading="lazy" width="1080" height="1620">
-        <figcaption class="foot__sign">До встречи.</figcaption>
+        <img src="../assets/invite/photos/m4-3.webp" alt="Дарья и Роман уходят вдоль дороги" loading="lazy" width="1080" height="1620">
+        <figcaption class="foot__sign">До встречи на танцполе.</figcaption>
       </figure>
       <div class="sec foot__body">
-        <p class="foot__names">Дарья и Роман</p>
         <div class="foot__links">
           <a class="btn" href="../?maket=4#order">Хочу такое приглашение</a>
           <a href="../?to=variants#variants">Посмотреть другие макеты</a>

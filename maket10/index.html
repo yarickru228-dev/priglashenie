@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru" data-date="+180" data-time="17:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#6b4a2c">
+  <title>Марина и Тимур. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/photos/m10-cover.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=2" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <img class="cover__photo" src="../assets/invite/photos/m10-cover.webp" alt="Бутылка с письмом в прибое" width="1080" height="1620">
+    <div class="cover__text">
+      <p class="cover__hint">Вам пришло письмо по морю</p>
+      <p class="cover__names">Марина <i>и</i> Тимур</p>
+      <button class="btn cover__open" type="button">Открыть бутылку</button>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"><img src="../assets/invite/art/m10-wave.webp" alt="" width="1530" height="1390"></div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="hero__photo" src="../assets/invite/photos/m10-hero.webp" alt="Тимур кружит Марину в свадебном платье на берегу" width="1080" height="1619">
+      <div class="hero__head">
+        <h1 class="hero__names"><span>Марина</span><i>и</i><span>Тимур</span></h1>
+        <p class="hero__sub">женятся у моря <span data-fill="long"></span></p>
+      </div>
+    </header>
+
+    <section class="letter" aria-labelledby="letter-title">
+      <div class="letter__stage">
+        <div class="scroll">
+          <div class="scroll__paper">
+            <h2 id="letter-title">Дорогие наши!</h2>
+            <p>Мы женимся у моря и очень ждём вас. Будет закат, тёплый песок под ногами и танцы под шум прибоя.</p>
+            <p>Каблуки оставьте в чемодане: у нас всё на песке.</p>
+            <p class="scroll__sign">Марина и Тимур</p>
+          </div>
+          <i class="scroll__rod scroll__rod--top" aria-hidden="true"></i>
+          <i class="scroll__rod scroll__rod--roll" aria-hidden="true"></i>
+        </div>
+        <p class="letter__hint" aria-hidden="true">Листайте, письмо развернётся</p>
+      </div>
+    </section>
+
+    <section class="shore" aria-labelledby="shore-title">
+      <h2 class="title" id="shore-title">Наши берега</h2>
+      <figure class="shot" data-reveal>
+        <img src="../assets/invite/photos/m10-1.webp" alt="Марина с букетом и Тимур на пляже вечером" loading="lazy" width="900" height="1349">
+        <figcaption><b>Первый отпуск вдвоём.</b> Вода была +17, Тимур всё равно полез.</figcaption>
+      </figure>
+      <figure class="shot shot--right" data-reveal>
+        <img src="../assets/invite/photos/m10-2.webp" alt="Марина и Тимур смотрят друг на друга у воды" loading="lazy" width="900" height="1349">
+        <figcaption><b>Тот самый вечер.</b> Тимур задал вопрос, Марина ответила раньше, чем он договорил.</figcaption>
+      </figure>
+      <figure class="shot" data-reveal>
+        <img src="../assets/invite/photos/m10-3.webp" alt="Марина в свадебном платье танцует с Тимуром у моря" loading="lazy" width="900" height="1349">
+        <figcaption><b>Репетиция танца.</b> Платье проверено ветром.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec tide" aria-labelledby="tide-title">
+      <h2 class="title" id="tide-title">Расписание приливов</h2>
+      <div class="tide__body">
+        <svg class="tide__line" aria-hidden="true" width="36"><path class="tide__track"/><path class="tide__water" pathLength="1"/></svg>
+        <ol class="tide__list">
+          <li><time>17:00</time><h3>Встреча на берегу</h3><p>Лимонад, игристое и пледы.</p></li>
+          <li><time>18:00</time><h3>Церемония</h3><p>Лицом к закату. Обувь можно снять.</p></li>
+          <li><time>19:00</time><h3>Ужин в шатре</h3><p>Рыба на гриле и тосты по очереди.</p></li>
+          <li><time>21:00</time><h3>Танцы на песке</h3><p>Пока не придёт прилив.</p></li>
+          <li><time>22:30</time><h3>Торт и фонарики</h3><p>Торт с солёной карамелью.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="vh" id="when-title">Дата свадьбы</h2>
+      <p class="when__date"><span data-fill="day"></span> <i data-fill="month"></i></p>
+      <p class="when__day"><span data-fill="weekday"></span>, встречаемся в <span data-fill="time"></span></p>
+      <div class="cal" data-calendar></div>
+      <p class="when__lead">До встречи на берегу</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="place" aria-labelledby="place-title">
+      <img class="place__photo" src="../assets/invite/photos/m10-venue.webp" alt="Низкий стол со свечами и подушками прямо на пляже" loading="lazy" width="1000" height="667">
+      <div class="sec place__text">
+        <h2 class="title" id="place-title">Кафе «Прибой»</h2>
+        <p>Анапа, Песчаная коса, 3. От остановки «Пляж» пять минут по деревянному настилу.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет место в Яндекс Картах.">Открыть в Яндекс Картах</button>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Цвета берега</h2>
+      <p class="dress__text">Приходите в светлом льне и в цветах моря.</p>
+      <ul class="pebbles">
+        <li data-reveal><i class="pebble pebble--sand"></i>песок</li>
+        <li data-reveal><i class="pebble pebble--sea"></i>волна</li>
+        <li data-reveal><i class="pebble pebble--dusk"></i>закат</li>
+        <li data-reveal><i class="pebble pebble--linen"></i>лён</li>
+      </ul>
+    </section>
+
+    <section class="sec wishes" aria-labelledby="wishes-title">
+      <h2 class="title" id="wishes-title">Просьбы с берега</h2>
+      <ul>
+        <li data-reveal>Напишите нам пожелание на открытке, а мы сложим все в ту самую бутылку.</li>
+        <li data-reveal>Подарок удобнее в конверте: не придётся везти обратно в чемодане.</li>
+        <li data-reveal>Возьмите что-нибудь тёплое, вечером у моря свежо.</li>
+      </ul>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Ответное письмо</h2>
+      <p class="reply__lead">Ответьте до <span data-fill="deadline"></span>.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Приедете?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"> Обязательно</label>
+            <label class="choice"><input type="radio" name="going" value="plus"> Приеду с парой</label>
+            <label class="choice"><input type="radio" name="going" value="no"> Не смогу</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Как добираться</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="way" value="bus" checked> Нужен трансфер из города</label>
+            <label class="choice"><input type="radio" name="way" value="own"> Доберусь сам</label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить письмо</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <p class="rsvp__big">Письмо ушло в море</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Остались вопросы?</h2>
+      <p>Свидетельница Оля отвечает за трансфер, пледы и ваше настроение.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Оли.">Позвонить Оле</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <figure class="foot__photo">
+        <img src="../assets/invite/photos/m10-4.webp" alt="Марина и Тимур уходят вдоль берега, держась за руки" loading="lazy" width="900" height="1349">
+        <figcaption>До встречи на берегу</figcaption>
+      </figure>
+      <div class="sec foot__body">
+        <div class="foot__links">
+          <a class="btn" href="../?maket=10#order">Хочу такое приглашение</a>
+          <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+        </div>
+        <p class="foot__note">Демонстрационное приглашение: имена, дата, адрес и фотографии вымышленные.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

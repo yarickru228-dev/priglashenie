@@ -362,8 +362,8 @@ html, body { background: #100c09; }
   flex-direction: column;
   justify-content: flex-end;
   padding: calc(var(--u) * 4);
-  background: #c39a66 url(../assets/invite/art/kraft.webp) center / 300px;
-  color: #2a1a0b;
+  background: linear-gradient(rgba(236, 209, 168, 0) 52%, rgba(236, 209, 168, 0.55)), #c39a66 url(../assets/invite/art/kraft.webp) center / 300px;
+  color: #1f1206;
   text-align: left;
   font: 400 calc(var(--u) * 6.4) / 1.15 var(--font-display);
   box-shadow: 6px 10px 26px rgba(0, 0, 0, 0.55);

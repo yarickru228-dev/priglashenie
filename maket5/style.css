@@ -185,7 +185,7 @@ body { background: #cdc3a9; }
 .cal__wd { font: 400 15px / 1.4 var(--font-hand); text-transform: none; letter-spacing: 0; color: var(--muted); }
 .cal__day { font-size: 17px; }
 .cal__day.is-weekend { color: #8d4f33; }
-.cal__day.is-wedding { color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(12, 16, 52, 0.95); }
+.cal__day.is-wedding { color: #fff; font-weight: 700; text-shadow: 0 0 2px #0c1034, 0 0 4px #0c1034, 0 0 8px rgba(12, 16, 52, 0.9); }
 .cal__flower { position: absolute; left: 50%; top: 50%; width: 148%; max-width: none; margin: -72% 0 0 -74%; }
 .when__day { margin-top: calc(var(--u) * 7); font: 400 calc(var(--u) * 5.6) / 1.3 var(--font-hand); }
 
@@ -275,3 +275,4 @@ body { background: #cdc3a9; }
 .foot__names { font: italic 400 calc(var(--u) * 7) / 1.3 var(--font-display); }
 .foot__grass { position: absolute; left: -22%; bottom: -4%; width: 78%; max-width: none; transform-origin: 50% 100%; }
 .foot__body { padding-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 10 + env(safe-area-inset-bottom, 0px)); }
+.foot__body .foot__note { color: #4f4733; font-size: 14px; }

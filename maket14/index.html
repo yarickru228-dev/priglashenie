@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru" data-date="+195" data-time="13:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#140f26">
+  <title>Василиса и Иван. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/art/m14-feather.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m14-header.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=1" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <div class="cover__night" aria-hidden="true"></div>
+    <div class="cover__glow" aria-hidden="true"></div>
+    <canvas class="cover__sparks" aria-hidden="true"></canvas>
+    <div class="cover__light" aria-hidden="true"></div>
+    <img class="cover__feather" src="../assets/invite/art/m14-feather.webp" alt="Золотое перо Жар-птицы" width="860" height="860">
+    <p class="cover__kicker">В некотором царстве, в некотором государстве</p>
+    <div class="cover__foot">
+      <p class="cover__names">Василиса и Иван</p>
+      <button class="btn cover__open" type="button">Поднять перо</button>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <img class="hero__head" src="../assets/invite/art/m14-header.webp" alt="Заставка Билибина: серый волк идёт под луной к городу, по краям две жар-птицы" width="960" height="272">
+      <p class="hero__kicker">Сказка о том, как</p>
+      <h1 class="hero__names"><span class="hero__n">Василиса</span> <span class="hero__and">и</span> <span class="hero__n">Иван</span></h1>
+      <p class="hero__tail">поженились</p>
+      <div class="hero__featherbox" aria-hidden="true">
+        <img class="hero__feather" src="../assets/invite/art/m14-feather.webp" alt="" width="860" height="860">
+      </div>
+      <p class="hero__date"><span data-fill="long"></span></p>
+    </header>
+
+    <section class="sec story" aria-labelledby="story-title">
+      <h2 class="title" id="story-title">Жили-были</h2>
+      <p data-reveal>Василиса и Иван три года жили в соседних подъездах и не здоровались.</p>
+      <p data-reveal>Однажды у Ивана убежал кот. Нашёлся он у Василисы на подоконнике, накормленный и очень довольный.</p>
+      <p data-reveal>Кот с тех пор ходит к ней каждый вечер, а Иван ходит за котом. <span data-fill="dayMonth"></span> они поженятся, и вы приходите.</p>
+    </section>
+
+    <section class="tale" aria-labelledby="tale-title">
+      <div class="tale__stage">
+        <h2 class="title" id="tale-title">День по главам</h2>
+        <div class="book" aria-hidden="true">
+          <div class="book__view">
+            <div class="book__page" data-plate="firebird"><img src="../assets/invite/art/m14-firebird.webp" alt="" width="1150" height="1456" loading="lazy"></div>
+            <div class="book__page" data-plate="bride"><img src="../assets/invite/art/m14-bride.webp" alt="" width="1150" height="1473" loading="lazy"></div>
+            <div class="book__page" data-plate="wolf"><img src="../assets/invite/art/m14-wolf.webp" alt="" width="1097" height="720" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="tale__info" aria-hidden="true">
+          <p class="tale__chapter"></p>
+          <p class="tale__name"></p>
+          <p class="tale__text"></p>
+        </div>
+      </div>
+      <ol class="tale__list">
+        <li data-plate="firebird" data-at="0.5 0.42 1" data-chapter="Глава первая">
+          <time>13:00</time><h3>Встреча у крыльца</h3>
+          <p>Квас, пряники и фотограф. У нас он за Жар-птицу: прилетает раньше всех.</p>
+        </li>
+        <li data-plate="bride" data-at="0.56 0.56 1.45" data-chapter="Глава вторая">
+          <time>14:00</time><h3>Обряд под берёзами</h3>
+          <p>Выездная регистрация в роще за домом. Кольца вынесут на вышитом полотенце.</p>
+        </li>
+        <li data-plate="bride" data-at="0.34 0.26 1.7" data-chapter="Глава третья">
+          <time>16:00</time><h3>Пир на весь мир</h3>
+          <p>Щи, пироги, медовуха и тосты. «Горько» можно кричать с первой ложки.</p>
+        </li>
+        <li data-plate="wolf" data-at="0.45 0.5 1" data-chapter="Глава четвёртая">
+          <time>23:00</time><h3>Серый Волк развезёт</h3>
+          <p>Вместо волка два автобуса: от ворот в Москву в 23:00 и в 00:30.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sec roads" aria-labelledby="roads-title">
+      <h2 class="title" id="roads-title">Три дороги к терему</h2>
+      <p class="roads__lead">Усадьба «Лукоморье», 70 км от Москвы по Ярославскому шоссе.</p>
+      <figure class="roads__stone" data-reveal>
+        <img src="../assets/invite/art/m14-crossroads.webp" alt="Иван-царевич на белом коне читает надпись на камне у развилки" width="897" height="1129" loading="lazy">
+        <figcaption>Иван у камня на распутье. Рисунок Ивана Билибина, 1899</figcaption>
+      </figure>
+      <ol class="ways">
+        <li data-reveal><h3>Прямо поедешь</h3><p>На своей машине: в навигаторе «Лукоморье», у ворот парковка.</p></li>
+        <li data-reveal><h3>Направо поедешь</h3><p>Электричкой с Ярославского вокзала. Заберём со станции в 12:15 и 12:45.</p></li>
+        <li data-reveal><h3>Налево поедешь</h3><p>На такси: деревня Дубки, Лесная улица, 3. Шлагбаум откроют по фамилии.</p></li>
+      </ol>
+      <button class="btn btn--line roads__map" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет карту с усадьбой.">Открыть карту</button>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="title" id="when-title">Когда пир</h2>
+      <p class="when__date"><span data-fill="dot"></span></p>
+      <p class="when__day"><span data-fill="weekday"></span>, начало в <span data-fill="time"></span></p>
+      <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/m14-feather.webp" alt=""></template></div>
+      <p class="when__lead">До пира осталось</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Кафтаны не обязательны</h2>
+      <p>Наденьте что-нибудь в этих цветах, они взяты прямо с рисунков сказки. Обувь берите устойчивую: пир начинается на траве.</p>
+      <ul class="swatches">
+        <li data-reveal><img src="../assets/invite/art/m14-sw-red.webp" alt="" width="240" height="240" loading="lazy">киноварь</li>
+        <li data-reveal><img src="../assets/invite/art/m14-sw-blue.webp" alt="" width="240" height="240" loading="lazy">кольчуга</li>
+        <li data-reveal><img src="../assets/invite/art/m14-sw-gold.webp" alt="" width="240" height="240" loading="lazy">золото</li>
+        <li data-reveal><img src="../assets/invite/art/m14-sw-green.webp" alt="" width="240" height="240" loading="lazy">мох</li>
+      </ul>
+    </section>
+
+    <section class="sec gifts" aria-labelledby="gifts-title">
+      <h2 class="title" id="gifts-title">Вместо букетов</h2>
+      <p data-reveal>Принесите детскую книжку сказок и подпишите её. Соберём из них домашнюю библиотеку. Конверты тоже примем: терем сам себя не отремонтирует.</p>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Куда путь держите?</h2>
+      <p class="reply__lead">Ответьте до <span data-fill="deadline"></span>, чтобы мы накрыли столы.</p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Выберите дорогу</legend>
+          <div class="choices stones">
+            <label class="choice stone"><input type="radio" name="going" value="yes"><span><b>Прямо</b> приду</span></label>
+            <label class="choice stone"><input type="radio" name="going" value="plus"><span><b>Направо</b> приду вдвоём</span></label>
+            <label class="choice stone"><input type="radio" name="going" value="no"><span><b>Налево</b> не смогу, обнимаю издалека</span></label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить гонца</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <img src="../assets/invite/art/m14-feather.webp" alt="" width="860" height="860">
+        <p class="rsvp__big">Гонец ускакал</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Вопросы свахе</h2>
+      <p>Марина, сестра невесты, подскажет про дорогу, ночлег и подарки.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон свахи.">Позвонить Марине</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot sec">
+      <p class="foot__big">Тут и сказке конец,<br>а кто пришёл, молодец</p>
+      <div class="foot__links">
+        <a class="btn" href="../?maket=14#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, дата и адрес вымышленные. Рисунки Ивана Билибина к сказке об Иване-царевиче, Жар-птице и сером волке, 1899.</p>
+    </footer>
+  </main>
+</body>
+</html>

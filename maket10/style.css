@@ -1,0 +1,139 @@
+/* Макет 10 «Море»: письмо в бутылке, волна вместо занавеса, свиток и расписание приливов. */
+:root {
+  --ink: #153a44;
+  --paper: #f5efe2;
+  --muted: #4f666e;
+  --sea: #15535f;
+  --accent: #a75230;
+  --line: rgba(21, 58, 68, 0.18);
+  --field: #fffaf0;
+  --btn-bg: #15535f;
+  --btn-ink: #fdf8ee;
+  --font-display: "Kurale", Georgia, serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+}
+.title { font: 400 calc(var(--u) * 9.6) / 1.1 var(--font-display); color: var(--sea); text-align: center; text-wrap: balance; margin-bottom: calc(var(--u) * 8); }
+
+/* ---------- обложка: бутылка в прибое ---------- */
+.cover { background: #6b4a2c; color: #fff8ec; }
+.cover__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 40%; animation: breathe 14s ease-in-out infinite alternate; }
+@keyframes breathe { to { transform: scale(1.09); } }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(30, 16, 4, 0.45), rgba(30, 16, 4, 0) 30%, rgba(30, 16, 4, 0) 55%, rgba(30, 16, 4, 0.78)); }
+.cover__text { position: absolute; z-index: 1; inset: calc(env(safe-area-inset-top, 0px) + calc(var(--svh) * 6)) 24px calc(env(safe-area-inset-bottom, 0px) + calc(var(--svh) * 6)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cover__hint { margin: 0; font-size: 15px; }
+.cover__names { margin: auto 0 calc(var(--u) * 6); font: 400 calc(var(--u) * 13) / 1.05 var(--font-display); text-shadow: 0 2px 18px rgba(30, 14, 0, 0.6); }
+.cover__names i { display: block; font-style: normal; font-size: 0.55em; color: #ffd9a8; }
+.cover .btn { --btn-bg: #fdf8ee; --btn-ink: #15535f; min-width: 230px; }
+
+/* волна накрывает экран и уходит */
+.wave { position: fixed; inset: 0; z-index: 41; pointer-events: none; visibility: hidden; will-change: transform; }
+.wave img { position: absolute; left: 0; top: -12%; width: 100%; height: 128%; max-width: none; object-fit: cover; object-position: 50% 0; }
+html.preview .wave, html.skip-cover .wave, html:not(.js) .wave { display: none; }
+
+/* ---------- первый экран ---------- */
+.hero { position: relative; height: calc(var(--svh) * 100); min-height: 540px; overflow: hidden; background: #e8d6bd; }
+.hero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 56% 50%; }
+.hero__head { position: absolute; z-index: 1; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--svh) * 8); text-align: center; color: var(--ink); }
+.hero__names { font: 400 calc(var(--u) * 14) / 1 var(--font-display); }
+.hero__names span { display: inline-block; }
+.hero__names i { display: inline-block; margin: 0 0.18em; font-style: normal; font-size: 0.6em; color: #874227; }
+.hero__sub { margin-top: calc(var(--u) * 3); font-size: calc(var(--u) * 4.4); }
+
+/* ---------- письмо-свиток на песке ---------- */
+.letter { position: relative; height: calc(var(--svh) * 240); background: #c29a6c url(../assets/invite/art/m10-sand.webp) center / 300px; }
+.letter__stage { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(var(--svh) * 100); overflow: hidden; }
+.scroll { position: relative; width: min(82%, 380px); filter: drop-shadow(0 22px 20px rgba(60, 34, 8, 0.4)); }
+.scroll__paper { padding: calc(var(--u) * 14) calc(var(--u) * 8) calc(var(--u) * 12); background: #f8f0dc url(../assets/invite/art/paper-cream.webp) center / 420px; text-align: center; }
+.scroll__paper h2 { font: 400 calc(var(--u) * 8) / 1.2 var(--font-display); color: var(--sea); margin-bottom: calc(var(--u) * 5); }
+.scroll__paper p { font-size: max(15px, calc(var(--u) * 4.2)); line-height: 1.65; }
+.scroll__paper p + p { margin-top: 0.8em; }
+.scroll__paper .scroll__sign { margin-top: 1.4em; font: 400 calc(var(--u) * 6) / 1.2 var(--font-display); color: var(--accent); }
+.scroll__rod { position: absolute; left: -12px; right: -12px; height: 28px; border-radius: 14px / 14px; background: linear-gradient(#e6d5ae 0%, #fdf6e2 26%, #dcc494 68%, #a88b5c 100%); box-shadow: 0 8px 12px -6px rgba(70, 44, 10, 0.55); }
+.scroll__rod::before,
+.scroll__rod::after { content: ""; position: absolute; top: 3px; width: 10px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #8a6c42 0 2px, #c9ad7a 3px 5px, #9d7f52 6px 7px, #b89c6c 8px); }
+.scroll__rod::before { left: 2px; }
+.scroll__rod::after { right: 2px; }
+.scroll__rod--top { top: -14px; }
+.scroll__rod--roll { top: -14px; will-change: transform; }
+.letter__hint { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); margin: 0; padding: 8px 16px; border-radius: 999px; background: rgba(48, 28, 8, 0.55); color: #fff6e4; font-size: 14px; transition: opacity 0.5s; }
+.letter__hint.is-off { opacity: 0; }
+.letter.is-static, html.preview .letter { height: auto; }
+.letter.is-static .letter__stage, html.preview .letter__stage { position: relative; height: auto; padding: calc(var(--u) * 20) 0; }
+.letter.is-static .letter__hint, html.preview .letter__hint { display: none; }
+
+/* ---------- берега ---------- */
+.shore { padding: calc(var(--u) * 17) 0 calc(var(--u) * 10); background: var(--paper); }
+.shore .shot { margin: 0 0 calc(var(--u) * 12); width: 86%; }
+.shore .shot--right { margin-left: auto; }
+.shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 58%; }
+.shot img { border-radius: 0 160px 0 0; }
+.shot--right img { border-radius: 160px 0 0 0; }
+.shot figcaption { padding: 12px calc(var(--u) * 6) 0; font-size: max(14px, calc(var(--u) * 3.8)); line-height: 1.5; color: var(--muted); }
+.shot figcaption b { display: block; font: 400 calc(var(--u) * 5.4) / 1.3 var(--font-display); color: var(--ink); }
+
+/* ---------- расписание приливов ---------- */
+.tide { background: #dcebe8; }
+.tide__body { position: relative; }
+.tide__line { position: absolute; left: 0; top: 6px; width: 36px; height: calc(100% - 12px); overflow: visible; fill: none; stroke-linecap: round; }
+.tide__track { stroke: rgba(21, 83, 95, 0.18); stroke-width: 2; }
+.tide__water { stroke: var(--sea); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tide__list li { position: relative; padding: 0 0 calc(var(--u) * 11) 56px; }
+.tide__list li:last-child { padding-bottom: 0; }
+.tide__list li::before { content: ""; position: absolute; left: 11px; top: 9px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sea); background: #dcebe8; transition: background-color 0.35s, transform 0.45s var(--ease-out); }
+.tide__list li.is-on::before { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.tide time { display: block; font: 400 calc(var(--u) * 7.4) / 1.2 var(--font-display); color: var(--accent); }
+.tide h3 { font: 500 calc(var(--u) * 4.6) / 1.4 var(--font-body); }
+.tide p { color: var(--muted); }
+
+/* ---------- дата ---------- */
+.when { text-align: center; background: var(--paper); }
+.when__date { font: 400 calc(var(--u) * 26) / 0.95 var(--font-display); color: var(--sea); }
+.when__date i { display: block; font-style: normal; font-size: 0.38em; }
+.when__day { margin-top: calc(var(--u) * 3); color: var(--muted); }
+.when .cal { margin-top: calc(var(--u) * 10); }
+.cal__month { font: 400 calc(var(--u) * 5.4) / 1.2 var(--font-display); margin-bottom: calc(var(--u) * 4); color: var(--sea); }
+.cal__day.is-wedding > span { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--accent); color: #fff; }
+.when__lead { margin-top: calc(var(--u) * 12); font: 400 calc(var(--u) * 6) / 1.3 var(--font-display); color: var(--sea); }
+.when__count { margin-top: calc(var(--u) * 5); }
+.when__count [data-num] { font: 400 calc(var(--u) * 10) / 1.1 var(--font-display); }
+.when__count [data-label] { color: var(--muted); }
+
+/* ---------- место ---------- */
+.place { background: var(--sea); color: #eef7f5; text-align: center; }
+.place__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.place .title { color: #fdf8ee; margin-bottom: calc(var(--u) * 4); }
+.place__text p { max-width: 30ch; margin: 0 auto calc(var(--u) * 7); }
+
+/* ---------- цвета берега ---------- */
+.dress { text-align: center; background: var(--paper); }
+.dress__text { margin: calc(var(--u) * -4) 0 calc(var(--u) * 9); }
+.pebbles { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 3); font-size: 14px; }
+.pebble { display: block; aspect-ratio: 1 / 0.92; margin-bottom: 10px; border-radius: 52% 48% 55% 45% / 58% 52% 48% 42%; box-shadow: inset -6px -10px 16px rgba(0, 0, 0, 0.18), inset 5px 7px 12px rgba(255, 255, 255, 0.35), 0 10px 14px -8px rgba(40, 30, 10, 0.55); }
+.pebbles li:nth-child(even) .pebble { border-radius: 46% 54% 44% 56% / 50% 58% 42% 50%; }
+.pebble--sand { background: url(../assets/invite/art/m10-sand.webp) center / 260px; }
+.pebble--sea { background: url(../assets/invite/art/m10-wave.webp) 40% 88% / 420px; }
+.pebble--dusk { background: url(../assets/invite/art/m10-dusk.webp) center / cover; }
+.pebble--linen { background: url(../assets/invite/art/linen.webp) center / 220px; }
+
+/* ---------- просьбы, анкета, контакты ---------- */
+.wishes { background: #e9dcc4 url(../assets/invite/art/m10-sand.webp) center / 300px; background-blend-mode: soft-light; }
+.wishes li { padding: calc(var(--u) * 5) calc(var(--u) * 5); border-radius: 22px; background: rgba(253, 248, 238, 0.9); font-size: max(15px, calc(var(--u) * 4.3)); line-height: 1.55; }
+.wishes li + li { margin-top: calc(var(--u) * 4); }
+.reply { background: var(--paper); }
+.reply__lead { margin: calc(var(--u) * -5) 0 calc(var(--u) * 9); text-align: center; color: var(--muted); }
+.reply .rsvp__done { text-align: center; }
+.rsvp__big { font: 400 calc(var(--u) * 9) / 1.2 var(--font-display); color: var(--sea); margin-bottom: 10px; }
+.reply .btn { width: 100%; }
+.contacts { text-align: center; background: #dcebe8; }
+.contacts p { max-width: 28ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 7); }
+.contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* ---------- финал ---------- */
+.foot { background: var(--sea); color: #eef7f5; }
+.foot__photo { position: relative; }
+.foot__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
+.foot__photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--u) * 24) calc(var(--u) * 6) calc(var(--u) * 6); background: linear-gradient(rgba(21, 83, 95, 0), var(--sea)); font: 400 calc(var(--u) * 9) / 1.15 var(--font-display); }
+.foot__body { padding-top: 0; }
+.foot__body .foot__links { margin-top: calc(var(--u) * 4); }
+.foot .btn { --btn-bg: #fdf8ee; --btn-ink: #15535f; }
+.foot__note { color: #b9d3d1; }

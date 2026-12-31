@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru" data-date="+250" data-time="16:00">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#071a14">
+  <title>Виктория и Лев. Приглашение на свадьбу (демо)</title>
+  <link rel="preload" href="../assets/invite/art/m16-velvet.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m16-body.webp" as="image">
+  <link rel="preload" href="../assets/invite/art/m16-lid.webp" as="image">
+  <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/invite/lib/gsap.min.js" defer></script>
+  <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/invite/scroller.js" defer></script>
+  <script src="scene.js?v=1" type="module"></script>
+</head>
+<body>
+  <div class="cover" role="dialog" aria-label="Обложка приглашения">
+    <div class="cover__top">
+      <p class="cover__kicker">Приглашение на свадьбу</p>
+      <p class="cover__names">Виктория <span>и</span> Лев</p>
+    </div>
+    <div class="watch cover__watch is-closed" aria-hidden="true">
+      <img class="watch__body" src="../assets/invite/art/m16-body.webp" alt="" width="820" height="973">
+      <span class="watch__glint"></span>
+      <img class="watch__hand watch__hand--hour" src="../assets/invite/art/m16-hand-hour.webp" alt="" width="336" height="212">
+      <img class="watch__hand watch__hand--min" src="../assets/invite/art/m16-hand-min.webp" alt="" width="454" height="106">
+      <img class="watch__hand watch__hand--sec" src="../assets/invite/art/m16-hand-sec.webp" alt="" width="583" height="20">
+      <img class="watch__hub" src="../assets/invite/art/m16-hub.webp" alt="" width="96" height="96">
+      <img class="watch__open" src="../assets/invite/art/m16-lid-open.webp" alt="" width="820" height="185">
+      <img class="watch__lid" src="../assets/invite/art/m16-lid.webp" alt="" width="720" height="720">
+      <img class="watch__bow" src="../assets/invite/art/m16-bow.webp" alt="" width="820" height="311">
+    </div>
+    <div class="cover__foot">
+      <button class="btn cover__open" type="button">Открыть часы</button>
+      <p class="cover__hint">Стрелки покажут, к какому часу вас ждать</p>
+    </div>
+  </div>
+
+  <main class="invite">
+    <header class="hero">
+      <div class="hero__top">
+        <p class="hero__kicker">Мы женимся</p>
+        <h1 class="hero__names"><span>Виктория</span> <span class="hero__and">и</span> <span>Лев</span></h1>
+      </div>
+      <div class="watch hero__watch" role="img" aria-label="Открытые карманные часы показывают четыре часа">
+        <img class="watch__body" src="../assets/invite/art/m16-body.webp" alt="" width="820" height="973">
+        <span class="watch__glint"></span>
+        <img class="watch__hand watch__hand--hour" src="../assets/invite/art/m16-hand-hour.webp" alt="" width="336" height="212">
+        <img class="watch__hand watch__hand--min" src="../assets/invite/art/m16-hand-min.webp" alt="" width="454" height="106">
+        <img class="watch__hand watch__hand--sec" src="../assets/invite/art/m16-hand-sec.webp" alt="" width="583" height="20">
+        <img class="watch__hub" src="../assets/invite/art/m16-hub.webp" alt="" width="96" height="96">
+        <img class="watch__open" src="../assets/invite/art/m16-lid-open.webp" alt="" width="820" height="185">
+      </div>
+      <div class="hero__bottom">
+        <p class="hero__date"><span data-fill="long"></span></p>
+        <p class="hero__sub">Ждём вас к четырём часам дня</p>
+      </div>
+    </header>
+
+    <section class="sec letter" aria-labelledby="letter-title">
+      <h2 class="title" id="letter-title">Дорогие друзья!</h2>
+      <p data-reveal>Мы женимся и зовём вас провести с нами весь вечер, с четырёх до полуночи.</p>
+      <p data-reveal>Ниже он расписан по часам. Листайте, и стрелки пойдут вместе с вами.</p>
+    </section>
+
+    <section class="day" aria-labelledby="day-title">
+      <div class="day__stage">
+        <div class="day__light day__light--noon" aria-hidden="true"></div>
+        <div class="day__light day__light--dusk" aria-hidden="true"></div>
+        <div class="day__light day__light--night" aria-hidden="true"></div>
+        <h2 class="title" id="day-title">Наш день по часам</h2>
+        <div class="day__watch" aria-hidden="true"></div>
+        <div class="day__card" aria-hidden="true">
+          <p class="day__time">16:00</p>
+          <p class="day__name"></p>
+          <p class="day__text"></p>
+        </div>
+        <div class="day__ticks" aria-hidden="true"></div>
+      </div>
+      <ol class="day__list">
+        <li><time datetime="16:00">16:00</time><h3>Встречаемся</h3><p>Лимонад и первые объятия на террасе. Церемония начнётся ровно по стрелкам.</p></li>
+        <li><time datetime="16:30">16:30</time><h3>Церемония</h3><p>В саду под липами. Телефоны просим убрать на двадцать минут, фотограф всё снимет.</p></li>
+        <li><time datetime="17:30">17:30</time><h3>Фотографии</h3><p>Пока мы с фотографом, вас ждут закуски и струнный квартет.</p></li>
+        <li><time datetime="18:30">18:30</time><h3>Ужин</h3><p>Длинные столы во дворе. Тосты без регламента, но по очереди.</p></li>
+        <li><time datetime="21:00">21:00</time><h3>Первый танец</h3><p>Лев полгода ходил на уроки. Поддержите его.</p></li>
+        <li><time datetime="22:30">22:30</time><h3>Торт</h3><p>Режем вдвоём, делим на всех.</p></li>
+        <li><time datetime="00:00">00:00</time><h3>Полночь</h3><p>Провожаем всех домой. Такси подъедет к воротам особняка.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec memory" aria-labelledby="memory-title">
+      <h2 class="title" id="memory-title">Три минуты, которые мы помним</h2>
+      <ul class="memory__list">
+        <li class="mem" data-time="1155">
+          <div class="mem__watch" aria-hidden="true"></div>
+          <div class="mem__text">
+            <h3><time>19:15</time> март 2022</h3>
+            <p>Оба опоздали на спектакль и получили приставные стулья рядом. Пьесу обсуждали, пока не закрылось метро.</p>
+          </div>
+        </li>
+        <li class="mem" data-time="400">
+          <div class="mem__watch" aria-hidden="true"></div>
+          <div class="mem__text">
+            <h3><time>06:40</time> январь 2024</h3>
+            <p>Вика вышла из ночного поезда, а на перроне стоял Лев с термосом кофе. Было минус двадцать.</p>
+          </div>
+        </li>
+        <li class="mem" data-time="1439">
+          <div class="mem__watch" aria-hidden="true"></div>
+          <div class="mem__text">
+            <h3><time>23:59</time> декабрь 2025</h3>
+            <p>Кольцо весь вечер лежало в кармане пальто. Лев дождался курантов и спросил. Вика сказала «да» ещё до двенадцатого удара.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="venue" aria-labelledby="venue-title">
+      <figure class="venue__photo">
+        <img src="../assets/invite/art/m16-yard.webp" alt="Каменный дом с красными ставнями, во дворе длинные накрытые столы под гирляндами" width="900" height="601" loading="lazy">
+        <figcaption>Ужин накроют во дворе, под гирляндами.</figcaption>
+      </figure>
+      <div class="sec venue__info">
+        <h2 class="title" id="venue-title">Особняк «Меридиан»</h2>
+        <p data-reveal>Каменный остров, Санкт-Петербург. От метро «Чёрная речка» пятнадцать минут пешком.</p>
+        <button class="btn btn--line" type="button" data-demo="Это демо. В вашем приглашении кнопка откроет карту с площадкой.">Построить маршрут</button>
+      </div>
+    </section>
+
+    <section class="sec when" aria-labelledby="when-title">
+      <h2 class="title" id="when-title">Отметьте в календаре</h2>
+      <p class="when__date"><span data-fill="dot"></span></p>
+      <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/m16-lid.webp" alt=""></template></div>
+      <p class="when__lead">До встречи осталось</p>
+      <div class="count when__count" data-countdown>
+        <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
+        <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
+        <div data-unit="minutes"><span data-num>00</span><span data-label>минут</span></div>
+        <div data-unit="seconds"><span data-num>00</span><span data-label>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="sec dress" aria-labelledby="dress-title">
+      <h2 class="title" id="dress-title">Дресс-код</h2>
+      <p data-reveal>Вечерние наряды в цветах нашего праздника. Белый оставьте невесте.</p>
+      <ul class="swatches">
+        <li data-reveal><img src="../assets/invite/art/velvet-emerald.webp" alt="" width="200" height="322" loading="lazy">изумрудный</li>
+        <li data-reveal><img src="../assets/invite/art/velvet-gold.webp" alt="" width="200" height="322" loading="lazy">золотой</li>
+        <li data-reveal><img src="../assets/invite/art/velvet-champagne.webp" alt="" width="200" height="322" loading="lazy">шампань</li>
+        <li data-reveal><img src="../assets/invite/art/velvet-night.webp" alt="" width="200" height="322" loading="lazy">ночной синий</li>
+      </ul>
+    </section>
+
+    <section class="sec gifts" aria-labelledby="gifts-title">
+      <h2 class="title" id="gifts-title">О подарках</h2>
+      <p data-reveal>Цветы просим не дарить: мы уедем сразу после праздника и не успеем ими полюбоваться.</p>
+      <p data-reveal>Если хочется нас порадовать, подойдёт конверт. Мы копим на первый отпуск вдвоём.</p>
+    </section>
+
+    <section class="sec reply" aria-labelledby="reply-title">
+      <h2 class="title" id="reply-title">Вы придёте?</h2>
+      <p class="reply__lead">Ответьте, пожалуйста, до <span data-fill="deadline"></span></p>
+      <form class="rsvp" data-rsvp novalidate>
+        <div class="field">
+          <label for="name">Ваше имя и фамилия</label>
+          <input id="name" name="name" autocomplete="name">
+        </div>
+        <fieldset>
+          <legend>Ждать вас к четырём?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="going" value="yes"><span>Приду вовремя</span></label>
+            <label class="choice"><input type="radio" name="going" value="plus"><span>Приду с парой</span></label>
+            <label class="choice"><input type="radio" name="going" value="no"><span>Не получится</span></label>
+          </div>
+        </fieldset>
+        <p class="rsvp__error" role="alert"></p>
+        <button class="btn" type="submit">Отправить ответ</button>
+      </form>
+      <div class="rsvp__done" tabindex="-1" hidden>
+        <p class="rsvp__big">Ответ принят</p>
+        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
+    </section>
+
+    <section class="sec contacts" aria-labelledby="contacts-title">
+      <h2 class="title" id="contacts-title">Распорядитель дня</h2>
+      <p>Анна подскажет, как добраться и где переодеться, и поможет с такси.</p>
+      <div class="contacts__row">
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь будет телефон Анны.">Позвонить Анне</button>
+        <button class="btn btn--line" type="button" data-demo="Это демо. Здесь откроется чат в Telegram.">Написать</button>
+      </div>
+    </section>
+
+    <footer class="foot sec">
+      <p class="foot__big">Ждём вас ровно в четыре</p>
+      <div class="foot__links">
+        <a class="btn" href="../?maket=16#order">Хочу такое приглашение</a>
+        <a href="../?to=variants#variants">Посмотреть другие макеты</a>
+      </div>
+      <p class="foot__note">Демонстрационное приглашение: имена, даты, особняк и истории вымышленные.</p>
+    </footer>
+  </main>
+</body>
+</html>

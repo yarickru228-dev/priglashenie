@@ -8,37 +8,35 @@
   <meta name="theme-color" content="#f6f3ee">
   <title>Алиса и Марк. Приглашение на свадьбу (демо)</title>
   <link rel="preload" href="../assets/invite/photos/m8-1.webp" as="image">
-  <link rel="preload" href="../assets/invite/fonts/NotoSerifDisplay-n100-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="../assets/invite/base.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/invite/base.css?v=3">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="../assets/invite/boot.js?v=2"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=3" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка журнала">
     <div class="mag">
-      <img class="mag__photo" src="../assets/invite/photos/m8-1.webp" alt="Алиса и Марк на обложке" width="1080" height="1620">
-      <div class="mag__mast">
+      <div class="mag__face">
+        <img class="mag__photo" src="../assets/invite/photos/m8-1.webp" alt="Алиса и Марк на обложке" width="1080" height="1620">
         <p class="mag__title">Страницы<span>любви</span></p>
         <p class="mag__issue"><span>Свадебный номер</span><span data-fill="dot">31.07.2027</span></p>
+        <ul class="mag__lines">
+          <li class="mag__big">Алиса и Марк<span>говорят «да»</span></li>
+          <li>Интервью: кто написал первым</li>
+          <li>Постер номера внутри</li>
+          <li>Купон гостя на последней странице</li>
+        </ul>
+        <div class="mag__foot">
+          <div class="barcode" aria-hidden="true"><i></i><span>4 607027 310727</span></div>
+          <button class="btn cover__open" type="button">Открыть номер</button>
+        </div>
+        <i class="mag__shade" aria-hidden="true"></i>
       </div>
-      <ul class="mag__lines">
-        <li class="mag__big">Алиса и Марк<span>говорят «да»</span></li>
-        <li>Интервью: кто написал первым</li>
-        <li>Стиль номера: сливки и графит</li>
-        <li>Купон гостя внутри</li>
-      </ul>
-      <div class="mag__foot">
-        <div class="barcode" aria-hidden="true"><i></i><span>4 607027 310727</span></div>
-        <button class="btn cover__open" type="button">Открыть номер</button>
-      </div>
-    </div>
-    <div class="peel" aria-hidden="true">
-      <div class="peel__back"><i class="peel__fold"></i></div>
+      <div class="mag__back" aria-hidden="true"><p>Приятного чтения</p></div>
     </div>
   </div>
 
@@ -58,12 +56,12 @@
       <h2 class="headline" id="toc-title">В номере</h2>
       <ol>
         <li><a href="#letter"><b>4</b><span>Главная новость</span></a></li>
-        <li><a href="#interview"><b>6</b><span>Интервью</span></a></li>
-        <li><a href="#photos"><b>10</b><span>Фотосессия</span></a></li>
+        <li><a href="#poster-title"><b>8</b><span>Постер номера</span></a></li>
+        <li><a href="#interview"><b>12</b><span>Интервью</span></a></li>
+        <li><a href="#photos"><b>14</b><span>Фотосессия</span></a></li>
         <li><a href="#date"><b>16</b><span>Дата номера</span></a></li>
         <li><a href="#place"><b>18</b><span>Место действия</span></a></li>
         <li><a href="#program"><b>20</b><span>Хроника вечера</span></a></li>
-        <li><a href="#style"><b>22</b><span>Стиль номера</span></a></li>
         <li><a href="#coupon"><b>24</b><span>Купон гостя</span></a></li>
       </ol>
     </nav>
@@ -75,53 +73,63 @@
       <p class="folio" aria-hidden="true">4</p>
     </section>
 
+    <section class="fold" aria-labelledby="poster-title">
+      <div class="fold__stage">
+        <h2 class="headline fold__title" id="poster-title">Постер номера</h2>
+        <div class="poster" role="img" aria-label="Постер: Алиса и Марк на пирсе у воды"></div>
+        <p class="fold__cap">Вырезать и повесить на холодильник до&nbsp;<span data-fill="dayMonth">31 июля</span>.</p>
+      </div>
+      <template id="poster-sheet">
+        <div class="poster__sheet">
+          <img src="../assets/invite/photos/m8-4.webp" alt="">
+          <p class="poster__mast">Алиса<br>и Марк</p>
+          <p class="poster__line"><span data-fill="long">31 июля 2027</span><span>Нижний Новгород</span></p>
+        </div>
+      </template>
+    </section>
+
     <section class="sec interview" id="interview" aria-labelledby="interview-title">
       <h2 class="headline" id="interview-title">Кто написал первым?</h2>
       <dl class="qa">
-        <div>
+        <div data-reveal>
           <dt>Как вы познакомились?</dt>
           <dd><b>Алиса.</b> На рабочем проекте. В половине первого ночи я написала Марку про ошибку в таблице.</dd>
           <dd><b>Марк.</b> Ошибку исправили за пять минут. Переписываемся до сих пор.</dd>
         </div>
       </dl>
-      <p class="pull" data-words>Переписываемся до сих пор</p>
+      <p class="pull">Переписываемся до&nbsp;сих пор</p>
       <dl class="qa">
-        <div>
+        <div data-reveal>
           <dt>Как было предложение?</dt>
           <dd><b>Марк.</b> На крыше. Речь репетировал неделю и всё равно забыл слова.</dd>
           <dd><b>Алиса.</b> Зато кольцо не забыл.</dd>
         </div>
-        <div>
+        <div data-reveal>
           <dt>Чего ждать гостям?</dt>
           <dd><b>Алиса.</b> Танцев. Очень много танцев.</dd>
           <dd><b>Марк.</b> И хорошей еды: меню я проверял лично. Три раза.</dd>
         </div>
       </dl>
-      <p class="folio" aria-hidden="true">6</p>
+      <p class="folio" aria-hidden="true">12</p>
     </section>
 
     <section class="essay" id="photos" aria-labelledby="essay-title">
-      <div class="essay__stick">
-        <h2 class="headline" id="essay-title">Фотосессия</h2>
-        <div class="book">
-          <figure class="leaf">
-            <div class="leaf__front"><img src="../assets/invite/photos/m8-2.webp" alt="Алиса поднимает букет" loading="lazy" width="1080" height="1620"><figcaption>Это точно «да»</figcaption></div>
-            <div class="leaf__back"><span>11</span></div>
-          </figure>
-          <figure class="leaf">
-            <div class="leaf__front"><img src="../assets/invite/photos/m8-4.webp" alt="Алиса и Марк на пирсе" loading="lazy" width="1080" height="1620"><figcaption>У воды</figcaption></div>
-            <div class="leaf__back"><span>13</span></div>
-          </figure>
-          <figure class="leaf">
-            <div class="leaf__front"><img src="../assets/invite/photos/m8-3.webp" alt="Объятия на закате" loading="lazy" width="1080" height="1620"><figcaption>Тихая минута</figcaption></div>
-            <div class="leaf__back"><span>15</span></div>
-          </figure>
-          <figure class="leaf">
-            <div class="leaf__front"><img src="../assets/invite/photos/m8-5.webp" alt="На деревянной лестнице" loading="lazy" width="1080" height="1620"><figcaption>Лестница в сад</figcaption></div>
-          </figure>
-        </div>
-        <p class="essay__hint">Листайте дальше, страницы перевернутся</p>
+      <h2 class="headline sec essay__title" id="essay-title">Фотосессия</h2>
+      <figure class="shot shot--full">
+        <img src="../assets/invite/photos/m8-2.webp" alt="Алиса поднимает букет" loading="lazy" width="1080" height="1620">
+        <figcaption>Это точно «да».</figcaption>
+      </figure>
+      <div class="pair">
+        <figure class="shot">
+          <img src="../assets/invite/photos/m8-3.webp" alt="Объятия на закате" loading="lazy" width="1080" height="1620">
+          <figcaption>Тихая минута перед ужином.</figcaption>
+        </figure>
+        <figure class="shot shot--low">
+          <img src="../assets/invite/photos/m8-5.webp" alt="Алиса и Марк на деревянной лестнице" loading="lazy" width="1080" height="1620">
+          <figcaption>Лестница в сад.</figcaption>
+        </figure>
       </div>
+      <p class="folio" aria-hidden="true">14</p>
     </section>
 
     <section class="sec date" id="date" aria-labelledby="date-title">
@@ -129,6 +137,7 @@
       <p class="date__big"><span data-fill="day">31</span><i data-fill="month">июля</i></p>
       <p class="date__day"><span data-fill="weekday">суббота</span>, гостей ждём к <span data-fill="time">16:00</span></p>
       <div class="cal" data-calendar></div>
+      <p class="date__until">До выхода номера</p>
       <div class="count mag-count" data-countdown>
         <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
         <div data-unit="hours"><span data-num>00</span><span data-label>часов</span></div>
@@ -156,24 +165,24 @@
     <section class="sec program" id="program" aria-labelledby="program-title">
       <h2 class="headline" id="program-title">Хроника вечера</h2>
       <ol class="chrono">
-        <li><time>16:00</time><div><h3>Сбор гостей</h3><p>Лимонад, игристое и вид на реку.</p></div></li>
-        <li><time>17:00</time><div><h3>Церемония</h3><p>Под зонтами на крыше.</p></div></li>
-        <li><time>18:00</time><div><h3>Ужин</h3><p>Тосты по очереди, без длинных речей.</p></div></li>
-        <li><time>20:30</time><div><h3>Первый танец</h3><p>Потом присоединяйтесь.</p></div></li>
-        <li><time>21:00</time><div><h3>Дискотека</h3><p>Заявки на песни пишите в купоне.</p></div></li>
-        <li><time>23:00</time><div><h3>Общий кадр</h3><p>Фото всех вместе и такси.</p></div></li>
+        <li data-reveal><time>16:00</time><div><h3>Сбор гостей</h3><p>Лимонад, игристое и вид на реку.</p></div></li>
+        <li data-reveal><time>17:00</time><div><h3>Церемония</h3><p>Под зонтами на крыше.</p></div></li>
+        <li data-reveal><time>18:00</time><div><h3>Ужин</h3><p>Тосты по очереди, без длинных речей.</p></div></li>
+        <li data-reveal><time>20:30</time><div><h3>Первый танец</h3><p>Потом присоединяйтесь.</p></div></li>
+        <li data-reveal><time>21:00</time><div><h3>Дискотека</h3><p>Заявки на песни пишите в купоне.</p></div></li>
+        <li data-reveal><time>23:00</time><div><h3>Общий кадр</h3><p>Фото всех вместе и такси.</p></div></li>
       </ol>
       <p class="folio" aria-hidden="true">20</p>
     </section>
 
-    <section class="sec style" id="style" aria-labelledby="style-title">
+    <section class="sec style" aria-labelledby="style-title">
       <h2 class="headline" id="style-title">Стиль номера</h2>
       <p class="style__deck">Светлые спокойные тона и один тёмный акцент. Белое платье оставим невесте.</p>
       <ul class="picks">
-        <li class="pick pick--cream">Сливки</li>
-        <li class="pick pick--sand">Песок</li>
-        <li class="pick pick--mist">Дымка</li>
-        <li class="pick pick--graphite">Графит</li>
+        <li data-reveal><img src="../assets/invite/art/m8-cloth-cream.webp" alt="" loading="lazy" width="200" height="322">сливки</li>
+        <li data-reveal><img src="../assets/invite/art/m8-cloth-sand.webp" alt="" loading="lazy" width="200" height="322">песок</li>
+        <li data-reveal><img src="../assets/invite/art/m8-cloth-mist.webp" alt="" loading="lazy" width="200" height="322">дымка</li>
+        <li data-reveal><img src="../assets/invite/art/m8-cloth-graphite.webp" alt="" loading="lazy" width="200" height="322">графит</li>
       </ul>
       <p class="folio" aria-hidden="true">22</p>
     </section>
@@ -181,9 +190,9 @@
     <section class="sec requests" aria-labelledby="requests-title">
       <h2 class="headline" id="requests-title">Редакция просит</h2>
       <ul class="asks">
-        <li>Вместо букета принесите книгу с подписью: соберём домашнюю библиотеку.</li>
-        <li>Конверт поможет нашему медовому месяцу.</li>
-        <li>Возьмите удобную обувь для танцпола.</li>
+        <li data-reveal>Вместо букета принесите книгу с подписью: соберём домашнюю библиотеку.</li>
+        <li data-reveal>Конверт поможет нашему медовому месяцу.</li>
+        <li data-reveal>Возьмите удобную обувь для танцпола.</li>
       </ul>
     </section>
 

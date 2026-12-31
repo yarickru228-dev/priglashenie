@@ -1,4 +1,4 @@
-// Макет 9: кассета уезжает в телевизор и экран заполняет всё; стикеры двигают пальцем;
+// Макет 9: кассета уезжает в телевизор, «Полароид» выдаёт снимки; стикеры двигают пальцем;
 // «Перемотка назад» переключает годы на экране по мере прокрутки.
 import { $, $$, gate, onOpen, onceVisible, start, loop, fonts, clamp, preview } from '../assets/invite/core.js'
 
@@ -73,21 +73,65 @@ async function openCover() {
 }
 
 gate({ cover: $('.cover'), button: $('.cover__open'), content: $('.invite'), open: openCover })
-$('.cover__tape').addEventListener('click', () => $('.cover__open').click())
+$('.cover__tape')?.addEventListener('click', () => $('.cover__open').click())
 
-/* ---------- первый экран ---------- */
+/* ---------- первый экран: «Полароид» выдаёт снимки, они проявляются ---------- */
+const prints = $$('.polaroid')
+const shutter = $('.snap__btn')
+let shots = 0
+let busy = false
+if (!preview) gsap.set(prints, { yPercent: -104 })
+
+function eject(auto = false) {
+  if (busy) return
+  if (shots === prints.length) return reload()
+  busy = true
+  const print = prints[shots]
+  const side = shots % 2 ? -1 : 1
+  const tl = gsap.timeline()
+  if (!auto) {
+    tl.fromTo('.snap__flash', { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power2.out' }, 0)
+    tl.fromTo('.burst', { opacity: 0.55 }, { opacity: 0, duration: 0.4, ease: 'power2.out', immediateRender: false }, 0)
+  }
+  // прошлые снимки разъезжаются веером
+  if (shots) tl.to(prints[shots - 1], { xPercent: side * 36, yPercent: 7, rotate: side * 9, duration: 0.7, ease: 'power3.out' }, 0.1)
+  print.style.zIndex = String(shots + 1)
+  tl.set(print, { autoAlpha: 1, xPercent: 0, rotate: 0 }, 0.2)
+  tl.fromTo(print, { yPercent: -104 }, { yPercent: -3, duration: 1.25, ease: 'power1.inOut', immediateRender: false }, 0.2)
+  tl.to(print, { yPercent: 3, rotate: -side * 2.5, duration: 0.45, ease: 'back.out(2)' }, 1.45)
+  tl.fromTo(print.querySelector('.veil'), { opacity: 1 }, { opacity: 0, duration: 2.4, ease: 'power1.inOut', immediateRender: false }, 0.9)
+  tl.fromTo(print.querySelector('.veil--warm'), { opacity: 0.9 }, { opacity: 0, duration: 3, ease: 'sine.in', immediateRender: false }, 1.1)
+  tl.call(() => { busy = false }, null, 1.6)
+  shots++
+  shutter.textContent = shots === prints.length ? 'Перезарядить плёнку' : 'Снять ещё кадр'
+}
+
+function reload() {
+  busy = true
+  gsap.to(prints, { autoAlpha: 0, yPercent: 30, duration: 0.35, stagger: 0.05, ease: 'power2.in', onComplete: () => {
+    gsap.set(prints, { yPercent: -104, xPercent: 0, rotate: 0 })
+    shots = 0
+    busy = false
+    eject()
+  } })
+}
+
+shutter.addEventListener('click', () => eject())
+$('.snap__camera').addEventListener('click', () => eject())
+
 let introDone = false
 function intro() {
   if (introDone || preview) return
   introDone = true
   gsap.timeline()
-    .fromTo('.hero__print', { opacity: 0, y: 70, rotate: 7 }, { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: 'back.out(1.5)' }, 0)
-    .fromTo('.hero__names span', { opacity: 0, x: (i) => (i ? 60 : -60) }, { opacity: 1, x: 0, duration: 0.7, ease: 'power4.out', stagger: 0.12 }, 0.25)
-    .fromTo('.hero__names i', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(3)' }, 0.55)
-    .fromTo('.hero__label', { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, 0.75)
-    .fromTo('.hero__deco', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(2.4)', stagger: 0.16 }, 0.9)
+    .fromTo('.hero__label', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, 0.1)
+    .fromTo('.hero__names span', { opacity: 0, x: (i) => (i ? 60 : -60) }, { opacity: 1, x: 0, duration: 0.7, ease: 'power4.out', stagger: 0.12 }, 0.2)
+    .fromTo('.hero__names i', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(3)' }, 0.5)
+    .fromTo('.snap__camera', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: 'back.out(1.5)' }, 0.3)
+    .fromTo('.snap__btn', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.4)
+    .call(() => eject(true), null, 1.05)
 }
-if (!preview) gsap.set(['.hero__print', '.hero__names span', '.hero__names i', '.hero__label', '.hero__deco'], { opacity: 0 })
+if (!preview) gsap.set(['.hero__label', '.hero__names span', '.hero__names i', '.snap__camera', '.snap__btn'], { opacity: 0 })
 onOpen(intro)
 
 /* ---------- стикеры ---------- */
@@ -138,6 +182,7 @@ if (!preview) {
   rewind.classList.add('is-staged')
   const items = $$('.story li', rewind)
   const year = $('.year', rewind)
+  const frames = $$('.reel > *', rewind)
   const mode = $('.osd--mode', rewind)
   const canvas = $('.tv__noise', rewind)
   const noise = noiser(canvas)
@@ -149,6 +194,7 @@ if (!preview) {
     current = i
     items.forEach((li, j) => li.classList.toggle('is-on', j === i))
     year.textContent = items[i].dataset.year
+    frames.forEach((frame, j) => frame.classList.toggle('is-on', j === i))
     if (first) return noise()
     mode.textContent = direction < 0 ? 'REW' : 'FF'
     back?.kill()
@@ -176,7 +222,6 @@ if (!preview) {
   }
   pop('.title', { scale: 0.7, y: 16 })
   pop('.letter', { y: 60, rotate: -5 })
-  pop('.greet__print', { x: 90, rotate: 14 })
   pop('.board__photo', { y: 60, rotate: -6 })
   pop('.diary__page', { y: 70, rotate: 5 })
   pop('.place__print', { y: 70, rotate: -7 })
