@@ -1,5 +1,5 @@
 // Макет 12: два журавлика встречаются на обложке и улетают, а по прокрутке стая складывается в кольцо.
-import { $, $$, start, gate, onOpen, clamp, lerp, preview, low, rng, fonts } from '../assets/invite/core.js'
+import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, low, rng, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 
 const gsap = window.gsap
@@ -83,7 +83,9 @@ const birds = Array.from({ length: N }, (_, i) => {
 })
 const easeOut = (t) => 1 - Math.pow(1 - t, 3)
 
-function layout(p) {
+function layout(progress) {
+  // первые журавлики уже в воздухе, когда блок только показался: пустого экрана с нулём нет
+  const p = 0.12 + 0.88 * progress
   const w = flock.clientWidth
   const h = flock.clientHeight
   const R = Math.min(w * 0.4, h * 0.3)
@@ -105,10 +107,59 @@ function layout(p) {
 scrolly(section, { stage: $('.ring__stage'), end: 0.9, lead: 0.35, render: layout })
 window.addEventListener('resize', () => { if (section.classList.contains('is-static')) layout(1) })
 
-/* ---------- журавлик после анкеты ---------- */
+/* ---------- солнце с датой, снимок, стая ---------- */
+for (const [el, margin] of [[$('.sun'), '-24%'], [$('.place__scene'), '-30%'], [$('.flock'), '-8%']]) {
+  onceVisible(el, () => el.classList.add('is-in'), `0px 0px ${margin} 0px`)
+}
+
+/* ---------- цвета: лист поворачивается уголком, складывается и взлетает журавликом ---------- */
+if (!preview) {
+  const papers = $('.papers')
+  onceVisible(papers, () => {
+    $$('.fold', papers).forEach((fold, i) => {
+      const paper = $('.paper', fold)
+      const bird = $('.fold__crane', fold)
+      gsap.timeline({ delay: 0.35 + i * 0.22 })
+        .to(paper, { rotation: 45, duration: 0.4, ease: 'power2.inOut' })
+        .to(paper, { scaleY: 0.5, duration: 0.25, ease: 'power2.in' })
+        .to(paper, { scaleX: 0.5, scaleY: 0.12, duration: 0.22, ease: 'power2.in' })
+        .fromTo(bird, { autoAlpha: 0, scale: 0.25, rotation: -35, y: 18 }, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 0.75, ease: 'back.out(1.7)' }, '-=0.14')
+        .to(paper, { rotation: 0, scale: 0.3, yPercent: 62, duration: 0.5, ease: 'power2.out' }, '-=0.6')
+        .to(bird, { y: -5, duration: 1.3, ease: 'sine.inOut', yoyo: true, repeat: 3 })
+    })
+  }, '0px 0px -22% 0px')
+}
+
+/* ---------- ответ: лист с именем складывается в тысяча первого журавлика ---------- */
 document.addEventListener('rsvp:done', () => {
   if (preview) return
-  gsap.fromTo('.rsvp__crane', { x: -160, y: 80, rotation: -20, scale: 0.4 }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' })
+  const done = $('.reply .rsvp__done')
+  const bird = $('.rsvp__crane')
+  const words = $$('p', done)
+  const sheet = document.createElement('div')
+  sheet.className = 'sheet'
+  for (const text of [$('#name').value.trim(), $('#wish').value.trim()]) {
+    if (!text) continue
+    const line = document.createElement('p')
+    line.textContent = text
+    sheet.append(line)
+  }
+  done.append(sheet)
+  gsap.set([bird, ...words], { autoAlpha: 0 })
+  gsap.timeline({ onComplete: () => sheet.remove() })
+    .fromTo(sheet, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' })
+    .to(sheet.children, { autoAlpha: 0, duration: 0.25 }, 1.1)
+    .to(sheet, { rotation: 45, scale: 0.8, duration: 0.45, ease: 'power2.inOut' }, 1.2)
+    .to(sheet, { scaleY: 0.4, duration: 0.3, ease: 'power2.in' }, 1.7)
+    .to(sheet, { scaleX: 0.42, scaleY: 0.14, rotation: 12, duration: 0.28, ease: 'power2.in' }, 2.02)
+    .to(sheet, { autoAlpha: 0, duration: 0.12 }, 2.26)
+    .fromTo(bird, { autoAlpha: 0, scale: 0.3, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.6)' }, 2.22)
+    // пару взмахов, круг за край и обратно на место
+    .to(bird, { scaleY: 0.72, duration: 0.16, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 2.9)
+    .to(bird, { x: '62vw', y: -170, rotation: 18, scale: 0.55, duration: 0.85, ease: 'power2.in' }, 3.5)
+    .set(bird, { x: '-70vw', y: -90, rotation: -14 })
+    .to(bird, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.2, ease: 'power3.out' })
+    .to(words, { autoAlpha: 1, duration: 0.7, stagger: 0.15 }, 3.7)
 })
 
 fonts([['400 40px "Tenor Sans"', 'Мира Даниил'], ['italic 400 18px "EB Garamond"', 'сосна']]).then(() => window.ScrollTrigger?.refresh())

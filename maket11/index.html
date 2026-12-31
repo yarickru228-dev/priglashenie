@@ -11,12 +11,14 @@
   <link rel="preload" href="../assets/invite/art/m11-fog.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="../assets/css/transit.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/js/transit.js?v=1"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=1" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -95,9 +97,15 @@
 
     <section class="sec when" aria-labelledby="when-title">
       <h2 class="vh" id="when-title">Дата свадьбы</h2>
-      <p class="when__date"><span data-fill="day"></span> <i data-fill="month"></i></p>
-      <p class="when__day"><span data-fill="weekday"></span>, сбор в <span data-fill="time"></span></p>
-      <div class="cal" data-calendar></div>
+      <div class="frostwin">
+        <div class="frostwin__text">
+          <p class="when__date"><span data-fill="day"></span> <i data-fill="month"></i></p>
+          <p class="when__day"><span data-fill="weekday"></span>, сбор в <span data-fill="time"></span></p>
+        </div>
+        <img class="frostwin__disc" src="../assets/invite/art/m11-frost-disc.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="960">
+        <img class="frostwin__ring" src="../assets/invite/art/m11-frost-ring.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="960">
+      </div>
+      <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/seal.webp" alt=""></template></div>
       <p class="when__lead">До свадьбы осталось</p>
       <div class="count when__count" data-countdown>
         <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
@@ -108,7 +116,10 @@
     </section>
 
     <section class="place" aria-labelledby="place-title">
-      <img class="place__photo" src="../assets/invite/photos/m11-venue.webp" alt="Бревенчатый дом под снегом, в окнах горит свет" loading="lazy" width="1000" height="667">
+      <div class="place__scene">
+        <img class="place__photo" src="../assets/invite/photos/m11-venue.webp" alt="Бревенчатый дом под снегом, в окнах горит свет" loading="lazy" width="1000" height="667">
+        <canvas class="place__snow" aria-hidden="true"></canvas>
+      </div>
       <div class="sec place__text">
         <h2 class="title" id="place-title">Шале «Снегири»</h2>
         <p>Посёлок Ельники, Лесная улица, 8. Такси от станции ждёт у выхода с 13:30.</p>
@@ -119,24 +130,28 @@
     <section class="sec dress" aria-labelledby="dress-title">
       <h2 class="title" id="dress-title">Цвета зимы</h2>
       <p class="dress__text">Приходите в оттенках инея, хвои, клюквы и топлёного молока.</p>
-      <ul class="swatches">
-        <li data-reveal><i class="swatch swatch--frost"></i>иней</li>
-        <li data-reveal><i class="swatch swatch--pine"></i>хвоя</li>
-        <li data-reveal><i class="swatch swatch--berry"></i>клюква</li>
-        <li data-reveal><i class="swatch swatch--milk"></i>молоко</li>
-      </ul>
+      <div class="garland">
+        <svg class="garland__twine" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2C30 12 70 12 100 2" vector-effect="non-scaling-stroke"/></svg>
+        <ul class="tags">
+          <li><span class="tag"><i class="tag__sw swatch--frost"></i>иней</span></li>
+          <li><span class="tag"><i class="tag__sw swatch--pine"></i>хвоя</span></li>
+          <li><span class="tag"><i class="tag__sw swatch--berry"></i>клюква</span></li>
+          <li><span class="tag"><i class="tag__sw swatch--milk"></i>молоко</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="sec wishes" aria-labelledby="wishes-title">
       <h2 class="title" id="wishes-title">Чтобы не замёрзнуть</h2>
       <ul>
-        <li data-reveal>Тёплые носки и обувь без скользкой подошвы: будем кататься на санях.</li>
-        <li data-reveal>Сменную обувь возьмите с собой, танцевать будем в тепле.</li>
-        <li data-reveal>Подарки удобнее в конверте.</li>
+        <li class="pane"><p>Тёплые носки и обувь без скользкой подошвы: будем кататься на санях.</p><img src="../assets/invite/art/m11-frost-ring.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></li>
+        <li class="pane"><p>Сменную обувь возьмите с собой, танцевать будем в тепле.</p><img src="../assets/invite/art/m11-frost-ring.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></li>
+        <li class="pane"><p>Подарки удобнее в конверте.</p><img src="../assets/invite/art/m11-frost-ring.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="960"></li>
       </ul>
     </section>
 
     <section class="sec reply" aria-labelledby="reply-title">
+      <div class="letter">
       <h2 class="title" id="reply-title">Вы приедете?</h2>
       <p class="reply__lead">Напишите нам до <span data-fill="deadline"></span>.</p>
       <form class="rsvp" data-rsvp novalidate>
@@ -163,8 +178,10 @@
         <button class="btn" type="submit">Отправить ответ</button>
       </form>
       <div class="rsvp__done" tabindex="-1" hidden>
+        <img class="reply__seal" src="../assets/invite/art/seal.webp" alt="" aria-hidden="true" width="234" height="236">
         <p class="rsvp__big">Ждём вас в тепле</p>
         <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
       </div>
     </section>
 
@@ -180,6 +197,7 @@
     <footer class="foot">
       <figure class="foot__photo">
         <img src="../assets/invite/photos/m11-4.webp" alt="Анна и Егор под аркой из заснеженных веток" loading="lazy" width="900" height="1343">
+        <canvas class="foot__snow" aria-hidden="true"></canvas>
         <figcaption>Ждём вас по первому снегу</figcaption>
       </figure>
       <div class="sec foot__body">

@@ -45,9 +45,36 @@ function tick(watch) {
   }, 1000)
 }
 
+// крышка и колечко сверху, чтобы копия часов могла открываться и закрываться
+function addLid(watch) {
+  for (const [name, file, w, h] of [['lid', 'm16-lid', 720, 720], ['bow', 'm16-bow', 820, 311]]) {
+    const img = new Image(w, h)
+    img.className = `watch__${name}`
+    img.alt = ''
+    img.src = `../assets/invite/art/${file}.webp`
+    watch.append(img)
+  }
+  return watch
+}
+
+// крышка на нижней петле: сначала встаёт ребром к зрителю, потом ложится вниз
+function openLid(watch, tl, at) {
+  const lid = watch.querySelector('.watch__lid')
+  const open = watch.querySelector('.watch__open')
+  gsap.set(open, { rotationX: 90, transformOrigin: '50% 0%', autoAlpha: 0 })
+  tl.add(() => watch.classList.remove('is-closed'), at)
+  tl.fromTo(lid, { rotationX: 0 }, { rotationX: -90, duration: 0.5, ease: 'power2.in' }, at)
+  tl.set(lid, { visibility: 'hidden' }, at + 0.52)
+  tl.set(open, { autoAlpha: 1 }, at + 0.52)
+  tl.to(open, { rotationX: 0, duration: 0.55, ease: 'back.out(1.6)' }, at + 0.52)
+}
+
 const dayWatch = makeWatch($('.day__watch'))
 const memories = $$('.mem').map((li) => ({ li, watch: makeWatch(li.querySelector('.mem__watch'), false), time: Number(li.dataset.time) }))
+const replyWatch = makeWatch($('.reply__watch'))
+const footWatch = makeWatch($('.foot__watch'), false)
 setTime(heroWatch, wedding)
+setTime(footWatch, wedding)
 tick(heroWatch)
 tick(dayWatch)
 
@@ -158,19 +185,96 @@ function render(p) {
 if (!preview) day.classList.add('is-live')
 scrolly(day, { stage: $('.day__stage'), end: 0.95, render })
 
-/* ---------- три минуты ---------- */
+/* ---------- три минуты: крышка открывается, стрелки идут к своему времени ---------- */
 for (const { li, watch, time } of memories) {
   if (preview) {
     setTime(watch, time)
     continue
   }
   setTime(watch, 720)
+  addLid(watch).classList.add('is-closed')
   onceVisible(li, () => {
     // от двенадцати всегда вперёд по кругу
     const hands = { m: 720 }
-    gsap.to(hands, { m: time <= 720 ? time + 720 : time, duration: 1.9, ease: 'power3.inOut', onUpdate: () => setTime(watch, hands.m) })
-    watch.classList.add('is-glint')
+    const tl = gsap.timeline()
+    openLid(watch, tl, 0.15)
+    tl.to(hands, { m: time <= 720 ? time + 720 : time, duration: 1.9, ease: 'power3.inOut', onUpdate: () => setTime(watch, hands.m) }, 0.75)
+    tl.add(() => watch.classList.add('is-glint'), 1)
   }, '0px 0px -20% 0px')
 }
+
+/* ---------- в конце часы закрываются ---------- */
+if (!preview) {
+  addLid(footWatch)
+  const lid = footWatch.querySelector('.watch__lid')
+  const open = footWatch.querySelector('.watch__open')
+  gsap.set(lid, { visibility: 'hidden', rotationX: -90 })
+  onceVisible(footWatch, () => {
+    gsap.timeline({ delay: 1.4 })
+      .to(open, { rotationX: 90, transformOrigin: '50% 0%', duration: 0.5, ease: 'power2.in' }, 0)
+      .set(open, { autoAlpha: 0 }, 0.5)
+      .set(lid, { visibility: 'visible' }, 0.5)
+      .to(lid, { rotationX: 0, duration: 0.42, ease: 'power3.in' }, 0.5)
+      .add(() => footWatch.classList.add('is-closed'), 0.92)
+      .to(footWatch, { y: 5, duration: 0.07, yoyo: true, repeat: 1 }, 0.92)
+      .add(() => footWatch.classList.add('is-glint'), 1.1)
+  }, '0px 0px -30% 0px')
+}
+
+/* ---------- отсчёт в латунных окошках ---------- */
+for (const cell of $$('.when__count [data-unit]')) {
+  const num = cell.querySelector('[data-num]')
+  const drum = document.createElement('div')
+  drum.className = 'drum'
+  drum.setAttribute('aria-hidden', 'true')
+  num.before(drum)
+  num.classList.add('vh')
+  const draw = (rolling) => {
+    const text = num.textContent
+    while (drum.children.length < text.length) drum.append(document.createElement('span'))
+    while (drum.children.length > text.length) drum.lastChild.remove()
+    Array.from(text).forEach((ch, i) => {
+      const slot = drum.children[i]
+      const before = slot.lastElementChild
+      if (before?.textContent === ch) return
+      const next = document.createElement('b')
+      next.textContent = ch
+      slot.append(next)
+      if (!before) return
+      if (!rolling || preview) {
+        before.remove()
+        return
+      }
+      const move = { duration: 480, easing: 'cubic-bezier(0.3, 0.9, 0.3, 1)' }
+      next.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], move)
+      before.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { ...move, fill: 'forwards' }).onfinish = () => before.remove()
+    })
+  }
+  draw(false)
+  cell.addEventListener('tick', () => draw(true))
+}
+
+/* ---------- ответ: часы доводят стрелки до назначенного часа ---------- */
+document.addEventListener('rsvp:done', (event) => {
+  const done = $('.reply .rsvp__done')
+  const name = $('#name').value.trim()
+  const coming = event.detail.going !== 'no'
+  const call = name ? `${name}, ` : ''
+  const title = coming ? `${call}ждём вас в четыре` : `${call}в четыре поднимем за вас бокал`
+  $('.rsvp__big', done).textContent = title.charAt(0).toUpperCase() + title.slice(1)
+  if (preview) return
+  const now = new Date()
+  const from = now.getHours() * 60 + now.getMinutes()
+  const to = from < wedding ? wedding : wedding + 1440
+  setTime(replyWatch, from)
+  tick(replyWatch)
+  const words = $$('p', done)
+  gsap.set(words, { autoAlpha: 0, y: 12 })
+  const hands = { m: from }
+  gsap.timeline()
+    .to(hands, { m: to, duration: 2.2, ease: 'power3.inOut', onUpdate: () => setTime(replyWatch, hands.m) }, 0.3)
+    .add(() => replyWatch.classList.add('is-glint'), 2.3)
+    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.6)
+})
 
 fonts([['400 40px Forum', 'Виктория и Лев'], ['400 16px "PT Serif"', 'Ответ']]).then(() => window.ScrollTrigger?.refresh())

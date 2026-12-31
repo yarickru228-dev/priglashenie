@@ -245,8 +245,14 @@ body {
 }
 .modal::backdrop { background: rgba(30, 24, 20, .55); }
 html:has(dialog[open]) { overflow: hidden; }   /* пока открыт попап, страница под ним не прокручивается */
-.modal[open] { animation: modal-in .28s var(--ease); }
+.modal[open] { animation: modal-in .32s var(--ease); }
+.modal[open]::backdrop { animation: fade-in .32s ease; }
+.modal.is-closing { animation: modal-out .22s ease forwards; }
+.modal.is-closing::backdrop { animation: fade-out .22s ease forwards; }
 @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 .modal__body { padding: clamp(24px, 5vw, 40px); }
 .pick { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
 .pick__label { margin: 0; font-size: .875rem; color: var(--ink-soft); }

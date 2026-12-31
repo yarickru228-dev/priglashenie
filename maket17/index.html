@@ -12,12 +12,14 @@
   <link rel="preload" href="../assets/invite/art/m17-cloud-b.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/css/transit.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/js/transit.js?v=1"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=1" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -123,6 +125,8 @@
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
+      <img class="cloud when__cloud when__cloud--a" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591" loading="lazy">
+      <img class="cloud when__cloud when__cloud--b" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426" loading="lazy">
       <h2 class="title" id="when-title">День взлёта</h2>
       <p class="when__date"><span data-fill="dot"></span></p>
       <div class="cal" data-calendar><template><img class="cal__disc" src="../assets/invite/art/m17-sw-coral.webp" alt=""><img class="cal__mark" src="../assets/invite/art/m17-balloon.webp" alt=""></template></div>
@@ -139,10 +143,10 @@
       <h2 class="title" id="dress-title">Цвета рассвета</h2>
       <p data-reveal>Наряды в этих оттенках будут красиво смотреться на поле. Обувь берите устойчивую: трава утром мокрая.</p>
       <ul class="swatches">
-        <li data-reveal><img src="../assets/invite/art/m17-sw-coral.webp" alt="" width="240" height="240" loading="lazy">терракота</li>
-        <li data-reveal><img src="../assets/invite/art/m17-sw-peach.webp" alt="" width="240" height="240" loading="lazy">персик</li>
-        <li data-reveal><img src="../assets/invite/art/m17-sw-sage.webp" alt="" width="240" height="240" loading="lazy">шалфей</li>
-        <li data-reveal><img src="../assets/invite/art/m17-sw-sky.webp" alt="" width="240" height="240" loading="lazy">утреннее небо</li>
+        <li data-reveal><span class="puff" aria-hidden="true"><img src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" loading="lazy"><i class="puff__ink puff__ink--coral"></i></span>терракота</li>
+        <li data-reveal><span class="puff" aria-hidden="true"><img src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" loading="lazy"><i class="puff__ink puff__ink--peach"></i></span>персик</li>
+        <li data-reveal><span class="puff" aria-hidden="true"><img src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" loading="lazy"><i class="puff__ink puff__ink--sage"></i></span>шалфей</li>
+        <li data-reveal><span class="puff" aria-hidden="true"><img src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" loading="lazy"><i class="puff__ink puff__ink--sky"></i></span>утреннее небо</li>
       </ul>
     </section>
 
@@ -155,6 +159,7 @@
     <section class="sec reply" aria-labelledby="reply-title">
       <h2 class="title" id="reply-title">Займите место в корзине</h2>
       <p class="reply__lead">Ответьте, пожалуйста, до <span data-fill="deadline"></span></p>
+      <img class="cloud reply__cloud" src="../assets/invite/art/m17-cloud-b.webp" alt="" width="760" height="426" loading="lazy">
       <form class="rsvp" data-rsvp novalidate>
         <div class="field">
           <label for="name">Ваше имя и фамилия</label>
@@ -172,7 +177,14 @@
         <button class="btn" type="submit">Занять место</button>
       </form>
       <div class="rsvp__done" tabindex="-1" hidden>
-        <img src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953">
+        <div class="flight" aria-hidden="true">
+          <img class="cloud flight__cloud flight__cloud--a" src="../assets/invite/art/m17-cloud-a.webp" alt="" width="560" height="591">
+          <img class="cloud flight__cloud flight__cloud--b" src="../assets/invite/art/m17-cloud-c.webp" alt="" width="640" height="480">
+          <div class="flight__lift">
+            <img class="flight__balloon" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953">
+            <p class="flight__tag">Ваше место</p>
+          </div>
+        </div>
         <p class="rsvp__big">Место за вами</p>
         <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
       </div>
@@ -189,6 +201,8 @@
 
     <footer class="foot sec">
       <img class="foot__balloon" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" aria-hidden="true">
+      <img class="foot__balloon foot__balloon--b" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" aria-hidden="true">
+      <img class="foot__balloon foot__balloon--c" src="../assets/invite/art/m17-balloon.webp" alt="" width="720" height="953" aria-hidden="true">
       <p class="foot__big">Встретимся на высоте</p>
       <div class="foot__links">
         <a class="btn" href="../?maket=17#order">Хочу такое приглашение</a>

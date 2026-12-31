@@ -44,7 +44,9 @@ export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
   const wide = useMediaQuery("(min-width: 1024px) and (min-aspect-ratio: 5/4)")
   const touch = useMediaQuery("(hover: none) and (pointer: coarse)")
 
-  const [opened, setOpened] = React.useState(false)
+  // пришли из приглашения к вариантам или форме: заставку не показываем (класс ставит assets/js/transit.js)
+  const [skip] = React.useState(() => document.documentElement.classList.contains("no-splash"))
+  const [opened, setOpened] = React.useState(skip)
   const [spotReady, setSpotReady] = React.useState(false)
   const [onScreen, setOnScreen] = React.useState(true)
 
@@ -212,7 +214,7 @@ export function Hero({ data, designs }: { data: HeroData; designs: Design[] }) {
       <div ref={rootRef} className={cursor ? "hx hx-has-cursor" : "hx"} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
         <InkFilters />
         {cursor ? <InkCursor /> : null}
-        {reduced ? null : <InkSplash first={first} last={last} label="Электронные приглашения на свадьбу" onOpen={open} />}
+        {reduced || skip ? null : <InkSplash first={first} last={last} label="Электронные приглашения на свадьбу" onOpen={open} />}
 
         <div ref={canvasRef} className="hx-canvas" onTouchStart={onTouch} onTouchMove={onTouch} onTouchEnd={swipe ? hideSpot : undefined} onTouchCancel={swipe ? hideSpot : undefined}>
           <div className="hx-stage">

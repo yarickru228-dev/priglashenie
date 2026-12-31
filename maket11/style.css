@@ -96,51 +96,92 @@ html.preview .thaw__shot figcaption { position: static; transform: none; margin-
 .warm h3 { font: 400 calc(var(--u) * 7.4) / 1.15 var(--font-display); }
 .warm__list p:last-child { margin-top: 6px; font-size: max(14px, calc(var(--u) * 3.9)); line-height: 1.5; }
 
-/* ---------- дата ---------- */
+/* ---------- дата: проступает на замёрзшем окне ---------- */
 .when { text-align: center; }
-.when__date { font: 400 calc(var(--u) * 30) / 0.92 var(--font-display); }
-.when__date i { display: block; font: 500 0.36em / 1.2 var(--font-hand); font-style: normal; color: var(--berry); }
-.when__day { margin-top: calc(var(--u) * 2); color: var(--muted); }
-.when .cal { margin-top: calc(var(--u) * 9); }
+.frostwin { position: relative; width: min(90%, 350px); aspect-ratio: 3 / 4; margin: 0 auto calc(var(--u) * 12); overflow: hidden; border-radius: 180px 180px 16px 16px; color: #fff; background: radial-gradient(110% 62% at 50% 100%, rgba(255, 170, 96, 0.34), transparent 62%), linear-gradient(180deg, #132238, #2a4563); box-shadow: 0 26px 40px -24px rgba(20, 40, 70, 0.75); }
+.frostwin__text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.frostwin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.frostwin__disc { opacity: 0; }
+.frostwin__ring { transform: scale(1.55); }
+html.js:not(.preview) .frostwin__disc { opacity: 1; transition: opacity 1.9s ease 0.25s, transform 2.6s cubic-bezier(0.3, 0.6, 0.2, 1); }
+html.js:not(.preview) .frostwin__ring { transform: scale(1); transition: transform 2.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.2s; }
+html.js .frostwin.is-in .frostwin__disc { opacity: 0; transform: scale(1.7); }
+html.js .frostwin.is-in .frostwin__ring { transform: scale(1.55); }
+.when__date { font: 400 calc(var(--u) * 30) / 0.9 var(--font-display); }
+.when__date i { display: block; font: 500 0.36em / 1.2 var(--font-hand); font-style: normal; color: #ffd9c4; }
+.when__day { margin-top: calc(var(--u) * 3); font-size: max(14px, calc(var(--u) * 3.8)); line-height: 1.45; color: #d7e4f0; }
 .cal__month { font: 400 calc(var(--u) * 6) / 1.2 var(--font-display); margin-bottom: calc(var(--u) * 3); }
-.cal__day.is-wedding > span { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--berry); color: #fff; }
+.cal__day.is-wedding > span { color: #fff; font-weight: 600; font-size: 1.15em; text-shadow: 0 0 4px rgba(50, 0, 8, 0.9); }
+.cal__mark { position: absolute; left: 50%; top: 50%; width: 156%; max-width: none; height: auto; translate: -50% -50%; filter: sepia(1) saturate(5) hue-rotate(-48deg) brightness(0.6) contrast(1.15) drop-shadow(0 4px 5px rgba(60, 0, 12, 0.4)); }
 .when__lead { margin-top: calc(var(--u) * 11); font: 500 calc(var(--u) * 7) / 1.2 var(--font-hand); color: var(--berry); }
 .when__count { margin-top: calc(var(--u) * 3); }
 .when__count [data-num] { font: 400 calc(var(--u) * 11) / 1.1 var(--font-display); }
 .when__count [data-label] { color: var(--muted); }
 
-/* ---------- место ---------- */
+/* ---------- место: в доме зажигают свет ---------- */
 .place { background: #172636; color: #eef3f7; text-align: center; }
-.place__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.place__scene { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #101c2b; }
+.place__photo { width: 100%; height: 100%; object-fit: cover; }
+html.js:not(.preview) .place__photo { clip-path: circle(5% at 40% 64%); transform: scale(1.2); filter: brightness(1.3) sepia(0.4); transition: clip-path 2s cubic-bezier(0.65, 0, 0.25, 1), transform 3s cubic-bezier(0.2, 0.6, 0.2, 1), filter 2s ease; }
+html.js .place__scene.is-in .place__photo { clip-path: circle(130% at 40% 64%); transform: none; filter: none; }
+.place__snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .place .title { color: #fff; margin-bottom: calc(var(--u) * 4); }
 .place__text p { max-width: 30ch; margin: 0 auto calc(var(--u) * 7); }
 .place .btn--line { --btn-bg: #eef3f7; }
 
-/* ---------- цвета и пожелания ---------- */
-.dress { text-align: center; }
-.dress__text { max-width: 28ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 9); }
-.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 3); font-size: 14px; }
-.swatch { display: block; aspect-ratio: 3 / 4; margin-bottom: 10px; border-radius: 999px 999px 12px 12px; background-size: cover; background-position: center; box-shadow: 0 12px 18px -12px rgba(20, 40, 60, 0.6), inset 0 0 0 1px rgba(29, 51, 70, 0.14); }
+/* ---------- цвета: бирки на бечёвке ---------- */
+.dress { text-align: center; overflow: hidden; }
+.dress__text { max-width: 28ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 8); }
+.garland { position: relative; margin: 0 calc(var(--u) * -3); padding-bottom: calc(var(--u) * 3); }
+.garland__twine { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--u) * 9); overflow: visible; fill: none; stroke: #9a7449; stroke-width: 1.6; }
+.tags { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2.4); align-items: start; }
+.tags li { position: relative; margin-top: calc(var(--u) * 4.1); padding-top: 18px; transform-origin: 50% 0; filter: drop-shadow(0 10px 9px rgba(60, 40, 20, 0.28)); }
+.tags li:nth-child(2), .tags li:nth-child(3) { margin-top: calc(var(--u) * 6.9); }
+.tags li::before { content: ""; position: absolute; left: 50%; top: 0; width: 1.5px; height: 30px; background: #9a7449; z-index: 1; }
+.tag { display: block; padding: 24px calc(var(--u) * 2) calc(var(--u) * 4.2); font: 700 calc(var(--u) * 5.6) / 1 var(--font-hand); color: #2e1f0f; background: #c8a57a url(../assets/invite/art/kraft.webp) center top / 220px; clip-path: polygon(50% 0, 100% 15px, 100% 100%, 0 100%, 0 15px); }
+.tag::before { content: ""; position: absolute; left: 50%; top: 27px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35); }
+.tag__sw { display: block; aspect-ratio: 1; margin-bottom: calc(var(--u) * 2.4); border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 3px #fbf6ee, 0 3px 6px rgba(50, 30, 10, 0.35); }
 .swatch--frost { background-image: url(../assets/invite/art/m11-sw-frost.webp); }
 .swatch--pine { background-image: url(../assets/invite/art/m11-sw-pine.webp); }
 .swatch--berry { background-image: url(../assets/invite/art/m11-sw-berry.webp); }
 .swatch--milk { background-image: url(../assets/invite/art/m11-sw-milk.webp); }
-.wishes { background: #e4ecf2; }
-.wishes li { padding: calc(var(--u) * 5) calc(var(--u) * 6); border-radius: 20px; background: rgba(255, 255, 255, 0.86); font-size: max(15px, calc(var(--u) * 4.3)); line-height: 1.55; }
-.wishes li + li { margin-top: calc(var(--u) * 4); }
+html.js:not(.preview) .tags li { opacity: 0; }
+html.js .tags.is-in li { animation: swing 2.8s cubic-bezier(0.37, 0, 0.3, 1) var(--d) both; }
+.tags li:nth-child(1) { --d: 0s; }
+.tags li:nth-child(2) { --d: 0.14s; }
+.tags li:nth-child(3) { --d: 0.28s; }
+.tags li:nth-child(4) { --d: 0.42s; }
+@keyframes swing { 0% { opacity: 0; rotate: -24deg; } 8% { opacity: 1; } 24% { rotate: 15deg; } 42% { rotate: -9deg; } 58% { rotate: 5deg; } 74% { rotate: -2.5deg; } 88% { rotate: 1deg; } 100% { opacity: 1; rotate: 0deg; } }
 
-/* ---------- анкета, контакты ---------- */
+/* ---------- пожелания: стёкла, по краям нарастает мороз ---------- */
+.wishes { background: #d5e2ec; }
+.pane { position: relative; overflow: hidden; padding: calc(var(--u) * 11) calc(var(--u) * 11); border-radius: 14px; background: radial-gradient(closest-side, #fbfdff 45%, #a9c2d8 130%); text-align: center; font-size: max(15px, calc(var(--u) * 4.3)); line-height: 1.55; box-shadow: 0 18px 28px -20px rgba(20, 50, 80, 0.6); }
+.pane + .pane { margin-top: calc(var(--u) * 4); }
+.pane p { position: relative; z-index: 1; text-wrap: balance; }
+.pane img { position: absolute; left: -9%; top: -22%; width: 118%; height: 144%; max-width: none; pointer-events: none; opacity: 0.95; }
+html.js:not(.preview) .pane img { opacity: 0; transform: scale(1.7); transition: opacity 1.4s ease, transform 2.2s cubic-bezier(0.2, 0.6, 0.2, 1); }
+html.js:not(.preview) .pane p { opacity: 0; translate: 0 10px; transition: opacity 0.8s ease 0.35s, translate 0.9s var(--ease-out) 0.35s; }
+html.js .pane.is-in img { opacity: 0.95; transform: none; }
+html.js .pane.is-in p { opacity: 1; translate: 0 0; }
+
+/* ---------- анкета: письмо на столе зимней ночью, ответ запечатывается сургучом ---------- */
+.reply { overflow: hidden; padding-inline: calc(var(--u) * 5); background: #172636; }
+.letter { position: relative; padding: calc(var(--u) * 12) calc(var(--u) * 6) calc(var(--u) * 9); border-radius: 6px; background: #fbf8f2 url(../assets/invite/art/paper-ivory.webp) center / 420px; box-shadow: 0 28px 44px -24px rgba(0, 0, 0, 0.75); }
 .reply__lead { margin: calc(var(--u) * -5) 0 calc(var(--u) * 9); text-align: center; color: var(--muted); }
 .reply .btn { width: 100%; }
 .reply .rsvp__done { text-align: center; }
+.reply__seal { display: block; width: calc(var(--u) * 34); height: auto; margin: 0 auto calc(var(--u) * 6); rotate: -8deg; filter: sepia(1) saturate(5) hue-rotate(-48deg) brightness(0.62) contrast(1.15) drop-shadow(0 8px 8px rgba(60, 0, 12, 0.45)); }
 .rsvp__big { font: 400 calc(var(--u) * 10) / 1.15 var(--font-display); color: var(--berry); margin-bottom: 10px; }
+.reply__burst { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
 .contacts { text-align: center; background: #e4ecf2; }
 .contacts p { max-width: 28ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 7); }
 .contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
 /* ---------- финал ---------- */
 .foot { background: var(--paper); }
+.foot__photo { position: relative; }
 .foot__photo img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.foot__snow { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 2 / 3; pointer-events: none; }
 .foot__photo figcaption { padding: calc(var(--u) * 6) calc(var(--u) * 6) 0; text-align: center; font: 600 calc(var(--u) * 9.4) / 1.1 var(--font-hand); color: var(--berry); text-wrap: balance; }
 .foot__body { padding-top: 0; }
 .foot__body .foot__links { margin-top: calc(var(--u) * 4); }

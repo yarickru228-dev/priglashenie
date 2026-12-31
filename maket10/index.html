@@ -10,12 +10,14 @@
   <link rel="preload" href="../assets/invite/photos/m10-cover.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="../assets/css/transit.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/js/transit.js?v=1"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=2" type="module"></script>
+  <script src="scene.js?v=3" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -55,19 +57,45 @@
 
     <section class="shore" aria-labelledby="shore-title">
       <h2 class="title" id="shore-title">Наши берега</h2>
-      <figure class="shot" data-reveal>
-        <img src="../assets/invite/photos/m10-1.webp" alt="Марина с букетом и Тимур на пляже вечером" loading="lazy" width="900" height="1349">
+      <figure class="card">
+        <img class="card__photo" src="../assets/invite/photos/m10-1.webp" alt="Марина с букетом и Тимур на пляже вечером" loading="lazy" width="900" height="1349">
         <figcaption><b>Первый отпуск вдвоём.</b> Вода была +17, Тимур всё равно полез.</figcaption>
+        <img class="card__stamp" src="../assets/invite/art/stamp-train.webp" alt="" loading="lazy">
+        <svg class="post" viewBox="0 0 150 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="19"/>
+          <path d="M64 20q9-6 18 0t18 0 18 0 18 0M64 32q9-6 18 0t18 0 18 0 18 0M64 44q9-6 18 0t18 0 18 0 18 0"/>
+          <path id="post1" class="post__ring" d="M32 8a24 24 0 1 1-.1 0"/>
+          <text><textPath href="#post1" startOffset="3%">АНАПА · МОРСКАЯ ПОЧТА</textPath></text>
+          <text class="post__date" x="32" y="36">VIII.24</text>
+        </svg>
       </figure>
-      <figure class="shot shot--right" data-reveal>
-        <img src="../assets/invite/photos/m10-2.webp" alt="Марина и Тимур смотрят друг на друга у воды" loading="lazy" width="900" height="1349">
+      <figure class="card card--b">
+        <img class="card__photo" src="../assets/invite/photos/m10-2.webp" alt="Марина и Тимур смотрят друг на друга у воды" loading="lazy" width="900" height="1349">
         <figcaption><b>Тот самый вечер.</b> Тимур задал вопрос, Марина ответила раньше, чем он договорил.</figcaption>
+        <img class="card__stamp" src="../assets/invite/art/stamp-marianne.webp" alt="" loading="lazy">
+        <svg class="post" viewBox="0 0 150 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="19"/>
+          <path d="M64 20q9-6 18 0t18 0 18 0 18 0M64 32q9-6 18 0t18 0 18 0 18 0M64 44q9-6 18 0t18 0 18 0 18 0"/>
+          <path id="post2" class="post__ring" d="M32 8a24 24 0 1 1-.1 0"/>
+          <text><textPath href="#post2" startOffset="3%">АНАПА · МОРСКАЯ ПОЧТА</textPath></text>
+          <text class="post__date" x="32" y="36">VI.25</text>
+        </svg>
       </figure>
-      <figure class="shot" data-reveal>
-        <img src="../assets/invite/photos/m10-3.webp" alt="Марина в свадебном платье танцует с Тимуром у моря" loading="lazy" width="900" height="1349">
+      <figure class="card card--c">
+        <img class="card__photo" src="../assets/invite/photos/m10-3.webp" alt="Марина в свадебном платье танцует с Тимуром у моря" loading="lazy" width="900" height="1349">
         <figcaption><b>Репетиция танца.</b> Платье проверено ветром.</figcaption>
+        <img class="card__stamp" src="../assets/invite/art/stamp-plane.webp" alt="" loading="lazy">
+        <svg class="post" viewBox="0 0 150 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="19"/>
+          <path d="M64 20q9-6 18 0t18 0 18 0 18 0M64 32q9-6 18 0t18 0 18 0 18 0M64 44q9-6 18 0t18 0 18 0 18 0"/>
+          <path id="post3" class="post__ring" d="M32 8a24 24 0 1 1-.1 0"/>
+          <text><textPath href="#post3" startOffset="3%">АНАПА · МОРСКАЯ ПОЧТА</textPath></text>
+          <text class="post__date" x="32" y="36">IX.26</text>
+        </svg>
       </figure>
     </section>
+
+    <div class="surf" aria-hidden="true"><div class="surf__in"><img src="../assets/invite/art/m10-wave.webp" alt="" loading="lazy" width="1530" height="1390"></div></div>
 
     <section class="sec tide" aria-labelledby="tide-title">
       <h2 class="title" id="tide-title">Расписание приливов</h2>
@@ -87,7 +115,7 @@
       <h2 class="vh" id="when-title">Дата свадьбы</h2>
       <p class="when__date"><span data-fill="day"></span> <i data-fill="month"></i></p>
       <p class="when__day"><span data-fill="weekday"></span>, встречаемся в <span data-fill="time"></span></p>
-      <div class="cal" data-calendar></div>
+      <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/seal.webp" alt=""></template></div>
       <p class="when__lead">До встречи на берегу</p>
       <div class="count when__count" data-countdown>
         <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
@@ -109,11 +137,11 @@
     <section class="sec dress" aria-labelledby="dress-title">
       <h2 class="title" id="dress-title">Цвета берега</h2>
       <p class="dress__text">Приходите в светлом льне и в цветах моря.</p>
-      <ul class="pebbles">
-        <li data-reveal><i class="pebble pebble--sand"></i>песок</li>
-        <li data-reveal><i class="pebble pebble--sea"></i>волна</li>
-        <li data-reveal><i class="pebble pebble--dusk"></i>закат</li>
-        <li data-reveal><i class="pebble pebble--linen"></i>лён</li>
+      <ul class="marks">
+        <li data-reveal><i class="mark mark--sand"></i>песок</li>
+        <li data-reveal><i class="mark mark--sea"></i>волна</li>
+        <li data-reveal><i class="mark mark--dusk"></i>закат</li>
+        <li data-reveal><i class="mark mark--linen"></i>лён</li>
       </ul>
     </section>
 
@@ -127,6 +155,8 @@
     </section>
 
     <section class="sec reply" aria-labelledby="reply-title">
+      <div class="sheet">
+      <img class="sheet__stamp" src="../assets/invite/art/stamp-cross.webp" alt="" loading="lazy">
       <h2 class="title" id="reply-title">Ответное письмо</h2>
       <p class="reply__lead">Ответьте до <span data-fill="deadline"></span>.</p>
       <form class="rsvp" data-rsvp novalidate>
@@ -156,6 +186,8 @@
         <p class="rsvp__big">Письмо ушло в море</p>
         <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
       </div>
+      </div>
+      <img class="reply__surf" src="../assets/invite/art/m10-wave.webp" alt="" aria-hidden="true" loading="lazy" width="1530" height="1390">
     </section>
 
     <section class="sec contacts" aria-labelledby="contacts-title">

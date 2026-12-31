@@ -11,12 +11,14 @@
   <link rel="preload" href="../assets/invite/photos/m13-hero.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/css/transit.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/js/transit.js?v=1"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=1" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -76,7 +78,7 @@
         <p><b data-fill="day"></b><span data-fill="month"></span></p>
       </div>
       <p class="when__day"><span data-fill="weekday"></span>, сбор в <span data-fill="time"></span></p>
-      <div class="cal" data-calendar></div>
+      <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/m13-lemon.webp" alt=""></template></div>
       <p class="when__lead">До свадьбы</p>
       <div class="count when__count" data-countdown>
         <div data-unit="days"><span data-num>0</span><span data-label>дней</span></div>
@@ -111,14 +113,16 @@
       </div>
     </section>
 
+    <div class="strip" aria-hidden="true"></div>
+
     <section class="sec dress" aria-labelledby="dress-title">
       <h2 class="title" id="dress-title">Что надеть</h2>
       <p class="dress__text">Лён и хлопок в цветах сада. Каблуки берите устойчивые: на причале доски, а на террасе плитка.</p>
       <ul class="colors">
-        <li data-reveal><i class="colors__i colors__i--lemon"></i>лимон</li>
-        <li data-reveal><i class="colors__i colors__i--leaf"></i>листва</li>
-        <li data-reveal><i class="colors__i colors__i--lake"></i>вода</li>
-        <li data-reveal><i class="colors__i colors__i--linen"></i>лён</li>
+        <li data-reveal><span class="serve"><img src="../assets/invite/art/m13-plate.webp" alt="" loading="lazy" width="640" height="640"><i class="colors__i colors__i--lemon"></i></span>лимон</li>
+        <li data-reveal><span class="serve"><img src="../assets/invite/art/m13-plate.webp" alt="" loading="lazy" width="640" height="640"><i class="colors__i colors__i--leaf"></i></span>листва</li>
+        <li data-reveal><span class="serve"><img src="../assets/invite/art/m13-plate.webp" alt="" loading="lazy" width="640" height="640"><i class="colors__i colors__i--lake"></i></span>вода</li>
+        <li data-reveal><span class="serve"><img src="../assets/invite/art/m13-plate.webp" alt="" loading="lazy" width="640" height="640"><i class="colors__i colors__i--linen"></i></span>лён</li>
       </ul>
     </section>
 
@@ -128,6 +132,7 @@
     </section>
 
     <section class="sec reply" aria-labelledby="reply-title">
+      <div class="letter">
       <h2 class="title" id="reply-title">Ответьте нам</h2>
       <p class="reply__lead">До <span data-fill="deadline"></span>: успеем забронировать отель и катер.</p>
       <form class="rsvp" data-rsvp novalidate>
@@ -155,9 +160,13 @@
         <button class="btn" type="submit">Отправить ответ</button>
       </form>
       <div class="rsvp__done" tabindex="-1" hidden>
-        <img src="../assets/invite/art/m13-lemon.webp" alt="" width="720" height="720">
+        <div class="reveal-tiles">
+          <img src="../assets/invite/photos/m13-3.webp" alt="Катер на озере среди зелёных гор" width="1000" height="666">
+        </div>
         <p class="rsvp__big">Спасибо!</p>
-        <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+        <p class="rsvp__drink"></p>
+        <p class="rsvp__demo">Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
       </div>
     </section>
 
@@ -171,6 +180,7 @@
     </section>
 
     <footer class="foot sec">
+      <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p class="foot__big">До встречи на причале</p>
       <div class="foot__links">
         <a class="btn" href="../?maket=13#order">Хочу такое приглашение</a>

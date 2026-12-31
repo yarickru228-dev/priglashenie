@@ -1,5 +1,5 @@
 // Макет 10: волна накрывает обложку и уходит, письмо разворачивается свитком, расписание заливает «прилив».
-import { $, $$, start, gate, onOpen, clamp, lerp, preview, fonts } from '../assets/invite/core.js'
+import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 
 const gsap = window.gsap
@@ -86,4 +86,30 @@ else {
   })
 }
 
-fonts([['400 40px Kurale', 'Марина Тимур'], ['400 16px "Golos Text"', 'берег']]).then(() => ScrollTrigger.refresh())
+/* ---------- открытки и ответное письмо ---------- */
+for (const card of $$('.card')) onceVisible(card, () => card.classList.add('is-in'), '0px 0px -16% 0px')
+
+// отправленный лист складывается конвертом, и его забирает волна
+document.addEventListener('rsvp:done', () => {
+  if (preview) return
+  const sheet = $('.sheet')
+  const reply = $('.reply')
+  const surf = $('.reply__surf')
+  const letter = document.createElement('div')
+  letter.className = 'letter-fly'
+  sheet.append(letter)
+  const drop = reply.offsetHeight - sheet.offsetTop - sheet.offsetHeight * 0.55
+  const rise = Math.min(reply.offsetHeight * 0.55, 340)
+  gsap.set(sheet.querySelectorAll('.rsvp__done > *'), { autoAlpha: 0, y: 14 })
+  gsap.timeline({ onComplete: () => letter.remove() })
+    .to(letter, { scaleY: 0.46, duration: 0.5, ease: 'power2.inOut' }, 0.1)
+    .to(letter, { scaleX: 0.6, scaleY: 0.3, rotation: -5, duration: 0.4, ease: 'power2.out' }, 0.6)
+    .to(letter, { y: drop, rotation: 11, duration: 0.9, ease: 'power2.in' }, 1)
+    .fromTo(surf, { autoAlpha: 1, y: 0 }, { y: -rise, duration: 1, ease: 'power2.out' }, 1.05)
+    .to(letter, { autoAlpha: 0, duration: 0.25 }, 1.75)
+    .to(surf, { y: 0, duration: 1.3, ease: 'power2.inOut' }, 2.15)
+    .set(surf, { autoAlpha: 0 }, 3.45)
+    .to(sheet.querySelectorAll('.rsvp__done > *'), { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }, 1.9)
+})
+
+fonts([['400 40px Kurale', 'Марина Тимур'], ['700 24px Caveat', 'берег'], ['400 16px "Golos Text"', 'берег']]).then(() => ScrollTrigger.refresh())

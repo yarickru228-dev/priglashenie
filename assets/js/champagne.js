@@ -125,12 +125,10 @@
 
   var done = false;               /* последний кадр показан */
   var auto = false;               /* анимацию доигрываем сами, без прокрутки */
-  var leaving = false;            /* зритель повернул назад, не дождавшись конца */
   var maxA = 0;                   /* самый дальний кадр, до которого дошли (назад анимация не идёт) */
   var curA = 0;                   /* кадр, который сейчас на экране */
   /* на айфоне прокручивается body, а не окно (boot.js) */
   function pageY() { return Math.max(window.scrollY, document.body.scrollTop); }
-  var lastY = pageY();
   var ticking = false, idleTimer = 0, autoId = 0;
 
   function travelPx() { return section.offsetHeight - stage.offsetHeight; }
@@ -143,11 +141,6 @@
   }
 
   function show(a) { curA = a; render(a); }
-
-  function onScreen() {
-    var r = section.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight;
-  }
 
   /* Блок проигран: убираем «липкую» высоту, и он становится обычной картинкой, на которой экран не стоит.
      Прокрутку поправляем ровно на столько, чтобы картинка осталась на том же месте экрана. */
@@ -167,49 +160,38 @@
     show(1);
   }
 
-  /* Блок ушёл с экрана: сворачиваем его, но только когда прокрутка остановилась,
-     иначе поправка оборвёт плавный переход по ссылке из меню. */
-  function collapseIdle() {
-    if (finger) return;                  /* палец ещё на экране: touchend заведёт таймер снова */
-    if (wanted || !onScreen()) collapse();
+  /* Сворачиваем, только когда палец убран, прокрутка стоит и блока на экране нет. Тогда поправка не видна
+     и не обрывает инерцию. Пока блок на экране, он остаётся как есть, иначе страница на глазах прыгает */
+  var finger = false;
+  function offScreen() {
+    var r = section.getBoundingClientRect();
+    return r.bottom <= 0 || r.top >= window.innerHeight;
   }
   function collapseWhenIdle() {
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(collapseIdle, 160);
+    idleTimer = setTimeout(function () {
+      if (!finger && offScreen()) collapse();
+    }, 220);
   }
-
-  /* На айфоне нельзя поправлять прокрутку, пока палец на экране или страница катится по инерции:
-     она в этот момент дёргается. Там блок на экране сворачивается, когда всё остановилось */
-  var ios = document.documentElement.classList.contains("is-ios");
-  var finger = false, wanted = false;
-  function collapseSoon() {
-    if (!ios) { collapse(); return; }
-    wanted = true;
-    collapseWhenIdle();
-  }
-  if (ios) {
-    document.addEventListener("touchstart", function () { finger = true; }, { passive: true });
-    ["touchend", "touchcancel"].forEach(function (type) {
-      document.addEventListener(type, function (e) {
-        finger = e.touches.length > 0;
-        if (!section.classList.contains("is-static") && done) collapseWhenIdle();
-      }, { passive: true });
-    });
-  }
+  document.addEventListener("touchstart", function () { finger = true; }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      finger = e.touches.length > 0;
+      if (done && !section.classList.contains("is-static")) collapseWhenIdle();
+    }, { passive: true });
+  });
 
   function finish() {
     cancelAnimationFrame(autoId);
     auto = false;
     done = true;
     show(1);
-    if (leaving && onScreen()) collapseSoon();
-    else collapseWhenIdle();
+    collapseWhenIdle();
   }
 
   /* зритель вернулся наверх, не досмотрев: доигрываем сами и оставляем картинкой */
   function playOut() {
     auto = true;
-    leaving = true;
     var from = maxA, t0 = 0;
     var dur = clamp((1 - from) * 1600, 450, 1600);
     function tick(t) {
@@ -224,13 +206,8 @@
   }
 
   function step() {
-    var y = pageY();
-    var up = y < lastY;
-    lastY = y;
     if (done) {
-      /* после просмотра на блоке не останавливаемся: пошли вверх, он уже картинка */
-      if (up && onScreen()) collapseSoon();
-      else collapseWhenIdle();
+      collapseWhenIdle();
       return;
     }
     if (auto) return;

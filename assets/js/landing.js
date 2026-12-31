@@ -47,7 +47,8 @@
     var mSel = document.getElementById("order-maket");
     if (maket && mSel) mSel.value = maket;
     var target = document.getElementById("order");
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target && window.smoothScrollTo) window.smoothScrollTo(target);
+    else if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-order-maket], [data-order-tariff]");
@@ -199,9 +200,10 @@
      Якорь из адреса убирает boot.js, поэтому цель передаётся параметром. После перехода адрес чистим:
      обновление страницы снова начнётся сверху. */
   var params = new URLSearchParams(location.search);
+  var carried = params.get("from"); /* пришли плавным переходом: прокрутку ведёт transit.js */
   var picked = params.get("maket");
   if (!/^([1-9]|1[0-7])$/.test(picked || "")) picked = null;
-  if (picked || params.get("to") === "variants") {
+  if (picked || params.get("to") === "variants" || carried) {
     var goal = document.getElementById(picked ? "order" : "variants");
     var select = document.getElementById("order-maket");
     if (picked && select) select.value = picked;
@@ -211,7 +213,7 @@
       window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
     });
     var go = function () {
-      if (goal && !touched) goal.scrollIntoView({ block: "start", behavior: "instant" });
+      if (goal && !touched && !carried) goal.scrollIntoView({ block: "start", behavior: "instant" });
     };
     window.addEventListener("load", function () {
       /* дважды: карусель и тарифы дорисовываются после загрузки и сдвигают страницу */

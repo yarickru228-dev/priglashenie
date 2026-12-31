@@ -124,6 +124,7 @@
   animation: hero-hide 0s linear 3.5s forwards;
 }
 @keyframes hero-hide { to { visibility: hidden; } }
+.js.no-splash .hero:has(.hero__static)::before { content: none; }
 
 /* ---------- шампанское: пробка и пена летят по прокрутке, один раз ---------- */
 /* Блок «прилипает» к экрану на высоту --travel, пока скрипт ведёт анимацию.

@@ -94,7 +94,10 @@ html.preview .wheel__list { position: static; width: auto; height: auto; overflo
 .when__day { color: var(--muted); }
 .when .cal { margin-top: calc(var(--u) * 9); }
 .cal__month { font: 400 22px / 1.3 var(--font-display); color: var(--cobalt); margin-bottom: 12px; }
-.cal__day.is-wedding > span { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--lemon); color: var(--ink); font-weight: 700; }
+.cal__day.is-wedding > span { color: var(--ink); font-weight: 700; font-size: 1.2em; text-shadow: 0 0 6px #fff, 0 0 3px #fff; }
+.cal__mark { position: absolute; left: 50%; top: 50%; width: 152%; max-width: none; height: auto; translate: -50% -50%; filter: drop-shadow(0 4px 5px rgba(120, 90, 0, 0.35)); }
+html.js:not(.preview) .cal__mark { scale: 0; rotate: -200deg; transition: scale 0.8s cubic-bezier(0.3, 1.4, 0.5, 1), rotate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+html.js .cal.is-in .cal__mark { scale: 1; rotate: 0deg; }
 .when__lead { margin-top: calc(var(--u) * 10); font: 400 22px / 1.3 var(--font-display); color: var(--cobalt); }
 .when__count { margin-top: calc(var(--u) * 4); }
 .when__count [data-num] { font: 400 calc(var(--u) * 9) / 1.2 var(--font-display); color: var(--cobalt); }
@@ -116,15 +119,29 @@ html.preview .wheel__list { position: static; width: auto; height: auto; overflo
 .place__text p { max-width: 31ch; margin: 0 auto calc(var(--u) * 7); }
 .place .btn--line { --btn-bg: #fdfbf4; }
 
-/* ---------- цвета ---------- */
+/* ---------- плиточная лента ---------- */
+.strip { position: relative; height: calc(var(--u) * 16); overflow: hidden; }
+.strip::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% + var(--u) * 16); background: url(../assets/invite/art/m13-tile.webp) 0 0 / calc(var(--u) * 16) repeat-x; animation: drift 5s linear infinite; }
+@keyframes drift { to { transform: translate3d(calc(var(--u) * -16), 0, 0); } }
+
+/* ---------- цвета: каждый подан на своей тарелке ---------- */
 .dress { text-align: center; }
 .dress__text { max-width: 31ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 9); }
-.colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 3); font-size: 14px; }
-.colors__i { display: block; aspect-ratio: 1; margin-bottom: 10px; border-radius: 50%; background-size: cover; box-shadow: 0 12px 16px -10px rgba(16, 36, 76, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.6); }
+.colors { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--u) * 7) calc(var(--u) * 6); max-width: calc(var(--u) * 80); margin: 0 auto; font: 400 calc(var(--u) * 5) / 1.2 var(--font-display); color: var(--cobalt); }
+.serve { position: relative; display: block; aspect-ratio: 1; margin-bottom: 10px; }
+.serve img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 16px rgba(16, 36, 76, 0.32)); }
+.colors__i { position: absolute; left: 26%; top: 26%; width: 48%; aspect-ratio: 1; border-radius: 50%; background-size: cover; box-shadow: 0 5px 9px -4px rgba(16, 36, 76, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
 .colors__i--lemon { background-image: url(../assets/invite/art/m13-sw-lemon.webp); }
 .colors__i--leaf { background-image: url(../assets/invite/art/m13-sw-leaf.webp); }
 .colors__i--lake { background-image: url(../assets/invite/art/m13-sw-lake.webp); }
 .colors__i--linen { background-image: url(../assets/invite/art/m13-sw-linen.webp); }
+html.js:not(.preview) .serve img { rotate: -130deg; transition: rotate 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s); }
+html.js:not(.preview) .colors__i { scale: 0; transition: scale 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d, 0s) + 0.55s); }
+.colors li:nth-child(2) { --d: 0.14s; }
+.colors li:nth-child(3) { --d: 0.08s; }
+.colors li:nth-child(4) { --d: 0.22s; }
+html.js .colors li.is-in img { rotate: 0deg; }
+html.js .colors li.is-in .colors__i { scale: 1; }
 
 /* ---------- дерево ---------- */
 .tree { position: relative; height: calc(var(--svh) * 70); min-height: 420px; overflow: hidden; }
@@ -132,17 +149,30 @@ html.preview .wheel__list { position: static; width: auto; height: auto; overflo
 .tree p { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 9); text-align: center; color: #fffaf0; font: 400 calc(var(--u) * 7) / 1.3 var(--font-display); text-shadow: 0 2px 14px rgba(6, 22, 6, 0.7); }
 
 /* ---------- анкета и контакты ---------- */
+.reply { background: linear-gradient(rgba(27, 66, 130, 0.72), rgba(27, 66, 130, 0.72)), url(../assets/invite/art/m13-tile.webp) 0 0 / calc(var(--u) * 22); padding-inline: calc(var(--u) * 5); }
+.letter { position: relative; padding: calc(var(--u) * 11) calc(var(--u) * 6) calc(var(--u) * 9); background: var(--paper); border: 2px solid var(--cobalt); outline: 6px solid var(--paper); box-shadow: 0 0 0 8px var(--cobalt), 0 24px 40px -18px rgba(8, 20, 50, 0.75); }
 .reply__lead { max-width: 30ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 9); text-align: center; color: var(--muted); }
 .choices--row { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .reply .btn { width: 100%; }
 .reply .rsvp__done { text-align: center; }
-.rsvp__done img { width: 46%; height: auto; margin: 0 auto 20px; }
-.rsvp__big { font: 400 32px / 1.2 var(--font-display); color: var(--cobalt); margin-bottom: 8px; }
+.reveal-tiles { position: relative; aspect-ratio: 4 / 3; margin-bottom: calc(var(--u) * 6); overflow: hidden; perspective: 900px; }
+.reveal-tiles img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reveal-tiles i { position: absolute; width: 25.3%; height: 33.6%; background: #f5f1e4 url(../assets/invite/art/m13-tile.webp) center / cover; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); backface-visibility: hidden; }
+.rsvp__big { font: 400 calc(var(--u) * 6.4) / 1.25 var(--font-display); color: var(--cobalt); margin-bottom: 8px; text-wrap: balance; overflow-wrap: anywhere; }
+.rsvp__drink { font: 400 calc(var(--u) * 5) / 1.35 var(--font-display); margin-bottom: 12px; text-wrap: balance; }
+.rsvp__demo { font-size: 14px; color: var(--muted); }
 .contacts { text-align: center; background: #fff6d8; }
 .contacts p { max-width: 29ch; margin: calc(var(--u) * -3) auto calc(var(--u) * 7); }
 .contacts__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
 /* ---------- финал ---------- */
-.foot { text-align: center; background: var(--paper) url(../assets/invite/art/m13-tile.webp) top center / 25% repeat-x; padding-top: calc(25% + var(--u) * 12); }
+.foot { position: relative; text-align: center; background: var(--paper); padding-top: calc(25% + var(--u) * 12); }
+.band { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(4, 1fr); perspective: 700px; }
+.band i { aspect-ratio: 1; background: url(../assets/invite/art/m13-tile.webp) center / cover; }
+html.js:not(.preview) .band i { transform: rotateY(92deg); opacity: 0; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s), opacity 0.2s linear var(--d, 0s); }
+.band i:nth-child(2) { --d: 0.14s; }
+.band i:nth-child(3) { --d: 0.28s; }
+.band i:nth-child(4) { --d: 0.42s; }
+html.js .band.is-in i { transform: none; opacity: 1; }
 .foot__big { font: 400 calc(var(--u) * 8.4) / 1.2 var(--font-display); color: var(--cobalt); text-wrap: balance; }
 .foot__note { color: var(--muted); }

@@ -11,12 +11,14 @@
   <link rel="preload" href="../assets/invite/art/m14-header.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/css/transit.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/js/transit.js?v=1"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=1" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -103,8 +105,12 @@
     </section>
 
     <section class="sec when" aria-labelledby="when-title">
+      <canvas class="night-sparks" aria-hidden="true"></canvas>
       <h2 class="title" id="when-title">Когда пир</h2>
-      <p class="when__date"><span data-fill="dot"></span></p>
+      <div class="frame">
+        <img src="../assets/invite/art/cartouche.webp" alt="" aria-hidden="true" loading="lazy" width="660" height="882">
+        <p class="frame__date"><b data-fill="day"></b><span data-fill="month"></span><span data-fill="yyyy"></span></p>
+      </div>
       <p class="when__day"><span data-fill="weekday"></span>, начало в <span data-fill="time"></span></p>
       <div class="cal" data-calendar><template><img class="cal__mark" src="../assets/invite/art/m14-feather.webp" alt=""></template></div>
       <p class="when__lead">До пира осталось</p>
@@ -135,6 +141,8 @@
     <section class="sec reply" aria-labelledby="reply-title">
       <h2 class="title" id="reply-title">Куда путь держите?</h2>
       <p class="reply__lead">Ответьте до <span data-fill="deadline"></span>, чтобы мы накрыли столы.</p>
+      <div class="gramota">
+      <img class="gramota__head" src="../assets/invite/art/m14-header.webp" alt="" aria-hidden="true" loading="lazy" width="960" height="272">
       <form class="rsvp" data-rsvp novalidate>
         <div class="field">
           <label for="name">Имя и фамилия</label>
@@ -153,8 +161,10 @@
       </form>
       <div class="rsvp__done" tabindex="-1" hidden>
         <img src="../assets/invite/art/m14-feather.webp" alt="" width="860" height="860">
+        <img class="gramota__seal" src="../assets/invite/art/seal.webp" alt="" aria-hidden="true" width="234" height="236">
         <p class="rsvp__big">Гонец ускакал</p>
         <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
       </div>
     </section>
 
@@ -168,6 +178,8 @@
     </section>
 
     <footer class="foot sec">
+      <canvas class="night-sparks" aria-hidden="true"></canvas>
+      <img class="foot__feather" src="../assets/invite/art/m14-feather.webp" alt="" aria-hidden="true" loading="lazy" width="860" height="860">
       <p class="foot__big">Тут и сказке конец,<br>а кто пришёл, молодец</p>
       <div class="foot__links">
         <a class="btn" href="../?maket=14#order">Хочу такое приглашение</a>

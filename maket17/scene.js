@@ -148,4 +148,20 @@ if (mark && !preview) {
   onceVisible($('.cal'), () => gsap.to(mark, { autoAlpha: 1, x: 0, y: 0, duration: 1.8, delay: 0.2, ease: 'power3.out' }), '0px 0px -28% 0px')
 }
 
+/* ---------- ответ: шар уносит бирку с именем ---------- */
+document.addEventListener('rsvp:done', (event) => {
+  const done = $('.reply .rsvp__done')
+  const name = $('#name').value.trim()
+  const coming = event.detail.going !== 'no'
+  $('.flight__tag', done).textContent = name || 'Ваше место'
+  $('.rsvp__big', done).textContent = coming ? 'Место за вами' : 'Помашем вам сверху'
+  if (preview) return
+  const words = $$(':scope > p', done)
+  gsap.set(words, { autoAlpha: 0, y: 12 })
+  gsap.timeline()
+    .fromTo($('.flight__lift', done), { y: () => $('.flight', done).clientHeight }, { y: 0, duration: 2.6, ease: 'power2.out' }, 0.2)
+    .fromTo($$('.flight__cloud', done), { y: -60 }, { y: 0, duration: 2.8, ease: 'power2.out' }, 0.2)
+    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.5)
+})
+
 fonts([['400 40px "Dita Sweet"', 'Алёна и Степан'], ['400 16px Onest', 'высота']]).then(() => ScrollTrigger.refresh())

@@ -1,7 +1,8 @@
 // Сюжетный блок на прокрутке: пока секция «прилипает» к экрану, прокрутка ведёт сцену.
 // Как шампанское на главной: проигрывается один раз и назад не идёт. Если зритель повернул назад
 // раньше конца, сцена доигрывается сама. Потом блок становится обычной картинкой (is-static),
-// и экран на нём больше не останавливается.
+// и экран на нём больше не останавливается. Сворачивается он только за пределами экрана и когда
+// прокрутка стоит: иначе страница на глазах прыгает и обрывается инерция пальца.
 import { clamp, preview } from './core.js'
 
 const root = document.documentElement
@@ -15,9 +16,7 @@ export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }
   let auto = false
   let target = 0
   let shown = 0
-  let lastY = pageY()
   let finger = false
-  let wanted = false
   let raf = 0
   let autoRaf = 0
   let idle = 0
@@ -28,9 +27,9 @@ export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }
     const t = travel()
     return t <= 0 ? 1 : clamp((before() - section.getBoundingClientRect().top) / t, 0, 1)
   }
-  const onScreen = () => {
+  const offScreen = () => {
     const r = section.getBoundingClientRect()
-    return r.bottom > 0 && r.top < window.innerHeight
+    return r.bottom <= 0 || r.top >= window.innerHeight
   }
 
   // кадр плавно догоняет прокрутку: колёсико мыши листает ступеньками, а сцена идёт ровно
@@ -63,21 +62,11 @@ export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }
     if (shift > 0) scroller.scrollTo({ top: y - shift, left: 0, behavior: 'instant' })
     window.ScrollTrigger?.refresh()
   }
-  // сворачиваем только когда прокрутка остановилась, иначе поправка оборвёт плавное движение
-  const collapseIdle = () => {
-    if (finger) return
-    if (wanted || !onScreen()) collapse()
-  }
   const collapseWhenIdle = () => {
     clearTimeout(idle)
-    idle = setTimeout(collapseIdle, 160)
-  }
-  const collapseSoon = () => {
-    if (!ios) collapse()
-    else {
-      wanted = true
-      collapseWhenIdle()
-    }
+    idle = setTimeout(() => {
+      if (!finger && offScreen()) collapse()
+    }, 220)
   }
 
   function finish() {
@@ -110,12 +99,8 @@ export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }
   }
 
   function onScroll() {
-    const y = pageY()
-    const up = y < lastY - 1
-    lastY = y
     if (done) {
-      if (up && onScreen()) collapseSoon()
-      else collapseWhenIdle()
+      collapseWhenIdle()
       return
     }
     if (auto) return
@@ -134,14 +119,12 @@ export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }
   root.style.overflowAnchor = 'none'
   document.body.style.overflowAnchor = 'none'
 
-  if (ios) {
-    document.addEventListener('touchstart', () => { finger = true }, { passive: true })
-    for (const type of ['touchend', 'touchcancel']) {
-      document.addEventListener(type, (e) => {
-        finger = e.touches.length > 0
-        if (done && !section.classList.contains('is-static')) collapseWhenIdle()
-      }, { passive: true })
-    }
+  document.addEventListener('touchstart', () => { finger = true }, { passive: true })
+  for (const type of ['touchend', 'touchcancel']) {
+    document.addEventListener(type, (e) => {
+      finger = e.touches.length > 0
+      if (done && !section.classList.contains('is-static')) collapseWhenIdle()
+    }, { passive: true })
   }
 
   target = shown = Math.min(progress() / end, 1)

@@ -1,6 +1,6 @@
 // Макет 11: гость протирает замёрзшее окно, три зимы оттаивают по прокрутке,
 // а столбик настоящего градусника показывает температуру каждого события.
-import { $, $$, start, gate, onOpen, clamp, lerp, preview, low, dpr, loop, rng, fonts } from '../assets/invite/core.js'
+import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, low, dpr, loop, rng, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 
 const gsap = window.gsap
@@ -138,44 +138,114 @@ if (document.contains(glass)) {
   }
 }
 
-/* ---------- снег на первом экране ---------- */
-const snow = $('.snow')
+/* ---------- снег ---------- */
+const flake = document.createElement('canvas')
 {
-  const ctx = snow.getContext('2d')
-  const random = rng(11)
-  const dot = document.createElement('canvas')
-  dot.width = dot.height = 32
-  const d = dot.getContext('2d')
+  flake.width = flake.height = 32
+  const d = flake.getContext('2d')
   const g = d.createRadialGradient(16, 16, 0, 16, 16, 16)
   g.addColorStop(0, 'rgba(255,255,255,1)')
   g.addColorStop(0.45, 'rgba(255,255,255,0.8)')
   g.addColorStop(1, 'rgba(255,255,255,0)')
   d.fillStyle = g
   d.fillRect(0, 0, 32, 32)
-  const flakes = Array.from({ length: low ? 45 : 90 }, () => ({ x: random(), y: random(), r: 1.5 + random() * random() * 5, v: 0.025 + random() * 0.05, a: random() * Math.PI * 2, s: 0.008 + random() * 0.02 }))
+}
+
+// холст сам подстраивается под свой размер, кадры идут только пока он на экране
+function snowfall(canvas, seed, amount = 1) {
+  const ctx = canvas.getContext('2d')
+  const random = rng(seed)
+  const flakes = Array.from({ length: Math.round((low ? 45 : 90) * amount) }, () => ({ x: random(), y: random(), r: 1.5 + random() * random() * 5, v: 0.025 + random() * 0.05, a: random() * Math.PI * 2, s: 0.008 + random() * 0.02 }))
   let w = 0
   let h = 0
   const size = () => {
-    w = snow.clientWidth
-    h = snow.clientHeight
-    snow.width = Math.round(w * Math.min(dpr, 1.5))
-    snow.height = Math.round(h * Math.min(dpr, 1.5))
-    ctx.setTransform(snow.width / Math.max(w, 1), 0, 0, snow.height / Math.max(h, 1), 0, 0)
+    w = canvas.clientWidth
+    h = canvas.clientHeight
+    canvas.width = Math.round(w * Math.min(dpr, 1.5))
+    canvas.height = Math.round(h * Math.min(dpr, 1.5))
+    ctx.setTransform(canvas.width / Math.max(w, 1), 0, 0, canvas.height / Math.max(h, 1), 0, 0)
   }
   size()
   window.addEventListener('resize', size)
-  loop(snow, (t, dt) => {
+  loop(canvas, (t, dt) => {
+    if (canvas.clientWidth !== w || canvas.clientHeight !== h) size()
     ctx.clearRect(0, 0, w, h)
     for (const f of flakes) {
       f.y += f.v * dt * (0.6 + f.r / 6)
       if (f.y > 1.02) f.y = -0.02
       const x = (f.x + Math.sin(t * 0.6 + f.a) * f.s) * w
       ctx.globalAlpha = 0.55 + f.r / 14
-      ctx.drawImage(dot, x - f.r, f.y * h - f.r, f.r * 2, f.r * 2)
+      ctx.drawImage(flake, x - f.r, f.y * h - f.r, f.r * 2, f.r * 2)
     }
     ctx.globalAlpha = 1
   })
 }
+snowfall($('.snow'), 11)
+if (!preview) {
+  snowfall($('.place__snow'), 12, 0.6)
+  snowfall($('.foot__snow'), 13, 0.7)
+}
+
+/* ---------- окно с датой, дом, бирки, стёкла ---------- */
+for (const [el, margin] of [[$('.frostwin'), '-30%'], [$('.place__scene'), '-28%'], [$('.tags'), '-16%'], ...$$('.pane').map((p) => [p, '-14%'])]) {
+  onceVisible(el, () => el.classList.add('is-in'), `0px 0px ${margin} 0px`)
+}
+
+/* ---------- ответ: сургуч и снежный всплеск ---------- */
+function burst(host, from) {
+  const canvas = document.createElement('canvas')
+  canvas.className = 'reply__burst'
+  host.append(canvas)
+  const w = canvas.clientWidth
+  const h = canvas.clientHeight
+  const k = Math.min(dpr, 1.5)
+  canvas.width = Math.round(w * k)
+  canvas.height = Math.round(h * k)
+  const ctx = canvas.getContext('2d')
+  ctx.scale(k, k)
+  const box = host.getBoundingClientRect()
+  const r = from.getBoundingClientRect()
+  const x = r.left + r.width / 2 - box.left
+  const y = r.top + r.height / 2 - box.top
+  const random = rng(5)
+  const bits = Array.from({ length: low ? 40 : 80 }, () => {
+    const a = random() * Math.PI * 2
+    const v = 90 + random() * 320
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, r: 1.5 + random() * 4.5 }
+  })
+  let t = 0
+  let last = 0
+  const frame = (now) => {
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016)
+    last = now
+    t += dt
+    ctx.clearRect(0, 0, w, h)
+    ctx.globalAlpha = clamp(2.2 - t, 0, 1)
+    for (const b of bits) {
+      b.vx *= 1 - 2.4 * dt
+      b.vy = b.vy * (1 - 2.4 * dt) + 260 * dt
+      b.x += b.vx * dt
+      b.y += b.vy * dt
+      ctx.drawImage(flake, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2)
+    }
+    if (t < 2.2) requestAnimationFrame(frame)
+    else canvas.remove()
+  }
+  requestAnimationFrame(frame)
+}
+
+document.addEventListener('rsvp:done', () => {
+  if (preview) return
+  const letter = $('.letter')
+  const seal = $('.reply__seal')
+  const words = letter.querySelectorAll('.rsvp__done p')
+  gsap.set(words, { autoAlpha: 0, y: 14 })
+  gsap.timeline()
+    .fromTo(seal, { autoAlpha: 0, scale: 2.8, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.55, ease: 'power3.in' }, 0.15)
+    .to(letter, { y: 6, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, 0.7)
+    .add(() => burst($('.reply'), seal), 0.7)
+    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 0.85)
+})
 
 /* ---------- три зимы ---------- */
 const shots = $$('.thaw__shot')

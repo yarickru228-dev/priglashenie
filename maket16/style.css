@@ -214,24 +214,41 @@ body { font-size: 16px; background: var(--night); }
 .cal__day.is-wedding > span { display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; background: var(--paper); font-weight: 700; color: var(--ink); }
 .cal__mark { position: absolute; left: -9%; top: -9%; width: 118%; height: 118%; max-width: none; z-index: 0; filter: drop-shadow(0 3px 6px rgba(60, 40, 8, 0.35)); }
 .when__lead { margin: calc(var(--u) * 10) 0 12px; font-size: 15px; color: var(--muted); }
-.count [data-num] { font-family: var(--font-display); font-size: calc(var(--u) * 10); line-height: 1.1; }
+.count [data-num]:not(.vh) { font-family: var(--font-display); font-size: calc(var(--u) * 10); line-height: 1.1; }
 .count [data-label] { color: var(--muted); }
-.count > div + div { border-left: 1px solid rgba(138, 106, 44, 0.3); }
+/* отсчёт как механический счётчик: цифры прокручиваются в латунных окошках */
+.drum { display: flex; justify-content: center; gap: 3px; margin-bottom: 8px; }
+.drum span { position: relative; display: block; width: calc(var(--u) * 6.4); height: calc(var(--u) * 11.5); overflow: hidden; border: 1px solid var(--gold); border-radius: 6px; background: linear-gradient(#06130f, #17392d 50%, #06130f); box-shadow: inset 0 5px 7px rgba(0, 0, 0, 0.55), 0 4px 8px -4px rgba(60, 40, 8, 0.55); }
+.drum b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 calc(var(--u) * 7.6) / 1 var(--font-display); color: var(--gold-soft); }
 
 /* ---------- дресс-код ---------- */
 .dress { background: var(--night) url(../assets/invite/art/m16-velvet.webp) center / cover; color: var(--ivory); text-align: center; }
 .dress > p { max-width: 30ch; margin: 0 auto calc(var(--u) * 8); }
 .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2.4); }
 .swatches li { font-size: 13px; line-height: 1.3; color: rgba(243, 236, 221, 0.86); }
-.swatches img { width: 100%; aspect-ratio: 5 / 9; object-fit: cover; border-radius: 40px 40px 8px 8px; border: 1px solid rgba(230, 205, 149, 0.55); margin-bottom: 10px; }
+.velvet { position: relative; display: block; overflow: hidden; border-radius: 40px 40px 8px 8px; border: 1px solid rgba(230, 205, 149, 0.55); margin-bottom: 10px; }
+.velvet img { display: block; width: 100%; aspect-ratio: 5 / 9; object-fit: cover; }
+.velvet::after { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 60%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 244, 214, 0.55) 50%, rgba(255, 255, 255, 0)); transform: translateX(-160%) skewX(-18deg); }
+/* ткань поднимается снизу вверх, потом по ней проходит блик */
+html.js:not(.preview) .velvet img { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0s); }
+html.js .swatches li.is-in .velvet img { clip-path: inset(0 0 0 0); }
+html.js .swatches li.is-in .velvet::after { animation: sweep 1.2s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--d, 0s) + 0.9s) both; }
+@keyframes sweep { to { transform: translateX(290%) skewX(-18deg); } }
+.swatches li:nth-child(2) { --d: 0.14s; }
+.swatches li:nth-child(3) { --d: 0.28s; }
+.swatches li:nth-child(4) { --d: 0.42s; }
 
 /* ---------- подарки, анкета, контакты ---------- */
 .gifts { background: var(--paper); color: var(--ink); text-align: center; }
 .gifts p { max-width: 31ch; margin: 0 auto 14px; text-wrap: pretty; }
 
-.reply { background: var(--paper); color: var(--ink); text-align: center; padding-top: 0; }
+.reply { background: var(--paper); color: var(--ink); text-align: center; padding-top: 0; padding-inline: calc(var(--u) * 5); }
+/* карточка с двойной золотой рамкой */
+.note-card { padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8); background: #fbf6ea; border: 1px solid var(--gold); box-shadow: inset 0 0 0 5px #fbf6ea, inset 0 0 0 6px var(--gold), 0 24px 40px -24px rgba(20, 38, 31, 0.55); }
 .reply__lead { margin-bottom: calc(var(--u) * 7); color: var(--muted); font-size: 15px; }
-.rsvp__big { font-family: var(--font-display); font-size: 30px; margin-bottom: 8px; }
+.reply__watch { margin: 0 auto calc(var(--u) * 13); }
+.reply__watch .watch { --w: min(52vw, 210px); }
+.rsvp__big { font-family: var(--font-display); font-size: calc(var(--u) * 7.6); line-height: 1.2; margin-bottom: 10px; text-wrap: balance; overflow-wrap: anywhere; }
 .rsvp .btn { justify-self: center; }
 
 .contacts { background: var(--night); color: var(--ivory); text-align: center; }
@@ -241,6 +258,8 @@ body { font-size: 16px; background: var(--night); }
 .contacts .btn--line { color: var(--gold-soft); }
 
 .foot { background: var(--night) url(../assets/invite/art/m16-velvet.webp) center bottom / cover; color: var(--ivory); }
+.foot__watch { margin: 0 auto calc(var(--u) * 14); }
+.foot__watch .watch { --w: min(54vw, 224px); }
 .foot__big { font-family: var(--font-display); font-size: calc(var(--u) * 9); line-height: 1.12; text-wrap: balance; }
 .foot__links a:not(.btn) { color: var(--gold-soft); }
 .foot__note { color: rgba(243, 236, 221, 0.62); }

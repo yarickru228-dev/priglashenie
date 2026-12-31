@@ -35,12 +35,19 @@ const RATIO = 146.6 / 71.6
 /** Просвет между соседними телефонами в долях ширины телефона (0,16 это примерно 45 px при 1440). */
 const GAP = 0.16
 
+/** Пришли из макета плавным переходом (assets/js/transit.js): карусель сразу стоит на нём. */
+function startIndex(slides: PhoneSlide[]) {
+  const num = Number(document.documentElement.dataset.startMaket)
+  return Math.max(0, slides.findIndex((s) => s.num === num))
+}
+
 export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты дизайна" }: Props) {
   const n = slides.length
   const rootRef = React.useRef<HTMLDivElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const itemRefs = React.useRef<(HTMLDivElement | null)[]>([])
-  const [index, setIndex] = React.useState(0)
+  const [start] = React.useState(() => startIndex(slides))
+  const [index, setIndex] = React.useState(start)
   const api = React.useRef({ go: (_d: number) => {}, to: (_i: number) => {} })
   // на большом экране средний телефон, постояв, показывает живой макет поверх картинки
   const [onStage, setOnStage] = React.useState(false)
@@ -68,10 +75,10 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
     const items = itemRefs.current
 
     let W = 1, H = 1, pw = 200, step = 190
-    let pos = 0, vel = 0, target = 0
+    let pos = start, vel = 0, target = start
     let dragging = false, dragX = 0, dragPos = 0, lastX = 0, lastT = 0, flick = 0, dragDist = 0
     let downSlide = -1
-    let raf = 0, last = 0, visible = false, current = 0, disposed = false
+    let raf = 0, last = 0, visible = false, current = start, disposed = false
 
     const resize = () => {
       W = Math.max(1, stage.clientWidth)
@@ -247,7 +254,7 @@ export function PhoneCarousel({ slides, bend = 0.55, label = "Варианты �
       stage.removeEventListener("touchstart", onTouchStart)
       stage.removeEventListener("touchmove", onTouchMove)
     }
-  }, [n, bend])
+  }, [n, bend, start])
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight") api.current.go(1)

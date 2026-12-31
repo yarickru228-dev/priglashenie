@@ -1,5 +1,5 @@
 // Макет 14: перо Жар-птицы разгорается и перелетает в книгу, дальше камера ходит по рисункам Билибина.
-import { $, $$, start, gate, clamp, lerp, preview, low, dpr, rng, loop, fonts } from '../assets/invite/core.js'
+import { $, $$, start, gate, onceVisible, clamp, lerp, preview, low, dpr, rng, loop, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 
 const gsap = window.gsap
@@ -216,10 +216,23 @@ window.addEventListener('resize', () => {
   render(last)
 })
 
-/* ---------- перо после анкеты ---------- */
+/* ---------- ночь: искры, рама с датой, перо в календаре и в конце ---------- */
+if (!preview) for (const canvas of $$('.night-sparks')) sparks(canvas)
+for (const [el, margin] of [[$('.frame'), '-24%'], [$('.cal'), '-22%'], [$('.foot'), '-14%']]) {
+  onceVisible(el, () => el.classList.add('is-in'), `0px 0px ${margin} 0px`)
+}
+
+/* ---------- ответ: сургуч на грамоте, перо прилетает ---------- */
 document.addEventListener('rsvp:done', () => {
   if (preview) return
-  gsap.fromTo('.rsvp__done img', { x: -220, y: 40, rotation: -20, autoAlpha: 0 }, { x: 0, y: 0, rotation: 62.4, autoAlpha: 1, duration: 1.6, ease: 'power3.out' })
+  const feather = '.rsvp__done img:not(.gramota__seal)'
+  const words = $$('.rsvp__done p')
+  gsap.set(words, { autoAlpha: 0, y: 14 })
+  gsap.timeline()
+    .fromTo(feather, { x: -220, y: 40, rotation: -20, autoAlpha: 0 }, { x: 0, y: 0, rotation: 62.4, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 0)
+    .fromTo('.gramota__seal', { autoAlpha: 0, scale: 2.8, rotation: -40 }, { autoAlpha: 1, scale: 1, rotation: -8, duration: 0.5, ease: 'power3.in' }, 0.9)
+    .to('.gramota', { y: 6, duration: 0.08, yoyo: true, repeat: 1 }, 1.4)
+    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.45)
 })
 
 fonts([['400 40px Kurale', 'Василиса Иван'], ['400 17px "Old Standard TT"', 'сказка']]).then(() => window.ScrollTrigger?.refresh())

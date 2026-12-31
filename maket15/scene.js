@@ -245,10 +245,55 @@ const ticket = $('.ticket')
 if (preview) ticket.classList.add('is-torn')
 else onceVisible(ticket, () => setTimeout(() => ticket.classList.add('is-torn'), 900), '0px 0px -30% 0px')
 
-/* ---------- самолётик после анкеты ---------- */
-document.addEventListener('rsvp:done', () => {
-  if (preview) return
-  gsap.fromTo('.rsvp__done img', { x: -200, y: 160, autoAlpha: 0, scale: 0.6 }, { x: 0, y: 0, autoAlpha: 1, scale: 1, duration: 1.6, ease: 'power3.out' })
+/* ---------- отсчёт на перекидном табло ---------- */
+const count = $('.when__count')
+for (const cell of $$('[data-unit]', count)) {
+  const num = cell.querySelector('[data-num]')
+  const tiles = document.createElement('div')
+  tiles.className = 'tiles'
+  tiles.setAttribute('aria-hidden', 'true')
+  num.before(tiles)
+  num.classList.add('vh')
+  const draw = (flipped) => {
+    const text = num.textContent
+    while (tiles.children.length < text.length) tiles.append(document.createElement('i'))
+    while (tiles.children.length > text.length) tiles.lastChild.remove()
+    Array.from(text).forEach((ch, i) => {
+      const tile = tiles.children[i]
+      if (tile.textContent === ch) return
+      tile.textContent = ch
+      if (!flipped || preview) return
+      tile.classList.remove('is-flip')
+      void tile.offsetWidth
+      tile.classList.add('is-flip')
+    })
+  }
+  draw(false)
+  cell.addEventListener('tick', () => draw(true))
+}
+
+/* ---------- самолёт в календаре, марки и самолёт в конце ---------- */
+for (const [el, margin] of [[$('.cal'), '-22%'], [$('.airmail'), '-24%'], [$('.foot'), '-12%']]) {
+  onceVisible(el, () => el.classList.add('is-in'), `0px 0px ${margin} 0px`)
+}
+
+/* ---------- ответ: печатается посадочный талон ---------- */
+document.addEventListener('rsvp:done', (event) => {
+  const done = $('.reply .rsvp__done')
+  const coming = event.detail.going !== 'no'
+  const name = $('#name').value.trim()
+  const plus = $('input[name="going"]:checked')?.value === 'plus'
+  $('.printed__name', done).textContent = name || 'Дорогой гость'
+  $('.printed__seat', done).textContent = plus ? 'Два рядом с нами' : 'Рядом с нами'
+  $('.printer', done).hidden = !coming
+  $('.rsvp__big', done).textContent = coming ? 'Регистрация пройдена' : 'Будем скучать. Помашем вам из окна'
+  if (preview || !coming) return
+  const words = $$(':scope > p', done)
+  gsap.set(words, { autoAlpha: 0, y: 12 })
+  gsap.timeline()
+    // талон выползает рывками, как из настоящего принтера
+    .fromTo($('.printed', done), { yPercent: -101 }, { yPercent: 0, duration: 2.1, ease: 'steps(22)' }, 0.35)
+    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 2.5)
 })
 
 fonts([['300 40px Geologica', 'Полина Кирилл'], ['600 15px "Golos Text"', 'Регистрация']]).then(() => ScrollTrigger.refresh())

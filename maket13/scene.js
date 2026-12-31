@@ -1,5 +1,5 @@
 // Макет 13: стена из майоликовой плитки переворачивается в фото пары, дальше день идёт по долькам лимона.
-import { $, $$, start, gate, onOpen, clamp, lerp, preview, loop, fonts } from '../assets/invite/core.js'
+import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, loop, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
 
 const gsap = window.gsap
@@ -190,10 +190,41 @@ loop(tree, () => {
   treeImg.style.transform = `translate3d(0, ${(-(1 - p) * 13).toFixed(2)}%, 0)`
 })
 
-/* ---------- долька после анкеты ---------- */
-document.addEventListener('rsvp:done', () => {
+/* ---------- долька в календаре и плитки в подвале ---------- */
+for (const [el, margin] of [[$('.cal'), '-22%'], [$('.band'), '-6%']]) {
+  onceVisible(el, () => el.classList.add('is-in'), `0px 0px ${margin} 0px`)
+}
+
+/* ---------- ответ: плитки переворачиваются, за ними озеро ---------- */
+const DRINKS = {
+  limoncello: 'Лимончелло уже в холодильнике.',
+  wine: 'Бокал вина ждёт вас на террасе.',
+  lemonade: 'Сделаем лимонад из своих лимонов.',
+}
+document.addEventListener('rsvp:done', (event) => {
+  const done = $('.reply .rsvp__done')
+  const name = $('#name').value.trim()
+  const drink = $('input[name="drink"]:checked')
+  const coming = event.detail.going !== 'no'
+  $('.rsvp__big', done).textContent = coming ? `${name}, до встречи на причале!` : `${name}, будем скучать!`
+  $('.rsvp__drink', done).textContent = coming && drink ? DRINKS[drink.value] : ''
   if (preview) return
-  gsap.fromTo('.rsvp__done img', { rotation: -200, scale: 0.3 }, { rotation: 0, scale: 1, duration: 1.4, ease: 'back.out(1.4)' })
+  const frame = $('.reveal-tiles', done)
+  const tiles = []
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) {
+      const tile = document.createElement('i')
+      tile.style.left = `${c * 25}%`
+      tile.style.top = `${r * 33.33}%`
+      frame.append(tile)
+      tiles.push({ el: tile, order: c + r })
+    }
+  }
+  const words = $$('p', done)
+  gsap.set(words, { autoAlpha: 0, y: 14 })
+  const tl = gsap.timeline({ onComplete: () => tiles.forEach((t) => t.el.remove()) })
+  for (const t of tiles) tl.to(t.el, { rotationY: 92, duration: 0.75, ease: 'power2.in' }, 0.35 + t.order * 0.13)
+  tl.to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.15)
 })
 
 fonts([['400 40px "Yeseva One"', 'Лера Антон июня'], ['400 17px Onest', 'озеро']]).then(() => window.ScrollTrigger?.refresh())

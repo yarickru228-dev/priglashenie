@@ -12,9 +12,18 @@
     else dialog.setAttribute("open", "");
   }
 
+  /* окно уходит так же мягко, как появилось (стили .is-closing в base.css) */
   function close(dialog) {
-    if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
+    if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    dialog.classList.add("is-closing");
+    var shut = function () {
+      dialog.classList.remove("is-closing");
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    };
+    var running = dialog.getAnimations ? dialog.getAnimations() : [];
+    if (!running.length) return shut();
+    Promise.all(running.map(function (a) { return a.finished; })).then(shut, shut);
   }
 
   /* ---------- выбранный тариф в окне заявки ---------- */
@@ -52,6 +61,14 @@
     var dialog = document.getElementById("modal-request");
     if (dialog) open(dialog, e.detail);
   });
+
+  /* Esc: вместо мгновенного закрытия тот же уход */
+  document.addEventListener("cancel", function (e) {
+    if (e.target.tagName === "DIALOG" && e.target.classList.contains("modal")) {
+      e.preventDefault();
+      close(e.target);
+    }
+  }, true);
 
   document.addEventListener("click", function (e) {
     var opener = e.target.closest("[data-open-modal]");

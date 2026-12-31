@@ -12,12 +12,14 @@
   <link rel="preload" href="../assets/invite/art/m15-sky.webp" as="image">
   <link rel="stylesheet" href="../assets/invite/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../assets/invite/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="../assets/css/transit.css?v=1">
   <script src="../assets/invite/boot.js?v=2"></script>
+  <script src="../assets/js/transit.js?v=1"></script>
   <script src="../assets/invite/lib/gsap.min.js" defer></script>
   <script src="../assets/invite/lib/ScrollTrigger.min.js" defer></script>
   <script src="../assets/invite/scroller.js" defer></script>
-  <script src="scene.js?v=1" type="module"></script>
+  <script src="scene.js?v=2" type="module"></script>
 </head>
 <body>
   <div class="cover" role="dialog" aria-label="Обложка приглашения">
@@ -174,22 +176,88 @@
       <h2 class="title" id="dress-title">Дресс-код: цвета заката</h2>
       <p>Мы выбрали их из того самого окна. Подойдут любые оттенки, а белый оставьте невесте.</p>
       <ul class="swatches">
-        <li data-reveal><img src="../assets/invite/art/m15-sw-coral.webp" alt="" width="240" height="240" loading="lazy">коралл</li>
-        <li data-reveal><img src="../assets/invite/art/m15-sw-pink.webp" alt="" width="240" height="240" loading="lazy">зефир</li>
-        <li data-reveal><img src="../assets/invite/art/m15-sw-sky.webp" alt="" width="240" height="240" loading="lazy">небо</li>
-        <li data-reveal><img src="../assets/invite/art/m15-sw-night.webp" alt="" width="240" height="240" loading="lazy">ночь</li>
+        <li data-reveal>
+          <span class="port" aria-hidden="true">
+            <span class="port__in">
+              <img class="port__photo" src="../assets/invite/art/m15-window.webp" alt="" width="1600" height="2133" loading="lazy">
+              <span class="port__glass">
+                <img class="port__sky" src="../assets/invite/art/m15-sw-coral.webp" alt="" width="240" height="240" loading="lazy">
+                <span class="port__shade">
+                  <img class="win__shade" src="../assets/invite/art/m15-shade.webp" alt="" width="628" height="998" loading="lazy">
+                  <img class="win__rail" src="../assets/invite/art/m15-rail.webp" alt="" width="628" height="36" loading="lazy">
+                </span>
+                <img class="win__edge" src="../assets/invite/art/m15-edge.webp" alt="" width="314" height="499" loading="lazy">
+              </span>
+            </span>
+          </span>
+          коралл
+        </li>
+        <li data-reveal>
+          <span class="port" aria-hidden="true">
+            <span class="port__in">
+              <img class="port__photo" src="../assets/invite/art/m15-window.webp" alt="" width="1600" height="2133" loading="lazy">
+              <span class="port__glass">
+                <img class="port__sky" src="../assets/invite/art/m15-sw-pink.webp" alt="" width="240" height="240" loading="lazy">
+                <span class="port__shade">
+                  <img class="win__shade" src="../assets/invite/art/m15-shade.webp" alt="" width="628" height="998" loading="lazy">
+                  <img class="win__rail" src="../assets/invite/art/m15-rail.webp" alt="" width="628" height="36" loading="lazy">
+                </span>
+                <img class="win__edge" src="../assets/invite/art/m15-edge.webp" alt="" width="314" height="499" loading="lazy">
+              </span>
+            </span>
+          </span>
+          зефир
+        </li>
+        <li data-reveal>
+          <span class="port" aria-hidden="true">
+            <span class="port__in">
+              <img class="port__photo" src="../assets/invite/art/m15-window.webp" alt="" width="1600" height="2133" loading="lazy">
+              <span class="port__glass">
+                <img class="port__sky" src="../assets/invite/art/m15-sw-sky.webp" alt="" width="240" height="240" loading="lazy">
+                <span class="port__shade">
+                  <img class="win__shade" src="../assets/invite/art/m15-shade.webp" alt="" width="628" height="998" loading="lazy">
+                  <img class="win__rail" src="../assets/invite/art/m15-rail.webp" alt="" width="628" height="36" loading="lazy">
+                </span>
+                <img class="win__edge" src="../assets/invite/art/m15-edge.webp" alt="" width="314" height="499" loading="lazy">
+              </span>
+            </span>
+          </span>
+          небо
+        </li>
+        <li data-reveal>
+          <span class="port" aria-hidden="true">
+            <span class="port__in">
+              <img class="port__photo" src="../assets/invite/art/m15-window.webp" alt="" width="1600" height="2133" loading="lazy">
+              <span class="port__glass">
+                <img class="port__sky" src="../assets/invite/art/m15-sw-night.webp" alt="" width="240" height="240" loading="lazy">
+                <span class="port__shade">
+                  <img class="win__shade" src="../assets/invite/art/m15-shade.webp" alt="" width="628" height="998" loading="lazy">
+                  <img class="win__rail" src="../assets/invite/art/m15-rail.webp" alt="" width="628" height="36" loading="lazy">
+                </span>
+                <img class="win__edge" src="../assets/invite/art/m15-edge.webp" alt="" width="314" height="499" loading="lazy">
+              </span>
+            </span>
+          </span>
+          ночь
+        </li>
       </ul>
     </section>
 
     <section class="sec gifts" aria-labelledby="gifts-title">
       <h2 class="title" id="gifts-title">Багаж</h2>
-      <p data-reveal>Большие подарки не пройдут в ручную кладь. Конверт пройдёт без досмотра: мы копим на медовый месяц.</p>
-      <p data-reveal>Вместо цветов можно принести открытку из города, где вы были счастливы. Соберём из них стену маршрутов.</p>
+      <div class="airmail">
+        <img class="stamp stamp--a" src="../assets/invite/art/stamp-plane.webp" alt="" width="251" height="166" loading="lazy">
+        <p data-reveal>Большие подарки не пройдут в ручную кладь. Конверт пройдёт без досмотра: мы копим на медовый месяц.</p>
+        <p data-reveal>Вместо цветов можно принести открытку из города, где вы были счастливы. Соберём из них стену маршрутов.</p>
+        <img class="stamp stamp--b" src="../assets/invite/art/stamp-marianne.webp" alt="" width="130" height="160" loading="lazy">
+      </div>
     </section>
 
     <section class="sec reply" aria-labelledby="reply-title">
       <h2 class="title" id="reply-title">Регистрация на рейс</h2>
       <p class="reply__lead">Зарегистрируйтесь до <span data-fill="deadline"></span></p>
+      <div class="desk">
+      <p class="desk__head"><span>Стойка регистрации</span><span>ПК <span data-fill="yyyy"></span></span></p>
       <form class="rsvp" data-rsvp novalidate>
         <div class="field">
           <label for="name">Имя и фамилия пассажира</label>
@@ -207,9 +275,24 @@
         <button class="btn" type="submit">Зарегистрироваться</button>
       </form>
       <div class="rsvp__done" tabindex="-1" hidden>
-        <img src="../assets/invite/art/m15-plane.webp" alt="" width="320" height="257">
+        <div class="printer">
+          <span class="printer__slot"></span>
+          <div class="printer__out">
+            <div class="printed">
+              <p class="printed__air">Посадочный талон, рейс ПК <span data-fill="yyyy"></span></p>
+              <p class="printed__name">Дорогой гость</p>
+              <dl class="ticket__grid">
+                <div><dt>Дата</dt><dd data-fill="dot"></dd></div>
+                <div><dt>Вылет</dt><dd data-fill="time"></dd></div>
+                <div><dt>Выход</dt><dd>Веранда у воды</dd></div>
+                <div><dt>Место</dt><dd class="printed__seat">Рядом с нами</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
         <p class="rsvp__big">Регистрация пройдена</p>
         <p>Это демонстрационное приглашение, поэтому ответ никуда не отправился.</p>
+      </div>
       </div>
     </section>
 
@@ -223,6 +306,7 @@
     </section>
 
     <footer class="foot sec">
+      <div class="foot__flight" aria-hidden="true"><div class="foot__mover"><span class="foot__trail"></span><img class="foot__plane" src="../assets/invite/art/m15-plane.webp" alt="" width="320" height="257" loading="lazy"></div></div>
       <p class="foot__big">Мягкой посадки.<br>До встречи на борту</p>
       <div class="foot__links">
         <a class="btn" href="../?maket=15#order">Хочу такое приглашение</a>
