@@ -298,3 +298,10 @@ html.preview .land__mist { display: none; }
 .foot__links .btn { --btn-bg: #fbf5ec; --btn-ink: #2a3150; }
 .foot__links a:not(.btn) { color: #fff; }
 .foot__note { color: rgba(255, 255, 255, 0.86); }
+
+/* ---------- объёмный шар ---------- */
+.balloon3d { filter: none; }
+.balloon3d .gl { display: block; width: 100%; height: auto; aspect-ratio: 720 / 953; }
+.foot__balloon--b { filter: none; }
+.puff.is-3d img { filter: none; }
+.puff.is-3d .puff__ink { display: none; }

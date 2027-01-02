@@ -47,6 +47,11 @@ body { font-size: 16px; background: var(--night); }
 .watch__hand--min { left: 51.67%; width: 23.33%; transform-origin: -9.25% 50%; transform: translateY(-50%) rotate(-90deg); }
 .watch__hand--sec { left: 43.24%; width: 29.96%; transform-origin: 20.93% 50%; transform: translateY(-50%) rotate(120deg); }
 .watch__hub { left: 46.94%; top: 62.09%; width: 5.14%; height: auto; transform: translateY(-50%); z-index: 2; }
+/* 3D-часы: холст шире и выше блока, чтобы поместились тень, цепочка и откинутая крышка */
+.watch.has-3d { perspective: none; }
+.watch.has-3d .gl { position: absolute; left: -15%; top: -12%; width: 130%; height: 166%; pointer-events: none; }
+.watch.has-3d.has-chain .gl { top: -48%; height: 202%; }
+
 /* блик стекла над циферблатом */
 .watch__glint {
   position: absolute;
@@ -260,6 +265,8 @@ html.js .swatches li.is-in .velvet::after { animation: sweep 1.2s cubic-bezier(0
 .foot { background: var(--night) url(../assets/invite/art/m16-velvet.webp) center bottom / cover; color: var(--ivory); }
 .foot__watch { margin: 0 auto calc(var(--u) * 14); }
 .foot__watch .watch { --w: min(54vw, 224px); }
+/* откинутая крышка 3D-часов висит ниже их блока: оставляем под неё место */
+.reply__watch:has(.has-3d) { margin-bottom: calc(min(52vw, 210px) * 0.64); }
 .foot__big { font-family: var(--font-display); font-size: calc(var(--u) * 9); line-height: 1.12; text-wrap: balance; }
 .foot__links a:not(.btn) { color: var(--gold-soft); }
 .foot__note { color: rgba(243, 236, 221, 0.62); }

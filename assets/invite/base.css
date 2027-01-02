@@ -102,6 +102,18 @@ html:not(.js) .cover,
 html.skip-cover .cover { display: none; }
 .cover canvas.fill { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+/* Дуговая карусель (assets/invite/arc.js); вид карточек задаёт каждый макет */
+.arc__stage { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.arc__stage:active { cursor: grabbing; }
+.arc__slot { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+.arc__card { position: relative; box-sizing: border-box; width: 100%; height: 100%; }
+.arc__card > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.arc__note { box-sizing: border-box; display: grid; align-content: center; text-align: center; text-wrap: balance; }
+.arc__dots { display: flex; justify-content: center; }
+.arc__dots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.arc__dots button::after { content: ''; display: block; width: 7px; height: 7px; margin: auto; border-radius: 4px; background: currentColor; opacity: 0.4; transition: width 0.3s var(--ease-out), opacity 0.3s; }
+.arc__dots button.is-on::after { width: 20px; opacity: 1; }
+
 /* Появление по прокрутке */
 html.js [data-reveal] {
   opacity: 0;

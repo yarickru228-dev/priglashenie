@@ -1,6 +1,8 @@
 // Макет 15: поднимается шторка иллюминатора, камера вылетает в небо; дальше самолёт летит по старой карте.
 import { $, $$, start, gate, clamp, lerp, preview, rng, onceVisible, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { has3d } from '../assets/invite/three/kit.js'
+import { buildRoute, paperPlane } from './flight.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
@@ -138,11 +140,25 @@ function caption(i) {
   info.classList.add('is-new')
 }
 
+// вместо плоской картинки 3D: карта на столе и самолёт над ней; без WebGL остаётся прежняя сцена
+let air = null
+if (has3d && !preview) {
+  map.classList.add('has-3d')
+  air = buildRoute(map, {
+    pins: [['2021', false], ['2023', false], ['2025', false], ['свадьба', true]].map(([text, home], k) => ({ x: P[k][0], y: P[k][1], text, home })),
+    point,
+    along,
+    lengths: legs.map((l) => l.length),
+  })
+}
+
 let last = 0
 function render(p) {
   last = p
-  if (!W) measure()
-  if (!W) return
+  if (!air) {
+    if (!W) measure()
+    if (!W) return
+  }
   let i = 0
   while (i < 2 && p >= FLY[i + 1][0]) i++
   const [from, to] = FLY[i]
@@ -154,10 +170,18 @@ function render(p) {
   if (i < 2 && p > to) heading = turn(tangent(i, 1), tangent(i + 1, 0), smooth(clamp((p - to) / (FLY[i + 1][0] - to), 0, 1)))
 
   const drawn = legs.slice(0, i).reduce((s, l) => s + l.length, 0) + legs[i].length * e
-  reveal.style.strokeDashoffset = (1000 * (1 - drawn / total)).toFixed(1)
-
   const alt = Math.sin(Math.PI * e)
   const over = smooth(clamp((p - 0.86) / 0.11, 0, 1))
+  const reached = e > 0.94 ? i + 1 : i
+  caption(e > 0.6 ? i + 1 : i)
+  if (air) {
+    // крен в повороте и тангаж на взлёте и посадке
+    const bend = turn(tangent(i, Math.max(0, t - 0.04)), tangent(i, Math.min(1, t + 0.04)), 1) - tangent(i, Math.max(0, t - 0.04))
+    const climb = Math.cos(Math.PI * e) * Math.sin(Math.PI * Math.min(1, e * 1.0)) * 0.5
+    air({ x, y, heading, roll: clamp(bend * 0.035, -0.6, 0.6) * alt, climb, alt, over, drawn, reached })
+    return
+  }
+  reveal.style.strokeDashoffset = (1000 * (1 - drawn / total)).toFixed(1)
   const s = lerp(2 - 0.7 * alt, 1, over)
   const fx = lerp(x, 550, over)
   const fy = lerp(y, 625, over)
@@ -173,9 +197,7 @@ function render(p) {
   shadow.style.transform = `translate3d(${(px - PW * 0.575 + 5 + alt * 16).toFixed(1)}px, ${(py - PH * 0.6 + 9 + alt * 26).toFixed(1)}px, 0) rotate(${spin.toFixed(2)}deg) scale(${(1 - over * 0.3).toFixed(3)})`
   shadow.style.opacity = (1 - alt * 0.45).toFixed(2)
 
-  const reached = e > 0.94 ? i + 1 : i
   pins.forEach((pin, k) => pin.classList.toggle('is-on', k <= reached))
-  caption(e > 0.6 ? i + 1 : i)
 }
 
 if (!preview) route.classList.add('is-live')
@@ -290,10 +312,27 @@ document.addEventListener('rsvp:done', (event) => {
   if (preview || !coming) return
   const words = $$(':scope > p', done)
   gsap.set(words, { autoAlpha: 0, y: 12 })
-  gsap.timeline()
-    // талон выползает рывками, как из настоящего принтера
-    .fromTo($('.printed', done), { yPercent: -101 }, { yPercent: 0, duration: 2.1, ease: 'steps(22)' }, 0.35)
-    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 2.5)
+  const tl = gsap.timeline()
+  // сначала талон складывается в самолётик и улетает, потом печатается копия на память
+  let start = 0.35
+  if (has3d) {
+    const stage = document.createElement('div')
+    stage.className = 'rsvp__stage'
+    stage.setAttribute('aria-hidden', 'true')
+    done.prepend(stage)
+    const data = { name: name || 'Дорогой гость', seat: $('.printed__seat', done).textContent.toLowerCase(), flight: $('.cover__flight [data-fill], .desk__head [data-fill]')?.textContent || '', date: $('.printed [data-fill="dot"]', done).textContent }
+    stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    tl.add(paperPlane(stage, data, gsap), 0)
+    // пустое место после отлёта убираем, принтер появляется следом
+    const printer = $('.printer', done)
+    gsap.set(printer, { autoAlpha: 0 })
+    tl.to(stage, { height: 0, marginBottom: 0, duration: 0.6, ease: 'power2.inOut' }, 5.25)
+      .to(printer, { autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 5.35)
+    start = 5.55
+  }
+  // талон выползает рывками, как из настоящего принтера
+  tl.fromTo($('.printed', done), { yPercent: -101 }, { yPercent: 0, duration: 2.1, ease: 'steps(22)' }, start)
+    .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, start + 2.15)
 })
 
 fonts([['300 40px Geologica', 'Полина Кирилл'], ['600 15px "Golos Text"', 'Регистрация']]).then(() => ScrollTrigger.refresh())

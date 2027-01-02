@@ -186,3 +186,15 @@ html.js .pane.is-in p { opacity: 1; translate: 0 0; }
 .foot__body { padding-top: 0; }
 .foot__body .foot__links { margin-top: calc(var(--u) * 4); }
 .foot__note { color: var(--muted); }
+
+/* ---------- снежный шар и ёлочный шар в 3D ---------- */
+.frostwin.has-3d { width: min(94%, 370px); aspect-ratio: 7 / 10; }
+.frostwin.has-3d .frostwin__text { justify-content: flex-start; bottom: auto; padding-top: calc(var(--u) * 10); }
+.frostwin.has-3d .when__date { font-size: calc(var(--u) * 19); }
+.globe { position: absolute; left: 0; right: 0; bottom: 1%; height: 63%; cursor: pointer; touch-action: pan-y; }
+.globe .gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* изморозь только по краям, чтобы шар было видно */
+.frostwin.has-3d .frostwin__ring { opacity: 0.72; }
+html.js .frostwin.has-3d.is-in .frostwin__ring { transform: scale(1.92); }
+.rsvp__stage { position: relative; height: calc(var(--u) * 82); margin: calc(var(--u) * -5) calc(var(--u) * -4) calc(var(--u) * 2); }
+.rsvp__stage .gl { position: absolute; inset: 0; width: 100%; height: 100%; }

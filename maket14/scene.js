@@ -1,6 +1,8 @@
 // Макет 14: перо Жар-птицы разгорается и перелетает в книгу, дальше камера ходит по рисункам Билибина.
 import { $, $$, start, gate, onceVisible, clamp, lerp, preview, low, dpr, rng, loop, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { has3d } from '../assets/invite/three/kit.js'
+import { buildBook, sendScroll } from './book.js'
 
 const gsap = window.gsap
 const root = document.documentElement
@@ -163,6 +165,23 @@ function aim(plate, fx, fy, s) {
   img.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`
 }
 
+// вместо плоской рамки ставим настоящую книгу; без WebGL остаётся прежняя
+const PLATE_FOCUS = { firebird: [0.5, 0.42], bride: [0.5, 0.45], wolf: [0.45, 0.5] }
+let book3d = null
+if (has3d && !preview) {
+  const host = $('.book')
+  host.classList.add('has-3d')
+  view.remove()
+  const plates = Object.fromEntries([...pages].map(([name, { img }]) => [name, {
+    url: img.getAttribute('src'),
+    iw: Number(img.getAttribute('width')),
+    ih: Number(img.getAttribute('height')),
+    fx: PLATE_FOCUS[name][0],
+    fy: PLATE_FOCUS[name][1],
+  }]))
+  book3d = buildBook(host, { chapters, plates })
+}
+
 let current = -1
 function caption(i) {
   if (i === current) return
@@ -180,13 +199,18 @@ const smooth = (t) => t * t * (3 - 2 * t)
 let last = 0
 function render(p) {
   last = p
-  if (!W) measure()
-  if (!W) return
   const n = chapters.length - 1
   const x = clamp(p / 0.95, 0, 1) * n
   const k = Math.min(n - 1, Math.floor(x))
   const f = x - k
   const e = smooth(clamp((f - 0.3) / 0.45, 0, 1))
+  if (book3d) {
+    book3d.render({ k, f, e, open: smooth(clamp((p - 0.012) / 0.085, 0, 1)) })
+    caption(e < 0.5 ? k : k + 1)
+    return
+  }
+  if (!W) measure()
+  if (!W) return
   const a = chapters[k]
   const b = chapters[k + 1]
   const turn = a.plate !== b.plate
@@ -211,7 +235,7 @@ function render(p) {
 if (!preview) section.classList.add('is-live')
 scrolly(section, { stage: $('.tale__stage'), end: 0.95, lead: 0.15, render })
 window.addEventListener('resize', () => {
-  if (section.classList.contains('is-static')) return
+  if (book3d || section.classList.contains('is-static')) return
   measure()
   render(last)
 })
@@ -223,8 +247,12 @@ for (const [el, margin] of [[$('.frame'), '-24%'], [$('.cal'), '-22%'], [$('.foo
 }
 
 /* ---------- ответ: сургуч на грамоте, перо прилетает ---------- */
-document.addEventListener('rsvp:done', () => {
+document.addEventListener('rsvp:done', (event) => {
   if (preview) return
+  if (has3d) {
+    send(event.detail.going)
+    return
+  }
   const feather = '.rsvp__done img:not(.gramota__seal)'
   const words = $$('.rsvp__done p')
   gsap.set(words, { autoAlpha: 0, y: 14 })
@@ -234,5 +262,24 @@ document.addEventListener('rsvp:done', () => {
     .to('.gramota', { y: 6, duration: 0.08, yoyo: true, repeat: 1 }, 1.4)
     .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.45)
 })
+
+function send(going) {
+  const done = $('.reply .rsvp__done')
+  const stage = document.createElement('div')
+  stage.className = 'rsvp__stage'
+  stage.setAttribute('aria-hidden', 'true')
+  for (const img of $$('img', done)) img.remove()
+  done.prepend(stage)
+  const words = $$(':scope > p', done)
+  gsap.set(words, { autoAlpha: 0, y: 14 })
+  const name = $('#name').value.trim()
+  const lines = going === 'no'
+    ? ['Налево поеду: не смогу,', 'обнимаю издалека.']
+    : going === 'plus'
+      ? ['Направо поеду:', 'буду на пиру вдвоём!']
+      : ['Прямо поеду:', 'буду на пиру!']
+  stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  sendScroll(stage, { name, lines }, gsap).to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 5.35)
+}
 
 fonts([['400 40px Kurale', 'Василиса Иван'], ['400 17px "Old Standard TT"', 'сказка']]).then(() => window.ScrollTrigger?.refresh())

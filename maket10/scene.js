@@ -1,11 +1,16 @@
 // Макет 10: волна накрывает обложку и уходит, письмо разворачивается свитком, расписание заливает «прилив».
 import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { arcGallery } from '../assets/invite/arc.js'
+import { has3d } from '../assets/invite/three/kit.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
 gsap.registerPlugin(ScrollTrigger)
 start()
+
+// альбом листается по дуге, как веер открыток
+arcGallery($('.shore'), { label: 'Фото с наших берегов' })
 
 /* ---------- волна ---------- */
 const wave = $('.wave')
@@ -89,9 +94,13 @@ else {
 /* ---------- открытки и ответное письмо ---------- */
 for (const card of $$('.card')) onceVisible(card, () => card.classList.add('is-in'), '0px 0px -16% 0px')
 
-// отправленный лист складывается конвертом, и его забирает волна
-document.addEventListener('rsvp:done', () => {
+// ответ уходит письмом: конверт в 3D, потом по морю. Без WebGL лист складывается и его забирает волна.
+document.addEventListener('rsvp:done', (event) => {
   if (preview) return
+  if (has3d) {
+    post(event.detail.going)
+    return
+  }
   const sheet = $('.sheet')
   const reply = $('.reply')
   const surf = $('.reply__surf')
@@ -111,5 +120,32 @@ document.addEventListener('rsvp:done', () => {
     .set(surf, { autoAlpha: 0 }, 3.45)
     .to(sheet.querySelectorAll('.rsvp__done > *'), { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }, 1.9)
 })
+
+async function post(going) {
+  const done = $('.reply .rsvp__done')
+  const stage = document.createElement('div')
+  stage.className = 'post3d'
+  stage.setAttribute('aria-hidden', 'true')
+  stage.innerHTML = '<i class="post3d__sky"></i>'
+  done.prepend(stage)
+  const words = $$(':scope > p', done)
+  gsap.set(words, { autoAlpha: 0, y: 14 })
+  const name = $('#name').value.trim()
+  const way = $('input[name="way"]:checked')?.value
+  const ride = way === 'bus' ? 'Нужен трансфер из города.' : 'Доберусь своим ходом.'
+  const lines = going === 'no'
+    ? ['Не смогу приехать,', 'но очень вас обнимаю.']
+    : [going === 'plus' ? 'Приедем вдвоём!' : 'Я приеду!', ride]
+  // письмо должно быть на экране целиком, пока собирается конверт
+  stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  try {
+    const { sendByWater } = await import('./post.js')
+    const tl = await sendByWater(stage, { name, lines }, gsap)
+    tl.to(words, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.16, ease: 'power3.out' }, 7.2)
+  } catch {
+    stage.remove()
+    gsap.set(words, { autoAlpha: 1, y: 0 })
+  }
+}
 
 fonts([['400 40px Kurale', 'Марина Тимур'], ['700 24px Caveat', 'берег'], ['400 16px "Golos Text"', 'берег']]).then(() => ScrollTrigger.refresh())

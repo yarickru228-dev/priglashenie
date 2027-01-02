@@ -176,3 +176,21 @@ html.js .card.is-in .card__stamp, html.js .card.is-in .post { opacity: 1; scale:
 .foot__body .foot__links { margin-top: calc(var(--u) * 4); }
 .foot .btn { --btn-bg: #fdf8ee; --btn-ink: #15535f; }
 .foot__note { color: #b9d3d1; }
+
+/* ---------- ответ в 3D: конверт и море ---------- */
+.post3d { position: relative; aspect-ratio: 4 / 5; margin: calc(var(--u) * -8) calc(var(--u) * -6) calc(var(--u) * 5); }
+.post3d__sky { position: absolute; inset: 0; border-radius: 4px; opacity: 0; background: radial-gradient(circle 46px at 50% 49.6%, #fff3cf 0 30%, rgba(255, 207, 128, 0.85) 38%, rgba(255, 178, 96, 0) 100%) no-repeat, url(../assets/invite/art/m10-dusk.webp) top / 100% 54% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+.post3d .gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- открытки на дуге вместо столбика ---------- */
+.shore .arc { margin-inline: calc(var(--u) * -6); }
+.shore .arc__card { padding: calc(var(--u) * 2.4) calc(var(--u) * 2.4) calc(var(--u) * 7); background: #fbf5e7 url(../assets/invite/art/paper-cream.webp) center / 420px; box-shadow: 0 22px 34px -18px rgba(52, 28, 4, 0.65), 0 2px 5px rgba(52, 28, 4, 0.25); }
+.shore .arc__card .card__photo { aspect-ratio: auto; object-position: 50% 58%; }
+html.js .shore .arc__card .card__stamp, html.js .shore .arc__card .post { opacity: 1; scale: 1; transition: none; }
+.shore .arc__card .card__stamp { top: calc(var(--u) * -3.4); right: calc(var(--u) * -2.2); left: auto; width: calc(var(--u) * 15); rotate: 7deg; }
+.shore .arc__card .post { top: auto; bottom: calc(var(--u) * -0.4); left: auto; right: calc(var(--u) * 2); width: calc(var(--u) * 27); rotate: -8deg; }
+.shore .arc__note { box-sizing: border-box; width: min(84%, 330px); margin: calc(var(--u) * 4) auto 0; padding: calc(var(--u) * 3.4) calc(var(--u) * 4); background: #fbf5e7 url(../assets/invite/art/paper-cream.webp) center / 420px; box-shadow: 0 16px 26px -18px rgba(52, 28, 4, 0.6); font: 400 calc(var(--u) * 5.4) / 1.25 "Caveat", cursive; color: var(--ink); rotate: -1deg; }
+.shore .arc__note b { display: block; font-weight: 700; font-size: 1.14em; color: var(--sea); }
+.shore .arc__dots { margin-top: calc(var(--u) * 3); color: #fff8ea; }
+.shore .arc__dots button::after { box-shadow: 0 0 0 1px rgba(56, 32, 6, 0.55); opacity: 0.7; }
+.shore .arc__dots button.is-on::after { opacity: 1; }

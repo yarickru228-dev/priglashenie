@@ -1,6 +1,6 @@
 # Чужой код в приглашениях
 
-Все пять компонентов и золотое поле переделаны под эти приглашения. Ниже, откуда взята основа и на каких условиях.
+Чужие основы переделаны под эти приглашения. Ниже, откуда они взяты и на каких условиях.
 
 | Где используется | Основа | Автор | Лицензия |
 |---|---|---|---|
@@ -10,12 +10,15 @@
 | `portal/PortalWindow.tsx`, макет 5 | [Sticky Portal Reveal](https://21st.dev/@reacthive/components/sticky-portal-reveal) | ReactHive | MIT |
 | `film/FilmReel.tsx`, макет 6 | [Film Reel](https://21st.dev/@reacthive/components/film-reel) | ReactHive | MIT |
 | `maket7/field.js`, макет 7 | [Constellation Field](https://github.com/MengTo/threeui) из ThreeUI | Meng To | MIT |
+| `assets/invite/arc.js`, макеты 10 и 13 | [Arc Flow Carousel](https://github.com/hyperiux-immersion-labs/hyperiux-components/tree/main/registry/effects/carousels/arc-flow-carousel) из Hyperiux Vault | Hyperiux | [MPL 2.0](https://mozilla.org/MPL/2.0/) |
 
 Эффект «венок в дугу» в макете 3 (`maket3/wheel.js`) написан здесь с нуля. Похожий компонент на 21st.dev опубликован без лицензии, его код не использован.
 
 ## Тексты лицензий
 
-Условия одинаковые для всех: это лицензия MIT. Копирайты:
+Карусель `assets/invite/arc.js` распространяется по Mozilla Public License 2.0: уведомление стоит в начале файла, изменения открыты под той же лицензией. Copyright (c) 2026 Hyperiux.
+
+Остальное под лицензией MIT. Копирайты:
 
 - Copyright (c) Kedhareswer Naidu
 - Copyright (c) 2026 Harsh Jadhav

@@ -176,3 +176,16 @@ html.js:not(.preview) .band i { transform: rotateY(92deg); opacity: 0; transitio
 html.js .band.is-in i { transform: none; opacity: 1; }
 .foot__big { font: 400 calc(var(--u) * 8.4) / 1.2 var(--font-display); color: var(--cobalt); text-wrap: balance; }
 .foot__note { color: var(--muted); }
+
+/* ---------- лимон на тарелке в 3D ---------- */
+.lemon.has-3d { width: min(94vw, 460px, calc(var(--svh) * 58)); aspect-ratio: 5 / 4; }
+.lemon.has-3d::before, .lemon.has-3d .lemon__spin, .lemon.has-3d .lemon__pin { display: none; }
+.lemon.has-3d .gl { position: absolute; left: -6%; top: -8%; width: 112%; height: 116%; pointer-events: none; }
+.wheel__stage:has(.lemon.has-3d) .title { margin-bottom: calc(var(--svh) * 3); }
+
+/* ---------- альбом на дуге ---------- */
+.story .arc { margin-inline: calc(var(--u) * -7); }
+.story .arc__card { padding: 8px; background: #fff; box-shadow: 0 22px 34px -20px rgba(16, 36, 76, 0.55); }
+.story .arc__card img[src*="m13-3"] { object-position: 44% 70%; }
+.story .arc__note { margin: calc(var(--u) * 2) auto 0; padding-inline: calc(var(--u) * 7); font: 400 19px / 1.35 var(--font-display); color: var(--cobalt); }
+.story .arc__dots { margin-top: calc(var(--u) * 2); color: var(--cobalt); }

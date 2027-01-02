@@ -1,6 +1,8 @@
 // Макет 16: часы открываются на обложке и переезжают на первый экран; дальше стрелки идут по программе дня.
 import { $, $$, start, gate, clamp, lerp, pad, date, preview, onceVisible, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { has3d } from '../assets/invite/three/kit.js'
+import { mountWatch } from './watch.js'
 
 const gsap = window.gsap
 const root = document.documentElement
@@ -10,8 +12,26 @@ start()
 const heroWatch = $('.hero__watch')
 const wedding = date.getHours() * 60 + date.getMinutes()
 
+// часы в 3D вместо картинок; без WebGL остаются прежние картинки
+function to3d(box, options) {
+  if (!has3d) return box
+  box.querySelectorAll('img, .watch__glint').forEach((node) => node.remove())
+  box.classList.remove('is-closed')
+  box.w3d = mountWatch(box, options)
+  box.w3d.model.setTime(610)
+  return box
+}
+// любое изменение часов перерисовывает холст
+const redraw = (watch) => watch.w3d?.view.invalidate()
+
 // ещё одни такие же часы внутри блока
-function makeWatch(box, seconds = true) {
+function makeWatch(box, seconds = true, options) {
+  if (has3d) {
+    const node = document.createElement('div')
+    node.className = 'watch'
+    box.append(node)
+    return to3d(node, options)
+  }
   const copy = heroWatch.cloneNode(true)
   copy.classList.remove('hero__watch')
   copy.removeAttribute('role')
@@ -23,6 +43,11 @@ function makeWatch(box, seconds = true) {
 
 // минуты от полуночи; на картинках стрелки смотрят вправо, отсюда минус 90 градусов
 function setTime(watch, m) {
+  if (watch.w3d) {
+    watch.w3d.model.setTime(m)
+    redraw(watch)
+    return
+  }
   watch.hourHand ??= watch.querySelector('.watch__hand--hour')
   watch.minHand ??= watch.querySelector('.watch__hand--min')
   watch.hourHand.style.transform = `translateY(-50%) rotate(${(((m * 0.5) % 360) - 90).toFixed(2)}deg)`
@@ -31,6 +56,15 @@ function setTime(watch, m) {
 
 // секундная стрелка шагает с отдачей, как у механических часов
 function tick(watch) {
+  if (watch.w3d) {
+    if (preview) return
+    const state = { deg: new Date().getSeconds() * 6 }
+    watch.w3d.model.setSeconds(state.deg)
+    setInterval(() => {
+      gsap.to(state, { deg: state.deg + 6, duration: 0.24, ease: 'back.out(3)', onUpdate: () => { watch.w3d.model.setSeconds(state.deg); redraw(watch) } })
+    }, 1000)
+    return
+  }
   const hand = watch.querySelector('.watch__hand--sec')
   if (!hand || preview) return
   let angle = new Date().getSeconds() * 6
@@ -47,6 +81,11 @@ function tick(watch) {
 
 // крышка и колечко сверху, чтобы копия часов могла открываться и закрываться
 function addLid(watch) {
+  if (watch.w3d) {
+    watch.w3d.model.setLid(0)
+    redraw(watch)
+    return watch
+  }
   for (const [name, file, w, h] of [['lid', 'm16-lid', 720, 720], ['bow', 'm16-bow', 820, 311]]) {
     const img = new Image(w, h)
     img.className = `watch__${name}`
@@ -59,6 +98,11 @@ function addLid(watch) {
 
 // крышка на нижней петле: сначала встаёт ребром к зрителю, потом ложится вниз
 function openLid(watch, tl, at) {
+  if (watch.w3d) {
+    const s = { o: watch.w3d.model.lidOpen }
+    tl.to(s, { o: 1, duration: 1.15, ease: 'back.out(1.25)', onUpdate: () => { watch.w3d.model.setLid(s.o); redraw(watch) } }, at)
+    return
+  }
   const lid = watch.querySelector('.watch__lid')
   const open = watch.querySelector('.watch__open')
   gsap.set(open, { rotationX: 90, transformOrigin: '50% 0%', autoAlpha: 0 })
@@ -69,20 +113,38 @@ function openLid(watch, tl, at) {
   tl.to(open, { rotationX: 0, duration: 0.55, ease: 'back.out(1.6)' }, at + 0.52)
 }
 
-const dayWatch = makeWatch($('.day__watch'))
-const memories = $$('.mem').map((li) => ({ li, watch: makeWatch(li.querySelector('.mem__watch'), false), time: Number(li.dataset.time) }))
-const replyWatch = makeWatch($('.reply__watch'))
+to3d(heroWatch, { sway: preview ? 0 : 0.12 })
+// блик: в 3D проезжает тёплый источник, на картинках полоса
+function glint(watch) {
+  if (!watch.w3d) {
+    watch.classList.add('is-glint')
+    return
+  }
+  const { sweep } = watch.w3d.model
+  gsap.timeline({ onUpdate: () => redraw(watch) })
+    .fromTo(sweep.position, { x: -2.6, y: 1.2 }, { x: 2.6, y: -0.4, duration: 1.15, ease: 'power2.inOut' }, 0)
+    .fromTo(sweep, { intensity: 0 }, { intensity: 9, duration: 0.55, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
+}
+
+const dayWatch = makeWatch($('.day__watch'), true, { sway: preview ? 0 : 0.08 })
+const memories = $$('.mem').map((li) => ({ li, watch: makeWatch(li.querySelector('.mem__watch'), false, { shade: 0.16 }), time: Number(li.dataset.time) }))
+const replyWatch = makeWatch($('.reply__watch'), true, { shade: 0.16 })
 const footWatch = makeWatch($('.foot__watch'), false)
 setTime(heroWatch, wedding)
 setTime(footWatch, wedding)
+// на первом экране и в конце крышка открыта
+heroWatch.w3d?.model.setLid(1)
+// часы расписания без крышки: иначе она закрывает карточку с временем
+if (dayWatch.w3d) dayWatch.w3d.model.lid.visible = false
+replyWatch.w3d?.model.setLid(1)
+footWatch.w3d?.model.setLid(1)
 tick(heroWatch)
 tick(dayWatch)
 
 /* ---------- обложка: крышка откидывается, стрелки добегают до четырёх, часы встают на первый экран ---------- */
 const cover = $('.cover')
 const coverWatch = $('.cover__watch')
-const lid = coverWatch.querySelector('.watch__lid')
-const lidOpen = coverWatch.querySelector('.watch__open')
+if (!skip && !preview) to3d(coverWatch, { chain: true, sway: 0.16 })
 const HERO = ['.hero__kicker', '.hero__names', '.hero__date', '.hero__sub']
 let sway = null
 setTime(coverWatch, 610) // закрытые часы стоят на 10:10
@@ -93,7 +155,7 @@ if (!skip && document.contains(cover) && !preview) {
   gsap.from(['.cover__top', '.cover__foot'], { autoAlpha: 0, y: 14, duration: 1.1, ease: 'power3.out', delay: 0.25, stagger: 0.15 })
   gsap.from(coverWatch, { autoAlpha: 0, y: 26, duration: 1.3, ease: 'power3.out', delay: 0.1 })
   // часы чуть покачиваются, будто висят на цепочке
-  sway = gsap.fromTo(coverWatch, { rotation: -1.3 }, { rotation: 1.3, transformOrigin: '50% 0%', duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+  if (!coverWatch.w3d) sway = gsap.fromTo(coverWatch, { rotation: -1.3 }, { rotation: 1.3, transformOrigin: '50% 0%', duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 })
 }
 
 gate({
@@ -103,17 +165,17 @@ gate({
   open: () => new Promise((done) => {
     sway?.kill()
     const hands = { m: 610 }
-    gsap.set(lidOpen, { rotationX: 90, transformOrigin: '50% 0%', autoAlpha: 0 })
     const tl = gsap.timeline({ onComplete: done })
     tl.to(['.cover__top', '.cover__foot'], { autoAlpha: 0, y: 10, duration: 0.3, ease: 'power2.in' }, 0)
     tl.to(coverWatch, { rotation: 0, autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 0)
-    tl.add(() => coverWatch.classList.remove('is-closed'), 0.25)
-    // крышка на нижней петле: сначала встаёт ребром к зрителю, потом ложится вниз
-    tl.fromTo(lid, { rotationX: 0 }, { rotationX: -90, duration: 0.55, ease: 'power2.in' }, 0.25)
-    tl.set(lid, { visibility: 'hidden' }, 0.8)
-    tl.set(lidOpen, { autoAlpha: 1 }, 0.8) // раньше времени открытая крышка видна тонкой полоской
-    tl.to(lidOpen, { rotationX: 0, duration: 0.6, ease: 'back.out(1.6)' }, 0.8)
-    tl.add(() => coverWatch.classList.add('is-glint'), 0.7)
+    openLid(coverWatch, tl, 0.25)
+    tl.add(() => glint(coverWatch), 0.8)
+    const motion = coverWatch.w3d?.motion
+    if (motion) {
+      // часы поворачиваются к гостю, цепочка уезжает вверх
+      tl.to(motion, { sway: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)
+      tl.to(coverWatch.w3d.model.chain.position, { y: 4, duration: 1.2, ease: 'power2.in', onUpdate: () => redraw(coverWatch) }, 1.7)
+    }
     // стрелки пробегают почти шесть кругов и останавливаются на времени свадьбы
     tl.to(hands, { m: wedding, duration: 1.7, ease: 'power3.inOut', onUpdate: () => setTime(coverWatch, hands.m) }, 0.55)
     tl.add(() => {
@@ -123,6 +185,12 @@ gate({
       gsap.to(coverWatch, { x: to.left - from.left, y: to.top - from.top, scale: to.width / from.width, duration: 0.95, ease: 'power3.inOut' })
     }, 2.05)
     tl.set(heroWatch, { autoAlpha: 1 }, 3.02)
+    if (heroWatch.w3d && !preview) {
+      const hero = heroWatch.w3d.motion
+      const amplitude = hero.sway
+      hero.sway = 0
+      tl.to(hero, { sway: amplitude, duration: 2, ease: 'sine.in', onStart: () => heroWatch.w3d.view.invalidate() }, 3.4)
+    }
     tl.to(cover, { autoAlpha: 0, duration: 0.35, ease: 'sine.inOut' }, 3.05)
     tl.to(HERO, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09 }, 3.1)
   }),
@@ -174,6 +242,11 @@ function render(p) {
   const e = smooth(clamp((u - i - 0.28) / 0.5, 0, 1))
   const m = lerp(steps[i].t, steps[i + 1].t, e)
   setTime(dayWatch, m)
+  if (dayWatch.w3d) {
+    // пока листают, часы поворачиваются, и по золоту бежит свет
+    dayWatch.w3d.motion.turn = Math.sin(p * Math.PI * 2.5) * 0.28
+    dayWatch.w3d.motion.tilt = Math.sin(p * Math.PI) * 0.1
+  }
   const whole = Math.round(m)
   timeText.textContent = `${pad(Math.floor(whole / 60) % 24)}:${pad(whole % 60)}`
   noon.style.opacity = (1 - ramp(m, 1020, 1170)).toFixed(3)
@@ -199,12 +272,20 @@ for (const { li, watch, time } of memories) {
     const tl = gsap.timeline()
     openLid(watch, tl, 0.15)
     tl.to(hands, { m: time <= 720 ? time + 720 : time, duration: 1.9, ease: 'power3.inOut', onUpdate: () => setTime(watch, hands.m) }, 0.75)
-    tl.add(() => watch.classList.add('is-glint'), 1)
+    tl.add(() => glint(watch), 1)
   }, '0px 0px -20% 0px')
 }
 
 /* ---------- в конце часы закрываются ---------- */
-if (!preview) {
+if (!preview && footWatch.w3d) {
+  onceVisible(footWatch, () => {
+    const s = { o: 1 }
+    gsap.timeline({ delay: 1.4 })
+      .to(s, { o: 0, duration: 0.8, ease: 'power3.in', onUpdate: () => { footWatch.w3d.model.setLid(s.o); redraw(footWatch) } })
+      .to(footWatch, { y: 5, duration: 0.07, yoyo: true, repeat: 1 })
+      .add(() => glint(footWatch), '+=0.15')
+  }, '0px 0px -30% 0px')
+} else if (!preview) {
   addLid(footWatch)
   const lid = footWatch.querySelector('.watch__lid')
   const open = footWatch.querySelector('.watch__open')
@@ -273,7 +354,7 @@ document.addEventListener('rsvp:done', (event) => {
   const hands = { m: from }
   gsap.timeline()
     .to(hands, { m: to, duration: 2.2, ease: 'power3.inOut', onUpdate: () => setTime(replyWatch, hands.m) }, 0.3)
-    .add(() => replyWatch.classList.add('is-glint'), 2.3)
+    .add(() => glint(replyWatch), 2.3)
     .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.6)
 })
 

@@ -1,6 +1,8 @@
 // Макет 17: шар отпускают на обложке и поднимаются за ним; дальше высота растёт вместе с историей пары.
 import { $, $$, start, gate, clamp, lerp, preview, onceVisible, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { has3d } from '../assets/invite/three/kit.js'
+import { mountBalloon, balloonPicture } from './balloon.js'
 
 const gsap = window.gsap
 const ScrollTrigger = window.ScrollTrigger
@@ -11,11 +13,26 @@ start()
 
 const smooth = (t) => t * t * (3 - 2 * t)
 
+// объёмный шар на месте картинки; без WebGL остаётся картинка
+function to3d(img, options) {
+  if (!has3d || !img) return { el: img }
+  const box = document.createElement('div')
+  box.className = `${img.className} balloon3d`
+  if (img.alt) {
+    box.setAttribute('role', 'img')
+    box.setAttribute('aria-label', img.alt)
+  } else box.setAttribute('aria-hidden', 'true')
+  img.replaceWith(box)
+  return { el: box, ...mountBalloon(box, options) }
+}
+
 /* ---------- обложка: шар отпускают, камера поднимается вместе с ним сквозь облака ---------- */
 const cover = $('.cover')
-const balloon = $('.cover__balloon')
+const coverB = skip ? { el: $('.cover__balloon') } : to3d($('.cover__balloon'), { spin: preview ? 0 : 0.2, autoBurn: !preview })
+const balloon = coverB.el
 const ground = $('.cover__ground')
-const heroBalloon = $('.hero__balloon')
+const heroB = to3d($('.hero__balloon'), { spin: preview ? 0 : 0.18 })
+const heroBalloon = heroB.el
 const HERO = ['.hero__kicker', '.hero__names', '.hero__date', '.hero__sub']
 let idle = []
 
@@ -40,6 +57,14 @@ gate({
     const far = () => window.innerHeight * 1.5
     const tl = gsap.timeline({ onComplete: done })
     tl.to(['.cover__top', '.cover__foot'], { autoAlpha: 0, y: 10, duration: 0.3, ease: 'power2.in' }, 0)
+    // горелка ревёт, шар раскручивается
+    if (coverB.motion) {
+      coverB.motion.autoBurn = false
+      tl.to(coverB.motion, { burn: 1, spin: 0.7, duration: 0.5, ease: 'sine.out' }, 0)
+      tl.to(coverB.motion, { burn: 0.25, spin: 0.25, duration: 1.4, ease: 'sine.inOut' }, 1.4)
+      // перед подменой на шар первого экрана оба повёрнуты одинаково
+      tl.add(() => { heroB.motion.angle = coverB.motion.angle }, 2.58)
+    }
     // стропы натягиваются: шар чуть проседает и только потом идёт вверх
     tl.to(balloon, { rotation: 0, yPercent: 0, y: 16, autoAlpha: 1, duration: 0.45, ease: 'sine.inOut' }, 0)
     tl.to(balloon, { y: -26, duration: 1.1, ease: 'power2.inOut' }, 0.45)
@@ -75,7 +100,8 @@ const climb = $('.climb')
 const stage = $('.climb__stage')
 const skies = ['.sky--day', '.sky--gold', '.sky--dusk'].map((s) => $(s))
 const clouds = $$('.climb__cloud').map((el) => ({ el, speed: Number(el.dataset.speed), from: Number(el.dataset.y) }))
-const big = $('.climb__balloon')
+const climbB = to3d($('.climb__balloon'), { spin: 0 })
+const big = climbB.el
 const altText = $('.alt__num')
 const card = $('.climb__card')
 const yearText = $('.climb__year')
@@ -112,6 +138,12 @@ function render(p) {
   }
   const sway = p * Math.PI * 3
   big.style.transform = `translate3d(${(Math.sin(sway) * 16).toFixed(1)}px, 0, 0) rotate(${(Math.sin(sway + 0.6) * 2.2).toFixed(2)}deg) scale(${(1 - 0.08 * p).toFixed(3)})`
+  if (climbB.motion) {
+    // шар поворачивается, открывая имена и дату, а горелка включается на каждом подъёме
+    climbB.motion.turn = p * Math.PI * 2.5
+    climbB.motion.burn = Math.sin(Math.PI * e)
+    climbB.view.invalidate()
+  }
   caption(e > 0.5 ? i + 1 : i)
 }
 
@@ -154,6 +186,7 @@ document.addEventListener('rsvp:done', (event) => {
   const name = $('#name').value.trim()
   const coming = event.detail.going !== 'no'
   $('.flight__tag', done).textContent = name || 'Ваше место'
+  to3d($('img.flight__balloon', done), { spin: preview ? 0 : 0.28, autoBurn: !preview })
   $('.rsvp__big', done).textContent = coming ? 'Место за вами' : 'Помашем вам сверху'
   if (preview) return
   const words = $$(':scope > p', done)
@@ -163,5 +196,26 @@ document.addEventListener('rsvp:done', (event) => {
     .fromTo($$('.flight__cloud', done), { y: -60 }, { y: 0, duration: 2.8, ease: 'power2.out' }, 0.2)
     .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.5)
 })
+
+/* ---------- маленькие копии того же шара: календарь, журнал, цвета, подвал ---------- */
+function copies() {
+  const own = balloonPicture({ turn: 0.35 })
+  $$('.log__balloon, .cal__mark, .foot__balloon').forEach((img) => { img.src = own })
+  const tint = (top, bottom, skirt) => ({ top, bottom, skirt, stripe: '#f3e9d4' })
+  const b = $('.foot__balloon--b')
+  const c = $('.foot__balloon--c')
+  if (b) b.src = balloonPicture({ colors: tint('#7da39c', '#8fb0da', '#66857f'), turn: 1.1 })
+  if (c) c.src = balloonPicture({ colors: tint('#e9a27a', '#d0714a', '#b9633f'), turn: 2 })
+  const swatches = [['#d8815a', '#c06a45'], ['#f3b695', '#dd9873'], ['#93ac9b', '#768f7f'], ['#a1c1e8', '#84a3cb']]
+  $$('.puff').forEach((puff, k) => {
+    const [main, dark] = swatches[k]
+    puff.classList.add('is-3d')
+    puff.querySelector('img').src = balloonPicture({ colors: tint(main, main, dark), turn: 0.2 + k * 0.4 })
+  })
+}
+if (has3d && !preview) {
+  const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 300))
+  later(copies, { timeout: 2000 })
+}
 
 fonts([['400 40px "Dita Sweet"', 'Алёна и Степан'], ['400 16px Onest', 'высота']]).then(() => ScrollTrigger.refresh())

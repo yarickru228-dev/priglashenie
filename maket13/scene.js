@@ -1,9 +1,15 @@
 // Макет 13: стена из майоликовой плитки переворачивается в фото пары, дальше день идёт по долькам лимона.
 import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, loop, fonts } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { arcGallery } from '../assets/invite/arc.js'
+import { has3d } from '../assets/invite/three/kit.js'
+import { buildLemon } from './lemon.js'
 
 const gsap = window.gsap
 start()
+
+// альбом листается по дуге, как веер открыток
+arcGallery($('.story'), { label: 'Фото с озера' })
 
 /* ---------- плиточная стена ---------- */
 const mosaic = $('.mosaic')
@@ -151,6 +157,16 @@ const wedges = SEGMENTS.map(([a, b], i) => {
   return el
 })
 
+// вместо плоского круга тарелка с лимоном в 3D; без WebGL остаётся прежний круг
+let lemon3d = null
+const turns = [mids[0] - 90]
+for (let i = 1; i < mids.length; i++) turns.push(turns[i - 1] + ((mids[i] - mids[i - 1] + 360) % 360))
+if (has3d && !preview) {
+  const box = $('.lemon')
+  box.classList.add('has-3d')
+  lemon3d = buildLemon(box, SEGMENTS)
+}
+
 let current = -1
 function setActive(i) {
   current = i
@@ -170,16 +186,36 @@ function setActive(i) {
 
 const smooth = (t) => t * t * (3 - 2 * t)
 function turn(p) {
-  const x = clamp(p / 0.93, 0, 1) * (SEGMENTS.length - 1)
+  // в 3D сначала дольки сходятся в ломтик, потом начинается день
+  const from = lemon3d ? 0.09 : 0
+  const x = clamp((p - from) / (0.93 - from), 0, 1) * (SEGMENTS.length - 1)
   const k = Math.min(SEGMENTS.length - 2, Math.floor(x))
   const e = smooth(clamp((x - k - 0.28) / 0.44, 0, 1))
   spin.style.transform = `rotate(${lerp(rots[k], rots[k + 1], e).toFixed(2)}deg)`
   const active = e < 0.5 ? k : k + 1
   if (active !== current) setActive(active)
+  if (lemon3d) {
+    const gather = smooth(clamp(p / 0.085, 0, 1))
+    lemon3d({ angle: rad(lerp(turns[k], turns[k + 1], e)), active: gather > 0.97 ? active : -1, gather })
+  }
 }
 
 if (!preview) section.classList.add('is-live')
-scrolly(section, { stage: $('.wheel__stage'), end: 0.95, lead: 0.15, render: turn })
+scrolly(section, {
+  stage: $('.wheel__stage'),
+  end: 0.95,
+  lead: 0.15,
+  render: turn,
+})
+// когда блок ушёл за экран и стал списком, ломтик снова целый
+if (lemon3d) {
+  const rest = new MutationObserver(() => {
+    if (!section.classList.contains('is-static')) return
+    rest.disconnect()
+    lemon3d({ angle: rad(turns[0]), active: -1, gather: 1 })
+  })
+  rest.observe(section, { attributes: true, attributeFilter: ['class'] })
+}
 
 /* ---------- дерево: картинка едет медленнее страницы ---------- */
 const tree = $('.tree')

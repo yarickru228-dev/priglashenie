@@ -1,7 +1,9 @@
 // Макет 11: гость протирает замёрзшее окно, три зимы оттаивают по прокрутке,
 // а столбик настоящего градусника показывает температуру каждого события.
-import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, low, dpr, loop, rng, fonts } from '../assets/invite/core.js'
+import { $, $$, start, gate, onOpen, onceVisible, clamp, lerp, preview, low, dpr, loop, rng, fonts, date } from '../assets/invite/core.js'
 import { scrolly } from '../assets/invite/scrolly.js'
+import { has3d } from '../assets/invite/three/kit.js'
+import { buildGlobe, hangOrnament } from './globe.js'
 
 const gsap = window.gsap
 start()
@@ -187,8 +189,22 @@ if (!preview) {
 }
 
 /* ---------- окно с датой, дом, бирки, стёкла ---------- */
+// в окне с датой стоит снежный шар: его можно встряхнуть пальцем
+let globe = null
+if (has3d && !preview) {
+  const pane = $('.frostwin')
+  const host = document.createElement('div')
+  host.className = 'globe'
+  host.setAttribute('aria-hidden', 'true')
+  pane.classList.add('has-3d')
+  pane.insertBefore(host, $('.frostwin__disc', pane))
+  globe = buildGlobe(host, { text: `Анна и Егор · ${date.getFullYear()}` })
+}
 for (const [el, margin] of [[$('.frostwin'), '-30%'], [$('.place__scene'), '-28%'], [$('.tags'), '-16%'], ...$$('.pane').map((p) => [p, '-14%'])]) {
-  onceVisible(el, () => el.classList.add('is-in'), `0px 0px ${margin} 0px`)
+  onceVisible(el, () => {
+    el.classList.add('is-in')
+    if (globe && el.classList.contains('frostwin')) globe.shake()
+  }, `0px 0px ${margin} 0px`)
 }
 
 /* ---------- ответ: сургуч и снежный всплеск ---------- */
@@ -234,12 +250,29 @@ function burst(host, from) {
   requestAnimationFrame(frame)
 }
 
-document.addEventListener('rsvp:done', () => {
+document.addEventListener('rsvp:done', (event) => {
+  const coming = event.detail.going !== 'no'
+  if (!coming) $('.reply .rsvp__big').textContent = 'Будем скучать'
   if (preview) return
   const letter = $('.letter')
   const seal = $('.reply__seal')
   const words = letter.querySelectorAll('.rsvp__done p')
   gsap.set(words, { autoAlpha: 0, y: 14 })
+  if (has3d) {
+    // вместо печати на ниточке спускается ёлочный шар с именем гостя
+    const stage = document.createElement('div')
+    stage.className = 'rsvp__stage'
+    stage.setAttribute('aria-hidden', 'true')
+    seal.replaceWith(stage)
+    const name = $('#name').value.trim().split(/\s+/)[0] || 'Друг'
+    const line = coming ? (event.detail.going === 'plus' ? 'и пара, ждём!' : 'ждём в тепле!') : 'обнимаем'
+    stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    gsap.timeline()
+      .add(hangOrnament(stage, { name, line, foot: `свадьба Анны и Егора · ${date.getFullYear()}`, coming }, gsap), 0)
+      .add(() => burst($('.reply'), stage), 1.05)
+      .to(words, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.14, ease: 'power3.out' }, 1.5)
+    return
+  }
   gsap.timeline()
     .fromTo(seal, { autoAlpha: 0, scale: 2.8, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.55, ease: 'power3.in' }, 0.15)
     .to(letter, { y: 6, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' }, 0.7)
