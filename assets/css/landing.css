@@ -116,12 +116,14 @@
 .hero__letter-sign { text-align: right; }
 
 /* пока скрипт грузится, запасной вариант спрятан, чтобы не мигнуть перед заставкой;
-   если скрипт так и не пришёл, через 3,5 секунды он появится сам */
-.js .hero__static { visibility: hidden; animation: hero-show 0s linear 3.5s forwards; }
+   если скрипт так и не пришёл, через 8 секунд он появится сам */
+/* пока приложение собирается, страница не прокручивается (boot.js): иначе после замены списков её выбросит */
+html.is-booting body, html.scroll-inner.is-booting body { overflow: hidden; }
+.js .hero__static { visibility: hidden; animation: hero-show 0s linear 8s forwards; }
 @keyframes hero-show { to { visibility: visible; } }
 .js .hero:has(.hero__static)::before {
   content: ""; position: fixed; inset: 0; z-index: 150; background: #2A2522;
-  animation: hero-hide 0s linear 3.5s forwards;
+  animation: hero-hide 0s linear 8s forwards;
 }
 @keyframes hero-hide { to { visibility: hidden; } }
 .js.no-splash .hero:has(.hero__static)::before { content: none; }

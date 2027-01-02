@@ -7,8 +7,40 @@ import { clamp, preview } from './core.js'
 
 const root = document.documentElement
 // на айфоне прокручивается body (scroller.js), а не окно
-const ios = root.classList.contains('scroll-inner')
+const inner = root.classList.contains('scroll-inner')
 const pageY = () => Math.max(window.scrollY, document.body.scrollTop)
+const scrollTo = (top) => (inner ? document.body : window).scrollTo({ top, left: 0, behavior: 'instant' })
+
+// Айфон. Поправку прокрутки Safari может не принять, пока страница ещё катится по инерции, и тогда экран
+// уезжает на всю убранную высоту. Поэтому здесь прокрутку не трогаем: убранная высота переезжает в пустую
+// вставку в самом начале страницы (всё ниже блока стоит на месте). Вставка одна на все блоки и уходит,
+// когда человек возвращается к самому верху.
+const isIOS = !!window.CSS?.supports?.('-webkit-touch-callout', 'none')
+let spacer = null
+let parked = 0
+const unpark = () => {
+  const y = pageY()
+  if (!spacer || y > parked + 8) return
+  const height = parked
+  document.removeEventListener('scroll', unpark, true)
+  spacer.remove()
+  spacer = null
+  parked = 0
+  scrollTo(Math.max(0, y - height))
+  window.ScrollTrigger?.refresh()
+}
+const park = (height) => {
+  if (height <= 0) return
+  if (!spacer) {
+    spacer = document.createElement('div')
+    spacer.className = 'parked-height'
+    spacer.setAttribute('aria-hidden', 'true')
+    document.body.prepend(spacer)
+    document.addEventListener('scroll', unpark, { passive: true, capture: true })
+  }
+  parked += height
+  spacer.style.height = `${parked}px`
+}
 
 // lead: на сколько экранов раньше, чем секция прилипнет, начинать сцену (её уже видно снизу)
 export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }) {
@@ -52,14 +84,21 @@ export function scrolly(section, { stage, render, end = 0.86, lead = 0, onDone }
     clearTimeout(idle)
     document.removeEventListener('scroll', onScroll, true)
     const y = pageY()
-    const top = section.getBoundingClientRect().top + y
+    const rect = section.getBoundingClientRect()
+    const top = rect.top + y
+    const above = rect.bottom <= 0
     const height = section.offsetHeight
     section.classList.add('is-static')
-    const shift = clamp(y - top, 0, height - section.offsetHeight)
-    const scroller = ios ? document.body : window
-    // ставим место от старой позиции, а не «на столько-то вверх»: у конца страницы браузер
-    // уже сам поджал прокрутку к новой высоте, и поправка удвоилась бы
-    if (shift > 0) scroller.scrollTo({ top: y - shift, left: 0, behavior: 'instant' })
+    const removed = height - section.offsetHeight
+    if (isIOS) {
+      // блок ниже экрана укорачивается незаметно сам, а блок выше экрана оставляет вставку
+      if (above) park(removed)
+    } else {
+      const shift = clamp(y - top, 0, removed)
+      // ставим место от старой позиции, а не «на столько-то вверх»: у конца страницы браузер
+      // уже сам поджал прокрутку к новой высоте, и поправка удвоилась бы
+      if (shift > 0) scrollTo(y - shift)
+    }
     window.ScrollTrigger?.refresh()
   }
   const collapseWhenIdle = () => {

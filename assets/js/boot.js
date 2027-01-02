@@ -11,6 +11,13 @@ if (window.CSS && CSS.supports && CSS.supports("-webkit-touch-callout", "none"))
   if (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) document.documentElement.classList.add("scroll-inner");
 }
 
+/* Пока приложение (React) не собрало карусель и тарифы, на их месте в разметке стоят длинные списки макетов
+   и цен. Если успеть пролистать до них, при замене список укорачивается, и человека выбрасывает далеко вниз.
+   Поэтому прокрутка ждёт сборки (класс снимает app/src/main.tsx). Не пришёл скрипт: через 8 секунд
+   страница открывается как есть. */
+document.documentElement.classList.add("is-booting");
+setTimeout(function () { document.documentElement.classList.remove("is-booting"); }, 8000);
+
 /* Анимации идут всегда: настройку «уменьшить движение» сайт не учитывает (решение заказчика, декабрь 2026). */
 
 /* Каждый заход и каждое обновление начинаются с самого верха.

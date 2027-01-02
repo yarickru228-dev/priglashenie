@@ -249,7 +249,7 @@
       var slide = document.querySelector('#variants-root [data-slide="' + (n - 1) + '"]');
       var frame = slide && slide.querySelector('[data-slot="iphone-frame"]');
       if (frame && slide.style.visibility === "visible") return land(top, veil, el, frame);
-      if (performance.now() - since < 4000) return requestAnimationFrame(seat);
+      if (performance.now() - since < 8000) return requestAnimationFrame(seat);
       /* карусель так и не собралась: показываем раздел как есть */
       var section = document.getElementById("variants");
       if (section) section.scrollIntoView({ block: "start", behavior: "instant" });

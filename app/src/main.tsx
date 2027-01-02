@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 
 import "./styles.css"
@@ -100,16 +101,20 @@ function readPricing(root: HTMLElement): PricingData | null {
 
 const pricesRoot = document.getElementById("prices-root")
 const pricing = pricesRoot ? readPricing(pricesRoot) : null
-if (pricesRoot && pricing) createRoot(pricesRoot).render(<VitraPricing data={pricing} />)
 
 const root = document.getElementById("variants-root")
 const slides = root ? readSlides(root) : []
 
 const heroRoot = document.getElementById("hero-root")
 const hero = heroRoot ? readHero(heroRoot) : null
-if (heroRoot && hero) {
-  const designs = slides.map((s) => ({ num: s.num, title: s.title }))
-  createRoot(heroRoot).render(<Hero data={hero} designs={designs} />)
-}
 
-if (root && slides.length > 0) createRoot(root).render(<PhoneCarousel slides={slides} />)
+/* flushSync: страница получает окончательную высоту сразу, и только после этого разрешаем прокрутку */
+flushSync(() => {
+  if (pricesRoot && pricing) createRoot(pricesRoot).render(<VitraPricing data={pricing} />)
+  if (heroRoot && hero) {
+    const designs = slides.map((s) => ({ num: s.num, title: s.title }))
+    createRoot(heroRoot).render(<Hero data={hero} designs={designs} />)
+  }
+  if (root && slides.length > 0) createRoot(root).render(<PhoneCarousel slides={slides} />)
+})
+requestAnimationFrame(() => document.documentElement.classList.remove("is-booting"))

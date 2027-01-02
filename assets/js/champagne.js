@@ -129,7 +129,35 @@
   var curA = 0;                   /* кадр, который сейчас на экране */
   /* на айфоне прокручивается body, а не окно (boot.js) */
   function pageY() { return Math.max(window.scrollY, document.body.scrollTop); }
+  function scrollerEl() { return document.documentElement.classList.contains("scroll-inner") ? document.body : window; }
   var ticking = false, idleTimer = 0, autoId = 0;
+
+  /* Айфон. Поправку прокрутки Safari может не принять, пока страница ещё катится по инерции, и тогда экран
+     уезжает вниз на всю убранную высоту: так из макетов выбрасывало к ценам. Поэтому на айфоне прокрутку
+     не трогаем вовсе: убранная высота переезжает в пустую вставку в самом начале страницы, и всё, что ниже
+     блока, остаётся на своих местах. Вставка уходит, когда человек возвращается к самому верху. */
+  var isIOS = document.documentElement.classList.contains("is-ios");
+  var parked = 0, spacer = null;
+  function park(height) {
+    if (height <= 0) return;
+    spacer = document.createElement("div");
+    spacer.className = "parked-height";
+    spacer.setAttribute("aria-hidden", "true");
+    parked = height;
+    spacer.style.height = parked + "px";
+    document.body.insertBefore(spacer, document.body.firstChild);
+    document.addEventListener("scroll", unpark, { passive: true, capture: true });
+  }
+  function unpark() {
+    var y = pageY();
+    if (!spacer || y > parked + 8) return;
+    var height = parked;
+    document.removeEventListener("scroll", unpark, true);
+    spacer.remove();
+    spacer = null;
+    parked = 0;
+    scrollerEl().scrollTo({ top: Math.max(0, y - height), left: 0, behavior: "instant" });
+  }
 
   function travelPx() { return section.offsetHeight - stage.offsetHeight; }
 
@@ -149,13 +177,20 @@
     clearTimeout(idleTimer);
     document.removeEventListener("scroll", onScroll, true);
     var y = pageY();
-    var top = section.getBoundingClientRect().top + y;
+    var rect = section.getBoundingClientRect();
+    var top = rect.top + y;
+    var above = rect.bottom <= 0;
     var before = section.offsetHeight;
     section.classList.add("is-static");
-    var shift = clamp(y - top, 0, before - section.offsetHeight);
-    var scroller = document.documentElement.classList.contains("scroll-inner") ? document.body : window;
-    /* от старой позиции, а не «вверх на столько-то»: у конца страницы браузер уже сам поджал прокрутку */
-    if (shift > 0) scroller.scrollTo({ top: y - shift, left: 0, behavior: "instant" });
+    var removed = before - section.offsetHeight;
+    if (isIOS) {
+      /* блок ниже экрана укорачивается незаметно сам, а блок выше экрана оставляет вставку */
+      if (above) park(removed);
+    } else {
+      var shift = clamp(y - top, 0, removed);
+      /* от старой позиции, а не «вверх на столько-то»: у конца страницы браузер уже сам поджал прокрутку */
+      if (shift > 0) scrollerEl().scrollTo({ top: y - shift, left: 0, behavior: "instant" });
+    }
     measure();
     show(1);
   }
